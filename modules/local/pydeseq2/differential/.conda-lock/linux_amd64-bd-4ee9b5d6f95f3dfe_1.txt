@@ -241,8 +241,10 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/s2n-1.7.5-h7e3ee7f_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/scikit-learn-1.9.1-np2py312h91ec553_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/scipy-1.18.1-py312he827f4e_4.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/scverse-misc-0.1.9-pyhc364b38_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/send2trash-2.2.0-pyh4a3486f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/session-info-1.0.0-pyhd8ed1ab_0.tar.bz2
+      - conda: https://conda.anaconda.org/conda-forge/noarch/session-info2-0.4.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/six-1.17.0-pyhe01879c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/snappy-1.2.2-h34e00bb_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/sniffio-1.3.1-pyhd8ed1ab_2.conda
@@ -3286,6 +3288,33 @@ packages:
   license_family: BSD
   size: 17859391
   timestamp: 1795136062557
+- conda: https://conda.anaconda.org/conda-forge/noarch/scverse-misc-0.1.9-pyhc364b38_1.conda
+  sha256: 97475e5b260ec9405d0a05941f1b3a6a86f5f965af598b085f15bd0b9511658a
+  md5: d100941c4a3f7bc50640fa076adc2698
+  depends:
+  - python >=3.12
+  - session-info2
+  - typing_extensions
+  - python
+  extra_depends:
+    datasets:
+    - anndata
+    - pooch
+    - pyyaml
+    - tqdm
+    logging:
+    - pydantic
+    rich:
+    - rich
+    settings:
+    - pydantic-settings
+    - python-dotenv
+    spatialdata:
+    - spatialdata
+  license: BSD-3-Clause
+  license_family: BSD
+  size: 34060
+  timestamp: 1795354400216
 - conda: https://conda.anaconda.org/conda-forge/noarch/send2trash-2.2.0-pyh4a3486f_0.conda
   sha256: a317e8f4e2be7f8cba5dba471c5bed454f9dd0626193685ca0164f1286b01b2c
   md5: a589db2c9de9ffd6e05c365508f6f2d6
@@ -3307,6 +3336,15 @@ packages:
   license_family: BSD
   size: 12213
   timestamp: 1649179763058
+- conda: https://conda.anaconda.org/conda-forge/noarch/session-info2-0.4.2-pyhd8ed1ab_0.conda
+  sha256: acb94fa16691e0ebf23cb0b5f12c836cca2984a2278d46cab5e8b869c0040b24
+  md5: b23c403fbe4282746ac475bb2e098b26
+  depends:
+  - python >=3.12
+  license: MPL-2.0
+  license_family: MOZILLA
+  size: 28094
+  timestamp: 1786093213770
 - conda: https://conda.anaconda.org/conda-forge/noarch/six-1.17.0-pyhe01879c_1.conda
   sha256: 458227f759d5e3fcec5d9b7acce54e10c9e1f4f4b7ec978f3bfd54ce4ee9853d
   md5: 3339e3b65d58accf4ca4fb8748ab16b3

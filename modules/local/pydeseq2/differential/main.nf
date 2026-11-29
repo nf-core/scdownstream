@@ -4,8 +4,8 @@ process PYDESEQ2_DIFFERENTIAL {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/4c/4ca66d09a8b04a5940ff9ff54532c81d75f75ad748b96e9800fd1aa59bec6a31/data'
-        : 'community.wave.seqera.io/library/pydeseq2_differential:c1892c16a33061da'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/23/231835869da478e27dfcf4682f96898d5eb05a3de5fe6f619d7aeb47b3453aff/data'
+        : 'community.wave.seqera.io/library/pydeseq2_differential:4ee9b5d6f95f3dfe'}"
 
     input:
     tuple val(meta), path(h5ad)
