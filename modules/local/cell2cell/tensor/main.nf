@@ -4,8 +4,8 @@ process CELL2CELL_TENSOR {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/ad/ad8518dd244c72164892172c5daf1bfe20d0b4e5c443b1d25801bba8347d86d6/data'
-        : 'community.wave.seqera.io/library/liana_cell2cell_pyyaml:aa697e53adec6c81'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/56/564c4e12a0ec27403320106b70d8a448a69df69c82a937afa67cac094aba5362/data'
+        : 'community.wave.seqera.io/library/liana_cell2cell_pyyaml:edfc41e1f1e5dc9d'}"
 
     input:
     tuple val(meta), path(liana_bysample, stageAs: 'liana_bysample.csv.gz'), path(contexts, stageAs: 'contexts.tsv')

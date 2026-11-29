@@ -69,25 +69,25 @@ maintainers:
   - "@nictru"
 containers:
   docker:
-    linux/arm64:
-      name: community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_r-seurat_r-soupx:535832945156f895
-      build_id: bd-535832945156f895_2
-      scan_id: sc-982f4c53da141339_1
     linux/amd64:
-      name: community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_r-seurat_r-soupx:7781aaec9e889d55
-      build_id: bd-7781aaec9e889d55_2
-      scan_id: sc-59d4cc7193c1308d_1
+      name: community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_r-seurat_r-soupx:d3ea3dd024a891ec
+      build_id: bd-d3ea3dd024a891ec_1
+      scan_id: sc-b12a661487458aeb_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_r-seurat_r-soupx:2a8d199044a92000
+      build_id: bd-2a8d199044a92000_1
+      scan_id: sc-2ff53f9f61d4f2be_1
   singularity:
-    linux/amd64:
-      name: oras://community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_r-seurat_r-soupx:d03db915ed096f92
-      build_id: bd-d03db915ed096f92_2
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/52/522178976abd5e47ee4e8c22df3b92338d6b2ab3bdc861d2e76959f2819d6dff/data
     linux/arm64:
-      name: oras://community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_r-seurat_r-soupx:87c6fe0f662f671b
-      build_id: bd-87c6fe0f662f671b_2
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/1f/1faff80b1c7f814a6074b03fc9e0e9ae51198a7012a7dd8a4cbb0c54e1c665a4/data
+      name: oras://community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_r-seurat_r-soupx:db0390f4ad8517b4
+      build_id: bd-db0390f4ad8517b4_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/98/9881bb95c3f961896f6b07b8295acd21e646f57806de9b87987d8b93ab8b3a00/data
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_r-seurat_r-soupx:e00aeb417f2d96b2
+      build_id: bd-e00aeb417f2d96b2_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/0c/0c0b6325579ee627b224b0cef44121927d9fb5535981b1bbfe028472d3527cd0/data
   conda:
     linux/amd64:
-      lock_file: modules/local/soupx/.conda-lock/linux_amd64-bd-7781aaec9e889d55_2.txt
+      lock_file: modules/local/soupx/.conda-lock/linux_amd64-bd-d3ea3dd024a891ec_1.txt
     linux/arm64:
-      lock_file: modules/local/soupx/.conda-lock/linux_arm64-bd-535832945156f895_2.txt
+      lock_file: modules/local/soupx/.conda-lock/linux_arm64-bd-2a8d199044a92000_1.txt
