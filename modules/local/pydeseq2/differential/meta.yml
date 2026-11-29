@@ -48,25 +48,25 @@ maintainers:
   - "@nictru"
 containers:
   docker:
-    linux/amd64:
-      name: community.wave.seqera.io/library/pydeseq2_differential:42831fea4fd7c416
-      build_id: bd-42831fea4fd7c416_1
-      scan_id: sc-73b24e7018cc2af8_1
     linux/arm64:
-      name: community.wave.seqera.io/library/pydeseq2_differential:9a1f81f4b5f29ff3
-      build_id: bd-9a1f81f4b5f29ff3_1
-      scan_id: sc-88932463ec37ca5e_1
+      name: community.wave.seqera.io/library/pydeseq2_differential:a3656cf95b653d24
+      build_id: bd-a3656cf95b653d24_1
+      scan_id: sc-355e562ecd05b83d_1
+    linux/amd64:
+      name: community.wave.seqera.io/library/pydeseq2_differential:c1892c16a33061da
+      build_id: bd-c1892c16a33061da_1
+      scan_id: sc-b913662d495f66d5_1
   singularity:
     linux/arm64:
-      name: oras://community.wave.seqera.io/library/pydeseq2_differential:c99d0709b2d5bd74
-      build_id: bd-c99d0709b2d5bd74_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/66/66e86197f026938b2273d24dc545b6a9f195699bafe7739e06f7875ca81568a1/data
+      name: oras://community.wave.seqera.io/library/pydeseq2_differential:c0e8573ca8440b64
+      build_id: bd-c0e8573ca8440b64_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/45/45301e2c5e8871db3382819243a4550dbf9b15a9155cb5ebff1e8a7c1e54c0e4/data
     linux/amd64:
-      name: oras://community.wave.seqera.io/library/pydeseq2_differential:0ea19933605d13fb
-      build_id: bd-0ea19933605d13fb_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/77/779736ea3b01e9f685d5a23697524e4a558e59284a73a51c779713cb697a4f59/data
+      name: oras://community.wave.seqera.io/library/pydeseq2_differential:0d52e7ed562025e9
+      build_id: bd-0d52e7ed562025e9_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/4c/4ca66d09a8b04a5940ff9ff54532c81d75f75ad748b96e9800fd1aa59bec6a31/data
   conda:
     linux/amd64:
-      lock_file: modules/local/pydeseq2/differential/.conda-lock/linux_amd64-bd-42831fea4fd7c416_1.txt
+      lock_file: modules/local/pydeseq2/differential/.conda-lock/linux_amd64-bd-c1892c16a33061da_1.txt
     linux/arm64:
-      lock_file: modules/local/pydeseq2/differential/.conda-lock/linux_arm64-bd-9a1f81f4b5f29ff3_1.txt
+      lock_file: modules/local/pydeseq2/differential/.conda-lock/linux_arm64-bd-a3656cf95b653d24_1.txt
