@@ -44,6 +44,7 @@ jobs:
     outputs:
       targets: ${{ steps.set-targets.outputs.targets }}
       total_targets: ${{ steps.set-targets.outputs.total_targets }}
+      gpu_shards: ${{ steps.set-gpu-shards.outputs.total_shards }}
     steps:
       - name: Clean Workspace # Purge the workspace in case it's running on a self-hosted runner
         run: |
@@ -83,6 +84,13 @@ jobs:
         with:
           max_shards: 10
           tags: pipeline
+
+      - name: Find affected GPU tests
+        id: set-gpu-shards
+        uses: ./.github/actions/get-shards
+        with:
+          max_shards: 1
+          tags: gpu
 
       - name: build test matrix
         id: set-targets
@@ -181,8 +189,39 @@ jobs:
           name: pr-comment-fragment-${{ strategy.job-index }}
           path: pr-comment-fragment/
 
+  nf-test-gpu:
+    name: GPU modules | docker
+    needs: [nf-test-changes]
+    if: needs.nf-test-changes.outputs.gpu_shards == '1'
+    permissions:
+      contents: read
+    runs-on:
+      - runs-on=${{ github.run_id }}-nf-test-gpu
+      - family=g4dn.xlarge
+      - image=ubuntu24-gpu-x64
+      - volume=100gb
+    timeout-minutes: 30
+    env:
+      NXF_VERSION: "26.04.6"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check GPU availability
+        run: nvidia-smi -L
+
+      - name: Run GPU nf-tests
+        uses: ./.github/actions/nf-test
+        with:
+          profile: docker
+          shard: 1
+          total_shards: 1
+          tags: gpu
+
   confirm-pass:
-    needs: [nf-test]
+    needs: [nf-test-changes, nf-test, nf-test-gpu]
     if: always()
     runs-on: # use self-hosted runners
       - runs-on=${{ github.run_id }}-confirm-pass
