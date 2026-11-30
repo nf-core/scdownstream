@@ -105,13 +105,14 @@ nextflow run . -profile test_qc_only,docker --outdir results/qc
 
 | Profile        | Scenario                                              |
 | -------------- | ----------------------------------------------------- |
-| `test`         | De novo integration                                   |
+| `test_denovo`  | De novo integration                                   |
 | `test_qc_only` | Quality control and per-cell annotation               |
 | `test_extend`  | Extend an existing atlas with a query dataset         |
 | `test_mapping` | Map a query dataset to scVI and Symphony references   |
 | `test_sub`     | Reintegrate each label in an existing atlas using PCA |
 
 The pipeline nf-test suites use these profiles for the same scenarios. In the nf-test command, `+docker` adds Docker to the profile selected by each suite.
+The `test` profile is an alias for `test_denovo`.
 
 Each nf-core pipeline should be set up with a minimal set of test data.
 GitHub Actions runs the pipeline on this data to ensure it runs through and exits successfully.
