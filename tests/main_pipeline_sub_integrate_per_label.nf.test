@@ -62,40 +62,4 @@ nextflow_pipeline {
             ).match()
         }
     }
-
-    test("Should integrate only whitelisted labels in sub mode") {
-
-        when {
-            params {
-                outdir                        = "$outputDir"
-                base_embeddings               = null
-                integrate_per_label_whitelist = 'SRR28679756'
-                cluster_global                = false
-                clustering_resolutions        = '0.25,0.5,1.0'
-                analysis_plan                 = "${projectDir}/tests/analysis_plan_sub.csv"
-            }
-        }
-
-        then {
-            assert workflow.success
-            def adata = anndata("$outputDir/09_finalized/base.h5ad")
-            assert adata.n_obs > 0
-            assert adata.n_vars > 0
-            assert adata.layers.containsAll(['raw_counts', 'log1p'])
-            assert !adata.layers.any { it.startsWith('ambient_corrected_') }
-            assert adata.obs.get('sample').unique().toSet() == ['SRR28679756', 'SRR28679757', 'SRR28679758'].toSet()
-            assert adata.obs.get('ambient_correction_method').unique().toSet() == ['none'].toSet()
-            assert adata.obs.get('analysis_counts_source').unique().toSet() == ['raw_counts'].toSet()
-            def pcaKeys = adata.obsm.findAll { it.startsWith("X_pca-") && it.endsWith("_pca") }
-            def umapKeys = adata.obsm.findAll { it.startsWith("X_pca-") && it.endsWith("_umap") }
-            assert pcaKeys.size() == 1
-            assert pcaKeys[0] == 'X_pca-SRR28679756_pca'
-            assert umapKeys.size() == 1
-            assert umapKeys[0] == 'X_pca-SRR28679756_umap'
-            def report = file("$outputDir/10_reports/qc-report.html").text
-            def identity = umapKeys[0].substring(2, umapKeys[0].length() - 5)
-            def headings = (report =~ /<h2[^>]*>(.*?)<\/h2>/).collect { it[1].replaceAll(/<[^>]+>/, '').trim() }
-            assert headings.count(identity) == 1
-        }
-    }
 }

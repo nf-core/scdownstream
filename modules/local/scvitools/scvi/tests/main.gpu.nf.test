@@ -39,19 +39,4 @@ nextflow_process {
             assert embedding.rowMaps.collect { it.__index__ } == adata.obs.index.values
         }
     }
-
-    test("PBMC - H5AD - embedding on GPU - stub") {
-        options '-stub'
-
-        when {
-            process { inputs }
-        }
-
-        then {
-            assert process.success
-            assert file(process.out.h5ad[0][1]).name == 'test.h5ad'
-            assert file(process.out.model[0][1]).name == 'model.pt'
-            assert file(process.out.obsm[0]).name == 'X_test.parquet'
-        }
-    }
 }

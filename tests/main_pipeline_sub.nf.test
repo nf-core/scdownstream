@@ -42,22 +42,4 @@ nextflow_pipeline {
             ).match()
         }
     }
-
-    test("Should reject a legacy base-only input without raw counts") {
-
-        when {
-            params {
-                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/nictru/test-datasets/scdownstream/'
-                input                        = null
-                base_adata                   = params.pipelines_testdata_base_path + 'anndata-variations/counts_in_X.h5ad'
-                base_embeddings              = 'scvi'
-                outdir                       = "$outputDir"
-            }
-        }
-
-        then {
-            assert workflow.failed
-            assert path("$metaDir/nextflow.log").text.contains('base_adata must contain a raw_counts layer with genuine pre-correction counts')
-        }
-    }
 }

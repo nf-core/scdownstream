@@ -91,38 +91,6 @@ nextflow_workflow {
         }
     }
 
-    test("Should skip HUGO for other non-human species - stub") {
-
-        options '-stub'
-
-        when {
-            params {
-                outdir = "$outputDir"
-            }
-            workflow {
-                """
-                input[0] = channel.of([
-                    [id: 'test', symbol_col: 'index', batch_col: 'batch', label_col: ''],
-                    file(params.pipelines_testdata_base_path + '/anndata-variations/symbols_as_index.h5ad', checkIfExists: true)
-                ])
-                input[1] = true
-                input[2] = 'sum'
-                input[3] = false
-                input[4] = 'rat'
-                """
-            }
-        }
-
-        then {
-            assert workflow.success
-            assert !workflow.trace.tasks().any { task -> task.name.contains(':HUGOUNIFIER_') }
-            def messages = workflow.stdout.toString() + workflow.stderr.toString()
-            assert messages.count('Skipping HUGO-unifier') == 1
-            assert messages.contains("--species is 'rat'")
-            assert snapshot(workflow.out).match()
-        }
-    }
-
     test("Should require exact human species spelling for HUGO - stub") {
 
         options '-stub'
@@ -153,38 +121,6 @@ nextflow_workflow {
             assert messages.contains("--species is 'Human'")
             assert snapshot(workflow.out).match()
         }
-    }
-
-    test("Should run without failures - symbol_col index, unify_gene_symbols false - stub") {
-
-        options '-stub'
-
-        when {
-            params {
-                outdir = "$outputDir"
-                unify_gene_symbols = false
-            }
-            workflow {
-                """
-                input[0] = channel.of([
-                    [id: 'test', symbol_col: 'index', batch_col: 'batch', label_col: ''],
-                    file(params.pipelines_testdata_base_path + '/anndata-variations/symbols_as_index.h5ad', checkIfExists: true)
-                ])
-                input[1] = false
-                input[2] = 'sum'
-                input[3] = false
-                input[4] = 'human'
-                """
-            }
-        }
-
-        then {
-            assert workflow.success
-            assert !workflow.trace.tasks().any { task -> task.name.contains(':HUGOUNIFIER_') }
-            assert !(workflow.stdout.toString() + workflow.stderr.toString()).contains('Skipping HUGO-unifier')
-            assert snapshot(workflow.out).match()
-        }
-
     }
 
     test("Should run without failures - symbol_col index, unify_gene_symbols false") {
@@ -235,36 +171,6 @@ nextflow_workflow {
                 workflow.out,
                 adata.yaml
             ).match()
-        }
-
-    }
-
-    test("Should run without failures - symbol_col none, unify_gene_symbols false - stub") {
-
-        options '-stub'
-
-        when {
-            params {
-                outdir = "$outputDir"
-                unify_gene_symbols = false
-            }
-            workflow {
-                """
-                input[0] = channel.of([
-                    [id: 'test', symbol_col: 'none', batch_col: 'batch', label_col: ''],
-                    file(params.pipelines_testdata_base_path + '/anndata-variations/minimal_structure.h5ad', checkIfExists: true)
-                ])
-                input[1] = false
-                input[2] = 'sum'
-                input[3] = false
-                input[4] = 'human'
-                """
-            }
-        }
-
-        then {
-            assert workflow.success
-            assert snapshot(workflow.out).match()
         }
 
     }

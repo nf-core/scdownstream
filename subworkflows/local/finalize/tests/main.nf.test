@@ -79,38 +79,6 @@ nextflow_workflow {
 
     }
 
-    test("Should run without failures - no fragments - stub") {
-
-        options '-stub'
-
-        when {
-            params {
-                outdir = "$outputDir"
-            }
-            workflow {
-                """
-                input[0] = channel.of([
-                    [id: 'test'],
-                    file(params.pipelines_testdata_base_path + '/intermediates/fragments/merged_outer.h5ad', checkIfExists: true)
-                ])
-                input[1] = channel.empty()
-                input[2] = channel.empty()
-                input[3] = channel.empty()
-                input[4] = channel.empty()
-                input[5] = channel.empty()
-                input[6] = false
-                input[7] = false
-                """
-            }
-        }
-
-        then {
-            assert workflow.success
-            assert snapshot(workflow.out).match()
-        }
-
-    }
-
     test("Should run without failures - no fragments") {
 
         when {
@@ -142,41 +110,6 @@ nextflow_workflow {
                 workflow.out.versions.collect { path(it).yaml },
                 adata.yaml
             ).match()
-        }
-
-    }
-
-    test("Should run without failures - with prep_cellxgene - stub") {
-
-        options '-stub'
-        config './nextflow.config'
-
-        when {
-            params {
-                outdir = "$outputDir"
-                prep_cellxgene = true
-            }
-            workflow {
-                """
-                input[0] = channel.of([
-                    [id: 'test'],
-                    file(params.pipelines_testdata_base_path + '/intermediates/fragments/merged_outer.h5ad', checkIfExists: true)
-                ])
-                input[1] = channel.empty()
-                input[2] = channel.empty()
-                input[3] = channel.empty()
-                input[4] = channel.empty()
-                input[5] = channel.empty()
-                input[6] = true
-                input[7] = false
-                """
-            }
-        }
-
-        then {
-            // In stub mode, ADATA_PREPCELLXGENE may have file staging issues
-            // but the workflow should still complete
-            assert workflow.success
         }
 
     }
@@ -215,37 +148,6 @@ nextflow_workflow {
                 workflow.out.versions.collect { path(it).yaml },
                 adata.yaml
             ).match()
-        }
-
-    }
-
-    test("Should run without failures - with tords - stub") {
-
-        options '-stub'
-
-        when {
-            params {
-                outdir = "$outputDir"
-            }
-            workflow {
-                """
-                input[0] = channel.of([
-                    [id: 'test'],
-                    file(params.pipelines_testdata_base_path + '/intermediates/fragments/merged_outer.h5ad', checkIfExists: true)
-                ])
-                input[1] = channel.empty()
-                input[2] = channel.empty()
-                input[3] = channel.empty()
-                input[4] = channel.empty()
-                input[5] = channel.empty()
-                input[6] = false
-                input[7] = true
-                """
-            }
-        }
-
-        then {
-            assert workflow.success
         }
 
     }

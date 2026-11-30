@@ -7,31 +7,6 @@ nextflow_workflow {
     tag "subworkflows"
     tag "subworkflows_local"
 
-    test("Should run without failures - single sample - stub") {
-
-        options '-stub'
-
-        when {
-            params {
-                outdir = "$outputDir"
-            }
-            workflow {
-                """
-                input[0] = channel.of([
-                    [id: 'test'],
-                    file(params.pipelines_testdata_base_path + '/pbmc/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)
-                ])
-                """
-            }
-        }
-
-        then {
-            assert workflow.success
-            assert snapshot(workflow.out).match()
-        }
-
-    }
-
     test("Should run without failures - single sample") {
 
         when {

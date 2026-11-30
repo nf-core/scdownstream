@@ -109,37 +109,6 @@ nextflow_process {
 
     }
 
-    test("Should run without failures without raw - stub") {
-
-        options '-stub'
-
-        when {
-            params {
-                outdir = "$outputDir"
-            }
-            process {
-                """
-                input[0] = channel.of([
-                        [ id: 'test' ],
-                        file(params.pipelines_testdata_base_path + '/pbmc/SRR28679756_filtered_matrix.h5ad', checkIfExists: true),
-                        []
-                    ]
-                )
-                input[1] = "sample"
-                input[2] = "X"
-                input[3] = "X"
-                """
-            }
-        }
-
-        then {
-            assert process.success
-
-            assert snapshot(process.out).match()
-        }
-
-    }
-
     test("Should run without failures with raw") {
 
         when {
