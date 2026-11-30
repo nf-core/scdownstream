@@ -3,27 +3,13 @@ nextflow_pipeline {
     name "Test Workflow main.nf - integrate per label"
     script "main.nf"
     tag "pipeline"
+    profile "test_sub"
 
     test("Should integrate each label in sub mode") {
 
         when {
             params {
-                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/nictru/test-datasets/scdownstream/'
-                outdir                       = "$outputDir"
-                input                        = null
-                base_adata                   = params.pipelines_testdata_base_path + 'extension_base/merged.h5ad'
-                base_embeddings              = 'scvi'
-                base_label_col               = 'sample'
-                integrate_per_label          = true
-                integration_methods          = 'pca'
-                integration_n_features       = -1
-                normalization_method         = 'log1p'
-                cluster_global               = true
-                cluster_per_label            = false
-                clustering_resolutions       = '0.5'
-                skip_liana                   = true
-                de_methods                   = ''
-                analysis_plan                = null
+                outdir = "$outputDir"
             }
         }
 
@@ -81,21 +67,11 @@ nextflow_pipeline {
 
         when {
             params {
-                pipelines_testdata_base_path  = 'https://raw.githubusercontent.com/nictru/test-datasets/scdownstream/'
                 outdir                        = "$outputDir"
-                input                         = null
-                base_adata                    = params.pipelines_testdata_base_path + 'extension_base/merged.h5ad'
                 base_embeddings               = null
-                base_label_col                = 'sample'
-                integrate_per_label           = true
                 integrate_per_label_whitelist = 'SRR28679756'
-                integration_methods           = 'pca'
-                integration_n_features        = -1
-                normalization_method          = 'log1p'
                 cluster_global                = false
-                cluster_per_label             = false
-                skip_liana                    = true
-                de_methods                    = ''
+                clustering_resolutions        = '0.25,0.5,1.0'
                 analysis_plan                 = "${projectDir}/tests/analysis_plan_sub.csv"
             }
         }
@@ -127,21 +103,12 @@ nextflow_pipeline {
 
         when {
             params {
-                pipelines_testdata_base_path  = 'https://raw.githubusercontent.com/nictru/test-datasets/scdownstream/'
                 outdir                        = "$outputDir"
-                input                         = null
-                base_adata                    = params.pipelines_testdata_base_path + 'extension_base/merged.h5ad'
                 base_embeddings               = null
                 base_label_col                = 'analysis_counts_source'
-                integrate_per_label           = true
                 integrate_per_label_whitelist = 'raw_counts'
-                integration_methods           = 'pca'
-                integration_n_features        = -1
-                normalization_method          = 'log1p'
                 cluster_global                = false
-                cluster_per_label             = false
-                skip_liana                    = true
-                de_methods                    = ''
+                clustering_resolutions        = '0.25,0.5,1.0'
                 analysis_plan                 = "${projectDir}/tests/analysis_plan_sub.csv"
             }
         }
