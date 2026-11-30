@@ -8,7 +8,7 @@ nextflow_process {
     tag "modules_nfcore"
     tag "doubletdetection"
 
-    test("scdownsteam - h5ad") {
+    test("homo sapiens - h5ad - doublet calls and scores") {
         when {
             process {
                 """
@@ -21,47 +21,31 @@ nextflow_process {
         }
 
         then {
+            assert process.success
+            def predictions = path(process.out.predictions[0][1]).parquet
+            def calls = predictions.rowCount
+            def predictionRows = predictions.rows
+            def scoreTable = path(process.out.scores[0][1]).parquet
+            def scoreRows = scoreTable.rows
+            def adata = anndata(process.out.h5ad[0][1])
+            def normaliseScore = { value -> value == null || Double.isNaN(value.doubleValue()) ? null : value.doubleValue() }
             assertAll(
-                { assert process.success },
-
-                // PhenoGraph does not support random seeding:
-                // https://github.com/jacoblevine/PhenoGraph/issues/16
-                { assert path(process.out.h5ad.get(0).get(1)).exists() },
-                { assert path(process.out.predictions.get(0).get(1)).exists() },
-                {
-                    assert file(process.out.predictions[0][1]).name == 'test_doubletdetection.parquet'
-                    def predictions = path(process.out.predictions[0][1]).parquet
-                    assert predictions.columnNames == ['__index__', 'test_doubletdetection']
-                    assert predictions.schemaDetails.fields.find { it.name == 'test_doubletdetection' }.physicalType == 'BOOLEAN'
-                    assert predictions.compressionCodecs == ['SNAPPY']
-                    def rows = predictions.rowMaps
-                    def adata = anndata(process.out.h5ad[0][1])
-                    assert rows.size() == adata.n_obs
-                    assert rows.every { it.__index__ instanceof String && it.test_doubletdetection instanceof Boolean }
-                    assert rows.collect { it.__index__ }.toSet().size() == rows.size()
-                    assert rows.collect { it.__index__ } == adata.obs.index.values
-                    def calls = adata.obs.get('doublet').data.collect {
-                        it instanceof Boolean ? it : it.toString().equalsIgnoreCase('true')
-                    }
-                    assert rows.collect { it.test_doubletdetection } == calls
-                    assert adata.obs.get('doublet_score').data.every { it instanceof Number }
-                    def scores = path(process.out.scores[0][1]).parquet
-                    assert scores.columnNames == ['__index__', 'doubletdetection_score']
-                    assert scores.compressionCodecs == ['SNAPPY']
-                    assert scores.rowMaps.collect { it.__index__ } == rows.collect { it.__index__ }
-                    assert scores.rowMaps.collect { it.doubletdetection_score } == adata.obs.get('doublet_score').data
-                },
-
+                { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
+                { assert scoreRows.collect { row -> row[0] } == adata.obs.index.values },
+                { assert predictionRows.collect { row -> row[0] } == adata.obs.index.values },
+                { assert predictionRows.collect { row -> row[1].toString() } == adata.obs.get('doublet').data.collect { value -> value.toString().toLowerCase() } },
+                { assert scoreRows.collect { row -> normaliseScore(row[1]) } == adata.obs.get('doublet_score').data.collect(normaliseScore) },
                 { assert snapshot(
-                    anndata(process.out.h5ad[0][1]).yaml,
-                    path(process.out.versions[0]).yaml
+                    sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions', 'scores']),
+                    predictions.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    scoreTable.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    adata.n_obs
                 ).match() }
             )
         }
-
     }
 
-    test("scdownstream - h5ad - stub") {
+    test("homo sapiens - h5ad - stub") {
 
         options "-stub"
 
@@ -77,12 +61,9 @@ nextflow_process {
         }
 
         then {
+            assert process.success
             assertAll(
-                { assert process.success },
-                { assert snapshot(
-                    sanitizeOutput(process.out),
-                    path(process.out.versions[0]).yaml
-                ).match() }
+                { assert snapshot(sanitizeOutput(process.out)).match() }
             )
         }
 

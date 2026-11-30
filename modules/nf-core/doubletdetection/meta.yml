@@ -30,10 +30,10 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1', single_end:false ]`
-      - "*.h5ad":
+      - "${prefix}.h5ad":
           type: file
           description: H5AD anndata object
-          pattern: "*.h5ad"
+          pattern: "${prefix}.h5ad"
           ontologies: []
   predictions:
     - - meta:

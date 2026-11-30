@@ -2,6 +2,7 @@
 
 import os
 import platform
+from importlib.metadata import version
 from pathlib import Path
 
 os.environ["MPLCONFIGDIR"] = "./tmp"
@@ -40,6 +41,7 @@ versions = {
         "anndata": ad.__version__,
         "doubletdetection": doubletdetection.__version__,
         "pyarrow": pyarrow.__version__,
+        "pyyaml": version("PyYAML"),
     }
 }
 

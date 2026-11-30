@@ -39,7 +39,7 @@ process QUARTO_NOTEBOOK {
     task.ext.when == null || task.ext.when
 
     script:
-    def args = task.ext.args ?: ''
+    def args   = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
     // Implicit parameters can be overwritten by supplying a value with parameters
     notebook_parameters = [
@@ -67,19 +67,19 @@ process QUARTO_NOTEBOOK {
     export XDG_CACHE_HOME="./.xdg_cache_home"
     export XDG_DATA_HOME="./.xdg_data_home"
 
-    # Keep Quarto session directories out of project discovery when using task-local scratch.
     if [ "\${TMPDIR:-}" = . ]; then
         mkdir -p .quarto-tmp
         export TMPDIR="\$PWD/.quarto-tmp" TMP="\$PWD/.quarto-tmp"
     fi
 
-    # Wave pixi images ship CA certificates in the environment prefix rather than /etc/ssl/certs
+    # Wave environments keep CA certificates in the environment prefix.
     if [ -z "\${SYSTEM_CERTIFICATE_PATH:-}" ]; then
-        if [ -n "\${CONDA_PREFIX:-}" ] && [ -f "\${CONDA_PREFIX}/ssl/cacert.pem" ]; then
-            export SYSTEM_CERTIFICATE_PATH="\${CONDA_PREFIX}/ssl/cacert.pem"
-        elif [ -f /opt/wave/.pixi/envs/default/ssl/cacert.pem ]; then
-            export SYSTEM_CERTIFICATE_PATH=/opt/wave/.pixi/envs/default/ssl/cacert.pem
-        fi
+        for cert in "\${CONDA_PREFIX:-}/ssl/cacert.pem" /opt/wave/.pixi/envs/default/ssl/cacert.pem; do
+            if [ -r "\$cert" ]; then
+                export SYSTEM_CERTIFICATE_PATH="\$cert"
+                break
+            fi
+        done
     fi
 
     # Without a _quarto.yml here, Quarto searches parent directories for a project and can
@@ -102,10 +102,10 @@ process QUARTO_NOTEBOOK {
 
     # Render notebook
     quarto render \\
-        ${notebook} \\
+        "${notebook}" \\
         ${args} \\
         --execute-params params.yml \\
-        --output ${prefix}.html
+        --output "${prefix}.html"
 
     # Check that notebook package versions is exported
     if [ ! -f versions.csv ]; then
@@ -138,7 +138,7 @@ process QUARTO_NOTEBOOK {
     fi
     set -u
 
-    touch ${prefix}.html
+    touch "${prefix}.html"
     touch params.yml
     cat <<-END_VERSIONS > versions.yml
     "${task.process}": stub

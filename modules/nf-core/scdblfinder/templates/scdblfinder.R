@@ -74,7 +74,9 @@ writeLines(
         paste('    singlecellexperiment:', as.character(packageVersion('SingleCellExperiment'))),
         paste('    biocparallel:', as.character(packageVersion('BiocParallel'))),
         paste('    rhdf5:', as.character(packageVersion('rhdf5'))),
-        paste('    arrow:', as.character(packageVersion('arrow')))
+        paste('    arrow:', as.character(packageVersion('arrow'))),
+        paste('    tidyverse:', as.character(packageVersion('tidyverse'))),
+        paste('    xgboost:', as.character(packageVersion('xgboost')))
     ),
     'versions.yml'
 )

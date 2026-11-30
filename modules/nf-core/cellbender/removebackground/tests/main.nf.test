@@ -2,15 +2,18 @@ nextflow_process {
     name 'Test Process CELLBENDER_REMOVEBACKGROUND'
     script '../main.nf'
     process 'CELLBENDER_REMOVEBACKGROUND'
+    config './nextflow.config'
 
     tag "modules"
     tag "modules_nfcore"
     tag "cellbender/removebackground"
     tag "cellbender"
 
-    test("test_cellbender_removebackground") {
-        config './epochs.config'
+    test("homo sapiens - h5ad - background removal") {
         when {
+            params {
+                module_args = '--epochs 5'
+            }
             process {
                 """
                 input[0] = [
@@ -22,25 +25,41 @@ nextflow_process {
         }
         then {
             assert process.success
-            assertAll(
-                {assert snapshot(
-                        process.out.findAll { key, val -> key.startsWith('versions') },
-                        process.out.h5.collect{file(it[1]).name},
-                        process.out.filtered_h5.collect{file(it[1]).name},
-                        process.out.posterior_h5.collect{file(it[1]).name},
-                        process.out.barcodes.collect{file(it[1]).name},
-                        process.out.metrics.collect{file(it[1]).name},
-                        process.out.report.collect{file(it[1]).name},
-                        process.out.pdf.collect{file(it[1]).name},
-                        process.out.log.collect{file(it[1]).name},
-                        process.out.checkpoint.collect{file(it[1]).name}
-                    ).match()
+            def hdfGroups = ['h5', 'filtered_h5', 'posterior_h5'].collectEntries { channelName ->
+                def file = new File(process.out[channelName][0][1].toString())
+                def groups = new io.jhdf.HdfFile(file).withCloseable { h5 ->
+                    h5.children.keySet().toList().sort()
                 }
+                [(channelName): groups]
+            }
+            def listing = ['tar', '-tzf', process.out.checkpoint[0][1].toString()].execute()
+            def checkpointEntries = listing.text.readLines().collect { entry -> entry.replaceFirst(/^[0-9a-f]+_/, '') }.sort()
+            assert listing.waitFor() == 0
+            def barcodes = path(process.out.barcodes[0][1]).readLines()
+            def metricNames = path(process.out.metrics[0][1]).readLines().collect { line -> line.split(',', 2)[0] }
+            def reportTitle = path(process.out.report[0][1]).readLines().find { line -> line.contains('<title>') }?.trim()
+            def pdfSignature = new File(process.out.pdf[0][1].toString()).withInputStream { stream ->
+                new String(stream.readNBytes(5), java.nio.charset.StandardCharsets.US_ASCII)
+            }
+            def completed = path(process.out.log[0][1]).readLines().any { line -> line.endsWith('Completed remove-background.') }
+            assertAll(
+                { assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: [
+                        'h5', 'filtered_h5', 'posterior_h5', 'barcodes', 'metrics', 'report', 'pdf', 'log', 'checkpoint'
+                    ]),
+                    hdfGroups,
+                    checkpointEntries,
+                    barcodes && barcodes.every { barcode -> barcode },
+                    metricNames,
+                    reportTitle,
+                    pdfSignature,
+                    completed
+                ).match() }
             )
         }
     }
 
-    test("test_cellbender_removebackground - stub") {
+    test("homo sapiens - h5ad - stub") {
         options '-stub'
         when {
             process {
@@ -55,7 +74,7 @@ nextflow_process {
         then {
             assert process.success
             assertAll(
-                {assert snapshot(process.out).match()}
+                { assert snapshot(sanitizeOutput(process.out)).match() }
             )
         }
     }

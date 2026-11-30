@@ -8,6 +8,7 @@ os.environ["MPLCONFIGDIR"] = "./tmp/mpl"
 os.environ["NUMBA_CACHE_DIR"] = "./tmp/numba"
 
 import platform
+from importlib.metadata import version
 from pathlib import Path
 
 import pyarrow
@@ -27,6 +28,10 @@ if batch_col and adata.obs[batch_col].nunique() > 1:
     kwargs["batch_key"] = batch_col
 
 sc.pp.scrublet(adata, **kwargs)
+if "batch_key" in kwargs:
+    # H5AD requires string keys in nested metadata.
+    scrublet = adata.uns["scrublet"]
+    scrublet["batches"] = {str(batch): results for batch, results in scrublet["batches"].items()}
 
 adata.obs["predicted_doublet"] = adata.obs["predicted_doublet"].astype(bool)
 df = adata.obs[["predicted_doublet"]].copy()
@@ -50,6 +55,9 @@ versions = {
         "python": platform.python_version(),
         "scanpy": sc.__version__,
         "pyarrow": pyarrow.__version__,
+        "pyyaml": version("PyYAML"),
+        "pynndescent": version("pynndescent"),
+        "scikit-image": version("scikit-image"),
     }
 }
 

@@ -1,68 +1,4 @@
 Changes in component 'nf-core/quarto/notebook'
-Changes in 'quarto/notebook/main.nf':
---- modules/nf-core/quarto/notebook/main.nf
-+++ modules/nf-core/quarto/notebook/main.nf
-@@ -16,8 +16,8 @@
-     label 'process_low'
-     conda "${moduleDir}/environment.yml"
-     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
--        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/28/28717ccd9ce22dbfc219f3db088d5a1fc2ca1f575b5c65621218596dcdbaac95/data'
--        : 'community.wave.seqera.io/library/jupyter_matplotlib_papermill_quarto_r-rmarkdown:6d15193ce3dfc665'}"
-+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/87/871b6b57493beb206e167a7cca185c849f0123262f080081587eff002f6e73ba/data'
-+        : 'community.wave.seqera.io/library/anndata_ipykernel_jupyter_matplotlib-base_pruned:42a89a823d1d3e9d'}"
- 
-     input:
-     tuple val(meta), path(notebook)
-@@ -66,6 +66,21 @@
-     # Set environment variables needed for Quarto rendering
-     export XDG_CACHE_HOME="./.xdg_cache_home"
-     export XDG_DATA_HOME="./.xdg_data_home"
-+
-+    # Keep Quarto session directories out of project discovery when using task-local scratch.
-+    if [ "\${TMPDIR:-}" = . ]; then
-+        mkdir -p .quarto-tmp
-+        export TMPDIR="\$PWD/.quarto-tmp" TMP="\$PWD/.quarto-tmp"
-+    fi
-+
-+    # Wave pixi images ship CA certificates in the environment prefix rather than /etc/ssl/certs
-+    if [ -z "\${SYSTEM_CERTIFICATE_PATH:-}" ]; then
-+        if [ -n "\${CONDA_PREFIX:-}" ] && [ -f "\${CONDA_PREFIX}/ssl/cacert.pem" ]; then
-+            export SYSTEM_CERTIFICATE_PATH="\${CONDA_PREFIX}/ssl/cacert.pem"
-+        elif [ -f /opt/wave/.pixi/envs/default/ssl/cacert.pem ]; then
-+            export SYSTEM_CERTIFICATE_PATH=/opt/wave/.pixi/envs/default/ssl/cacert.pem
-+        fi
-+    fi
- 
-     # Without a _quarto.yml here, Quarto searches parent directories for a project and can
-     # pick one outside the task (https://github.com/quarto-dev/quarto-cli/issues/14980)
-
-Changes in 'quarto/notebook/environment.yml':
---- modules/nf-core/quarto/notebook/environment.yml
-+++ modules/nf-core/quarto/notebook/environment.yml
-@@ -4,11 +4,15 @@
-   - conda-forge
-   - bioconda
- dependencies:
--  # renovate: datasource=conda depName=conda-forge/quarto
-+  - conda-forge::anndata=0.12.10
-+  - conda-forge::ipykernel=7.2.0
-   - conda-forge::jupyter=1.1.1
--  - conda-forge::matplotlib=3.10.3
--  - conda-forge::papermill=2.6.0
--  - conda-forge::python=3.12.11
--  - conda-forge::quarto=1.7.31
--  - conda-forge::r-base=4.4.3
--  - conda-forge::r-rmarkdown=2.29
-+  - conda-forge::matplotlib-base=3.10.8
-+  - conda-forge::numpy=2.4.3
-+  - conda-forge::pandas=2.3.3
-+  - conda-forge::papermill=2.7.0
-+  - conda-forge::pip=26.2.2
-+  - conda-forge::python=3.14.3
-+  - conda-forge::scanpy=1.12
-+  - pip:
-+      - quarto-cli==1.11.9
-
 Changes in 'quarto/notebook/meta.yml':
 --- modules/nf-core/quarto/notebook/meta.yml
 +++ modules/nf-core/quarto/notebook/meta.yml
@@ -95,55 +31,312 @@ Changes in 'quarto/notebook/meta.yml':
 +    linux/arm64:
 +      lock_file: modules/nf-core/quarto/notebook/.conda-lock/linux_arm64-bd-6da6b00bd59b9be8_1.txt
 
-'modules/nf-core/quarto/notebook/.conda-lock/linux_arm64-bd-6da6b00bd59b9be8_1.txt' was created
-'modules/nf-core/quarto/notebook/.conda-lock/linux_amd64-bd-42a89a823d1d3e9d_1.txt' was created
+Changes in 'quarto/notebook/main.nf':
+--- modules/nf-core/quarto/notebook/main.nf
++++ modules/nf-core/quarto/notebook/main.nf
+@@ -16,8 +16,8 @@
+     label 'process_low'
+     conda "${moduleDir}/environment.yml"
+     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/28/28717ccd9ce22dbfc219f3db088d5a1fc2ca1f575b5c65621218596dcdbaac95/data'
+-        : 'community.wave.seqera.io/library/jupyter_matplotlib_papermill_quarto_r-rmarkdown:6d15193ce3dfc665'}"
++        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/87/871b6b57493beb206e167a7cca185c849f0123262f080081587eff002f6e73ba/data'
++        : 'community.wave.seqera.io/library/anndata_ipykernel_jupyter_matplotlib-base_pruned:42a89a823d1d3e9d'}"
+ 
+     input:
+     tuple val(meta), path(notebook)
+@@ -39,7 +39,7 @@
+     task.ext.when == null || task.ext.when
+ 
+     script:
+-    def args = task.ext.args ?: ''
++    def args   = task.ext.args ?: ''
+     def prefix = task.ext.prefix ?: "${meta.id}"
+     // Implicit parameters can be overwritten by supplying a value with parameters
+     notebook_parameters = [
+@@ -67,6 +67,21 @@
+     export XDG_CACHE_HOME="./.xdg_cache_home"
+     export XDG_DATA_HOME="./.xdg_data_home"
+ 
++    if [ "\${TMPDIR:-}" = . ]; then
++        mkdir -p .quarto-tmp
++        export TMPDIR="\$PWD/.quarto-tmp" TMP="\$PWD/.quarto-tmp"
++    fi
++
++    # Wave environments keep CA certificates in the environment prefix.
++    if [ -z "\${SYSTEM_CERTIFICATE_PATH:-}" ]; then
++        for cert in "\${CONDA_PREFIX:-}/ssl/cacert.pem" /opt/wave/.pixi/envs/default/ssl/cacert.pem; do
++            if [ -r "\$cert" ]; then
++                export SYSTEM_CERTIFICATE_PATH="\$cert"
++                break
++            fi
++        done
++    fi
++
+     # Without a _quarto.yml here, Quarto searches parent directories for a project and can
+     # pick one outside the task (https://github.com/quarto-dev/quarto-cli/issues/14980)
+     [ -e _quarto.yml ] || printf 'project:\\n  type: default\\n' > _quarto.yml
+@@ -87,10 +102,10 @@
+ 
+     # Render notebook
+     quarto render \\
+-        ${notebook} \\
++        "${notebook}" \\
+         ${args} \\
+         --execute-params params.yml \\
+-        --output ${prefix}.html
++        --output "${prefix}.html"
+ 
+     # Check that notebook package versions is exported
+     if [ ! -f versions.csv ]; then
+@@ -123,7 +138,7 @@
+     fi
+     set -u
+ 
+-    touch ${prefix}.html
++    touch "${prefix}.html"
+     touch params.yml
+     cat <<-END_VERSIONS > versions.yml
+     "${task.process}": stub
+
+Changes in 'quarto/notebook/environment.yml':
+--- modules/nf-core/quarto/notebook/environment.yml
++++ modules/nf-core/quarto/notebook/environment.yml
+@@ -4,11 +4,15 @@
+   - conda-forge
+   - bioconda
+ dependencies:
+-  # renovate: datasource=conda depName=conda-forge/quarto
++  - conda-forge::anndata=0.12.10
++  - conda-forge::ipykernel=7.2.0
+   - conda-forge::jupyter=1.1.1
+-  - conda-forge::matplotlib=3.10.3
+-  - conda-forge::papermill=2.6.0
+-  - conda-forge::python=3.12.11
+-  - conda-forge::quarto=1.7.31
+-  - conda-forge::r-base=4.4.3
+-  - conda-forge::r-rmarkdown=2.29
++  - conda-forge::matplotlib-base=3.10.8
++  - conda-forge::numpy=2.4.3
++  - conda-forge::pandas=2.3.3
++  - conda-forge::papermill=2.7.0
++  - conda-forge::pip=26.2.2
++  - conda-forge::python=3.14.3
++  - conda-forge::scanpy=1.12
++  - pip:
++      - quarto-cli==1.11.9
+
+Changes in 'quarto/notebook/tests/main.nf.test':
+--- modules/nf-core/quarto/notebook/tests/main.nf.test
++++ modules/nf-core/quarto/notebook/tests/main.nf.test
+@@ -10,13 +10,13 @@
+     tag "quarto"
+     tag "quarto/notebook"
+ 
+-    test("test notebook - [qmd:r]") {
+-
+-        when {
+-            process {
+-                """
+-                input[0] = [
+-                    [ id:'test' ], // meta map
++    test("generic - qmd - r") {
++
++        when {
++            process {
++                """
++                input[0] = [
++                    [ id: 'test notebook' ], // meta map
+                     file(params.modules_testdata_base_path + 'generic/notebooks/quarto/quarto_r.qmd', checkIfExists: true) // Notebook
+                 ]
+                 input[1] = [:] // Parameters
+@@ -27,14 +27,12 @@
+         }
+ 
+         then {
+-            assertAll(
+-                { assert process.success },
+-                { assert snapshot(
+-                    process.out.findAll { key, val -> key.startsWith('versions') },
+-                    process.out.artifacts,
+-                    process.out.params_yaml
+-                ).match() },
+-                { assert path(process.out.html[0][1]).readLines().any { it.contains('Hello World 1') } },
++            assert process.success
++            def output = path(process.out.html[0][1])
++            def greeting = output.readLines().find { line -> line.contains('Hello World') }?.trim()
++            assertAll(
++                { assert greeting },
++                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['html']), greeting).match() }
+             )
+         }
+ 
+@@ -201,7 +199,7 @@
+ 
+     }
+ 
+-    test("test notebook - stub - [qmd:r]") {
++    test("generic - qmd - r - stub") {
+ 
+         options "-stub"
+ 
+@@ -209,7 +207,7 @@
+             process {
+                 """
+                 input[0] = [
+-                    [ id:'test' ], // meta map
++                    [ id: 'test notebook' ], // meta map
+                     file(params.modules_testdata_base_path + 'generic/notebooks/quarto/quarto_r.qmd', checkIfExists: true) // Notebook
+                 ]
+                 input[1] = [:] // Parameters
+@@ -220,9 +218,9 @@
+         }
+ 
+         then {
+-            assertAll(
+-                { assert process.success },
+-                { assert snapshot(process.out).match() },
++            assert process.success
++            assertAll(
++                { assert snapshot(sanitizeOutput(process.out)).match() }
+             )
+         }
+ 
+
 'modules/nf-core/quarto/notebook/tests/nextflow.config' is unchanged
-'modules/nf-core/quarto/notebook/tests/main.nf.test' is unchanged
 Changes in 'quarto/notebook/tests/main.nf.test.snap':
 --- modules/nf-core/quarto/notebook/tests/main.nf.test.snap
 +++ modules/nf-core/quarto/notebook/tests/main.nf.test.snap
-@@ -39,14 +39,14 @@
-                     [
-                         "QUARTO_NOTEBOOK",
-                         "quarto",
--                        "1.7.31"
-+                        "1.11.9"
-                     ]
-                 ],
-                 "7": [
-                     [
-                         "QUARTO_NOTEBOOK",
-                         "papermill",
--                        "2.6.0"
-+                        "2.7.0"
-                     ]
-                 ],
-                 "artifacts": [
-@@ -86,6 +86,34 @@
-                     [
-                         "QUARTO_NOTEBOOK",
-                         "papermill",
-+                        "2.7.0"
+@@ -1,54 +1,247 @@
+ {
+-    "test notebook - stub - [qmd:r]": {
+-        "content": [
+-            {
+-                "0": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test.html:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "1": [
+-                    [
+-                        {
+-                            "id": "test"
++    "test notebook - parametrized - [qmd:python]": {
++        "content": [
++            {
++                "versions": [
++                    "versions.yml:md5,68fd39542815eb5537cdb4b234e2d30d"
++                ],
++                "versions_papermill": [
++                    [
++                        "QUARTO_NOTEBOOK",
++                        "papermill",
++                        "2.6.0"
 +                    ]
 +                ],
 +                "versions_quarto": [
 +                    [
 +                        "QUARTO_NOTEBOOK",
 +                        "quarto",
-+                        "1.11.9"
++                        "1.7.31"
 +                    ]
 +                ]
-+            }
++            },
++            [
++                [
++                    {
++                        "id": "test"
++                    },
++                    "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
++                ]
++            ],
++            [
++                [
++                    {
++                        "id": "test"
++                    },
++                    "params.yml:md5,4fd353560b2c3366515af2cc4d49957d"
++                ]
++            ]
 +        ],
-+        "timestamp": "2026-11-23T12:23:16.546628578",
++        "timestamp": "2026-08-18T15:13:37.473159",
 +        "meta": {
-+            "nf-test": "0.9.4",
++            "nf-test": "0.9.5",
 +            "nextflow": "26.04.6"
 +        }
 +    },
-+    "test notebook - [qmd:r]": {
++    "generic - qmd - r": {
 +        "content": [
 +            {
++                "artifacts": [
++                    [
++                        {
++                            "id": "test notebook"
++                        },
++                        "artifact.txt:md5,b10a8db164e0754105b7a99be72e3fe5"
++                    ]
++                ],
++                "extensions": [
++                    
++                ],
++                "html": [
++                    [
++                        {
++                            "id": "test notebook"
++                        },
++                        "test notebook.html"
++                    ]
++                ],
++                "notebook": [
++                    [
++                        {
++                            "id": "test notebook"
+                         },
+                         "quarto_r.qmd:md5,a6a7392a32a4a2f5637fd8245b936031"
+                     ]
+                 ],
+-                "2": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "params.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "3": [
+-                    
+-                ],
+-                "4": [
+-                    
+-                ],
+-                "5": [
+-                    "versions.yml:md5,d47b49ad83285888603cc4a26e0e3a10"
+-                ],
+-                "6": [
+-                    [
+-                        "QUARTO_NOTEBOOK",
+-                        "quarto",
+-                        "1.7.31"
+-                    ]
+-                ],
+-                "7": [
+-                    [
+-                        "QUARTO_NOTEBOOK",
+-                        "papermill",
+-                        "2.6.0"
+-                    ]
+-                ],
++                "params_yaml": [
++                    [
++                        {
++                            "id": "test notebook"
++                        },
++                        "params.yml:md5,e42a8cf24a3cdfb73234d06c80a1f61f"
++                    ]
++                ],
 +                "versions": [
 +                    "versions.yml:md5,ffbc211e9dcc1252c411bdd2f072b92e"
 +                ],
@@ -151,196 +344,26 @@ Changes in 'quarto/notebook/tests/main.nf.test.snap':
 +                    [
 +                        "QUARTO_NOTEBOOK",
 +                        "papermill",
-                         "2.6.0"
-                     ]
-                 ],
-@@ -96,15 +124,75 @@
-                         "1.7.31"
-                     ]
-                 ]
--            }
--        ],
--        "timestamp": "2026-11-12T18:29:51.897187",
-+            },
-+            [
-+                [
-+                    {
-+                        "id": "test"
-+                    },
-+                    "artifact.txt:md5,b10a8db164e0754105b7a99be72e3fe5"
-+                ]
-+            ],
-+            [
-+                [
-+                    {
-+                        "id": "test"
-+                    },
-+                    "params.yml:md5,6d2ec3cf3e2f15958ab8ab440d651f8d"
-+                ]
-+            ]
-+        ],
-+        "timestamp": "2026-08-18T15:12:25.10271",
-         "meta": {
-             "nf-test": "0.9.5",
--            "nextflow": "26.10.5"
--        }
--    },
--    "test notebook - [qmd:r]": {
-+            "nextflow": "26.04.6"
-+        }
-+    },
-+    "test notebook - parametrized - [qmd:python]": {
-+        "content": [
-+            {
-+                "versions": [
-+                    "versions.yml:md5,dcca7ce1b8f2f0d6571e8ea45140b27e"
-+                ],
-+                "versions_papermill": [
-+                    [
-+                        "QUARTO_NOTEBOOK",
-+                        "papermill",
-+                        "2.7.0"
++                        "2.6.0"
 +                    ]
 +                ],
 +                "versions_quarto": [
 +                    [
 +                        "QUARTO_NOTEBOOK",
 +                        "quarto",
-+                        "1.11.9"
++                        "1.7.31"
 +                    ]
 +                ]
 +            },
-+            [
-+                [
-+                    {
-+                        "id": "test"
-+                    },
-+                    "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
-+                ]
-+            ],
-+            [
-+                [
-+                    {
-+                        "id": "test"
-+                    },
-+                    "params.yml:md5,4fd353560b2c3366515af2cc4d49957d"
-+                ]
-+            ]
++            "<h1>Print \u201cHello World\u201d <code>n</code> times</h1>"
 +        ],
-+        "timestamp": "2026-11-23T12:22:26.357310838",
++        "timestamp": "2026-11-30T16:03:34.131745224",
 +        "meta": {
 +            "nf-test": "0.9.4",
-+            "nextflow": "26.04.6"
++            "nextflow": "26.04.0"
 +        }
 +    },
 +    "test notebook - parametrized - [rmd]": {
-         "content": [
-             {
-                 "versions": [
-@@ -138,234 +226,146 @@
-                     {
-                         "id": "test"
-                     },
-+                    "params.yml:md5,4fd353560b2c3366515af2cc4d49957d"
-+                ]
-+            ]
-+        ],
-+        "timestamp": "2026-08-18T15:13:53.297883",
-+        "meta": {
-+            "nf-test": "0.9.5",
-+            "nextflow": "26.04.6"
-+        }
-+    },
-+    "test notebook - parametrized - [ipynb]": {
-+        "content": [
-+            {
-+                "versions": [
-+                    "versions.yml:md5,dcca7ce1b8f2f0d6571e8ea45140b27e"
-+                ],
-+                "versions_papermill": [
-+                    [
-+                        "QUARTO_NOTEBOOK",
-+                        "papermill",
-+                        "2.7.0"
-+                    ]
-+                ],
-+                "versions_quarto": [
-+                    [
-+                        "QUARTO_NOTEBOOK",
-+                        "quarto",
-+                        "1.11.9"
-+                    ]
-+                ]
-+            },
-+            [
-+                [
-+                    {
-+                        "id": "test"
-+                    },
-+                    "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
-+                ]
-+            ],
-+            [
-+                [
-+                    {
-+                        "id": "test"
-+                    },
-+                    "params.yml:md5,4fd353560b2c3366515af2cc4d49957d"
-+                ]
-+            ]
-+        ],
-+        "timestamp": "2026-11-23T12:23:41.942371031",
-+        "meta": {
-+            "nf-test": "0.9.4",
-+            "nextflow": "26.04.6"
-+        }
-+    },
-+    "test notebook - [qmd:python]": {
-+        "content": [
-+            {
-+                "versions": [
-+                    "versions.yml:md5,dcca7ce1b8f2f0d6571e8ea45140b27e"
-+                ],
-+                "versions_papermill": [
-+                    [
-+                        "QUARTO_NOTEBOOK",
-+                        "papermill",
-+                        "2.7.0"
-+                    ]
-+                ],
-+                "versions_quarto": [
-+                    [
-+                        "QUARTO_NOTEBOOK",
-+                        "quarto",
-+                        "1.11.9"
-+                    ]
-+                ]
-+            },
-+            [
-+                [
-+                    {
-+                        "id": "test"
-+                    },
-+                    "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
-+                ]
-+            ],
-+            [
-+                [
-+                    {
-+                        "id": "test"
-+                    },
-                     "params.yml:md5,6d2ec3cf3e2f15958ab8ab440d651f8d"
-                 ]
-             ]
-         ],
--        "timestamp": "2026-08-18T15:12:25.10271",
-+        "timestamp": "2026-11-23T12:22:25.975816106",
-+        "meta": {
-+            "nf-test": "0.9.4",
-+            "nextflow": "26.04.6"
-+        }
-+    },
-+    "test notebook - parametrized - [qmd:r]": {
 +        "content": [
 +            {
 +                "versions": [
@@ -378,11 +401,169 @@ Changes in 'quarto/notebook/tests/main.nf.test.snap':
 +                ]
 +            ]
 +        ],
-+        "timestamp": "2026-08-18T15:13:18.571016",
-         "meta": {
-             "nf-test": "0.9.5",
-             "nextflow": "26.04.6"
-         }
++        "timestamp": "2026-08-18T15:13:53.297883",
++        "meta": {
++            "nf-test": "0.9.5",
++            "nextflow": "26.04.6"
++        }
++    },
++    "test notebook - parametrized - [ipynb]": {
++        "content": [
++            {
++                "versions": [
++                    "versions.yml:md5,68fd39542815eb5537cdb4b234e2d30d"
++                ],
++                "versions_papermill": [
++                    [
++                        "QUARTO_NOTEBOOK",
++                        "papermill",
++                        "2.6.0"
++                    ]
++                ],
++                "versions_quarto": [
++                    [
++                        "QUARTO_NOTEBOOK",
++                        "quarto",
++                        "1.7.31"
++                    ]
++                ]
++            },
++            [
++                [
++                    {
++                        "id": "test"
++                    },
++                    "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
++                ]
++            ],
++            [
++                [
++                    {
++                        "id": "test"
++                    },
++                    "params.yml:md5,4fd353560b2c3366515af2cc4d49957d"
++                ]
++            ]
++        ],
++        "timestamp": "2026-08-18T15:14:10.605053",
++        "meta": {
++            "nf-test": "0.9.5",
++            "nextflow": "26.04.6"
++        }
++    },
++    "test notebook - [qmd:python]": {
++        "content": [
++            {
++                "versions": [
++                    "versions.yml:md5,68fd39542815eb5537cdb4b234e2d30d"
++                ],
++                "versions_papermill": [
++                    [
++                        "QUARTO_NOTEBOOK",
++                        "papermill",
++                        "2.6.0"
++                    ]
++                ],
++                "versions_quarto": [
++                    [
++                        "QUARTO_NOTEBOOK",
++                        "quarto",
++                        "1.7.31"
++                    ]
++                ]
++            },
++            [
++                [
++                    {
++                        "id": "test"
++                    },
++                    "artifact.txt:md5,8ddd8be4b179a529afa5f2ffae4b9858"
++                ]
++            ],
++            [
++                [
++                    {
++                        "id": "test"
++                    },
++                    "params.yml:md5,6d2ec3cf3e2f15958ab8ab440d651f8d"
++                ]
++            ]
++        ],
++        "timestamp": "2026-08-18T15:12:45.306028",
++        "meta": {
++            "nf-test": "0.9.5",
++            "nextflow": "26.04.6"
++        }
++    },
++    "generic - qmd - r - stub": {
++        "content": [
++            {
+                 "artifacts": [
+                     
+                 ],
+@@ -58,15 +251,15 @@
+                 "html": [
+                     [
+                         {
+-                            "id": "test"
+-                        },
+-                        "test.html:md5,d41d8cd98f00b204e9800998ecf8427e"
++                            "id": "test notebook"
++                        },
++                        "test notebook.html:md5,d41d8cd98f00b204e9800998ecf8427e"
+                     ]
+                 ],
+                 "notebook": [
+                     [
+                         {
+-                            "id": "test"
++                            "id": "test notebook"
+                         },
+                         "quarto_r.qmd:md5,a6a7392a32a4a2f5637fd8245b936031"
+                     ]
+@@ -74,7 +267,7 @@
+                 "params_yaml": [
+                     [
+                         {
+-                            "id": "test"
++                            "id": "test notebook"
+                         },
+                         "params.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                     ]
+@@ -98,13 +291,13 @@
+                 ]
+             }
+         ],
+-        "timestamp": "2026-11-12T18:29:51.897187",
+-        "meta": {
+-            "nf-test": "0.9.5",
+-            "nextflow": "26.10.5"
+-        }
+-    },
+-    "test notebook - [qmd:r]": {
++        "timestamp": "2026-11-30T16:05:40.444233881",
++        "meta": {
++            "nf-test": "0.9.4",
++            "nextflow": "26.04.0"
++        }
++    },
++    "test notebook - parametrized - [qmd:r]": {
+         "content": [
+             {
+                 "versions": [
+@@ -138,230 +331,10 @@
+                     {
+                         "id": "test"
+                     },
+-                    "params.yml:md5,6d2ec3cf3e2f15958ab8ab440d651f8d"
+-                ]
+-            ]
+-        ],
+-        "timestamp": "2026-08-18T15:12:25.10271",
+-        "meta": {
+-            "nf-test": "0.9.5",
+-            "nextflow": "26.04.6"
+-        }
 -    },
 -    "test notebook - parametrized - [qmd:python]": {
 -        "content": [
@@ -418,10 +599,10 @@ Changes in 'quarto/notebook/tests/main.nf.test.snap':
 -                    {
 -                        "id": "test"
 -                    },
--                    "params.yml:md5,4fd353560b2c3366515af2cc4d49957d"
--                ]
--            ]
--        ],
+                     "params.yml:md5,4fd353560b2c3366515af2cc4d49957d"
+                 ]
+             ]
+         ],
 -        "timestamp": "2026-08-18T15:13:37.473159",
 -        "meta": {
 -            "nf-test": "0.9.5",
@@ -598,14 +779,9 @@ Changes in 'quarto/notebook/tests/main.nf.test.snap':
 -                ]
 -            ]
 -        ],
--        "timestamp": "2026-08-18T15:13:18.571016",
--        "meta": {
--            "nf-test": "0.9.5",
--            "nextflow": "26.04.6"
--        }
-     }
--}
-\ No newline at end of file
-+}
-
+         "timestamp": "2026-08-18T15:13:18.571016",
+         "meta": {
+             "nf-test": "0.9.5",
+'modules/nf-core/quarto/notebook/.conda-lock/linux_amd64-bd-42a89a823d1d3e9d_1.txt' was created
+'modules/nf-core/quarto/notebook/.conda-lock/linux_arm64-bd-6da6b00bd59b9be8_1.txt' was created
 ************************************************************

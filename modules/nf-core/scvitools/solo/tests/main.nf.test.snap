@@ -1,60 +1,13 @@
 {
-    "Should run without batch column": {
-        "content": [
-            [
-                "versions.yml:md5,d8f53cd97706903e7ad3188aea31597e"
-            ],
-            "test_solo.h5ad",
-            "test_solo.parquet"
-        ],
-        "timestamp": "2026-11-23T15:56:50.979760045",
-        "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
-        }
-    },
-    "Should run with batch column": {
-        "content": [
-            [
-                "versions.yml:md5,d8f53cd97706903e7ad3188aea31597e"
-            ],
-            "test_solo.h5ad",
-            "test_solo.parquet"
-        ],
-        "timestamp": "2026-11-23T15:58:18.737691176",
-        "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
-        }
-    },
-    "Should run with batch column - stub": {
+    "homo sapiens - h5ad - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_solo.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_solo.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "2": [
-                    "versions.yml:md5,c295eaeba26b9befbb683e5210c8f45d"
-                ],
                 "h5ad": [
                     [
                         {
                             "id": "test"
                         },
-                        "test_solo.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "test.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "predictions": [
@@ -62,18 +15,88 @@
                         {
                             "id": "test"
                         },
-                        "test_solo.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "test.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,c295eaeba26b9befbb683e5210c8f45d"
+                    "versions.yml:md5,bdb6ad5de1ac46190b9b26b32958cd9a"
                 ]
             }
         ],
-        "timestamp": "2026-11-23T15:59:57.544182802",
+        "timestamp": "2026-11-30T15:25:03.935829299",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.0"
+        }
+    },
+    "homo sapiens - h5ad - three batches": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad"
+                    ]
+                ],
+                "predictions": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.parquet"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,619186141d51c79abcf5a44b75bef2ec"
+                ]
+            },
+            {
+                "__index__": "String",
+                "test": "Boolean"
+            },
+            1000
+        ],
+        "timestamp": "2026-11-30T15:24:08.056285062",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
+        }
+    },
+    "homo sapiens - h5ad - unbatched": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad"
+                    ]
+                ],
+                "predictions": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.parquet"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,619186141d51c79abcf5a44b75bef2ec"
+                ]
+            },
+            {
+                "__index__": "String",
+                "test": "Boolean"
+            },
+            12940
+        ],
+        "timestamp": "2026-11-30T15:17:20.337859016",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
         }
     }
 }

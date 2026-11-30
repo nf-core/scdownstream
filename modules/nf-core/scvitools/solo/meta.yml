@@ -23,7 +23,7 @@ input:
     - h5ad:
         type: file
         description: H5AD anndata object
-        pattern: "*.h5ad"
+        pattern: "${prefix}.h5ad"
         ontologies:
           - edam: "http://edamontology.org/format_3590" # HDF5 format
   - batch_key:
@@ -39,10 +39,10 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*.h5ad":
+      - "${prefix}.h5ad":
           type: file
           description: H5AD anndata object without doublets
-          pattern: "*.h5ad"
+          pattern: "${prefix}.h5ad"
           ontologies:
             - edam: "http://edamontology.org/format_3590" # HDF5 format
   predictions:
@@ -51,10 +51,10 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*.parquet":
+      - "${prefix}.parquet":
           type: file
           description: Boolean doublet classifications with unique cell IDs in a physical __index__ column
-          pattern: "*.parquet"
+          pattern: "${prefix}.parquet"
           ontologies: []
   versions:
     - versions.yml:

@@ -28,13 +28,13 @@ input:
     - filtered:
         type: file
         description: AnnData file containing filtered data (without empty droplets)
-        pattern: "*.h5ad"
+        pattern: "${prefix}.h5ad"
         ontologies:
           - edam: "http://edamontology.org/format_3590" # HDF5 format
     - unfiltered:
         type: file
         description: AnnData file containing unfiltered data (with empty droplets)
-        pattern: "*.h5ad"
+        pattern: "${prefix}.h5ad"
         ontologies:
           - edam: "http://edamontology.org/format_3590" # HDF5 format
   - input_layer:
@@ -56,10 +56,10 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. [ id:'test' ]
-      - "*.h5ad":
+      - "${prefix}.h5ad":
           type: file
           description: AnnData file containing decontaminated counts as `adata.X`
-          pattern: "*.h5ad"
+          pattern: "${prefix}.h5ad"
           ontologies:
             - edam: "http://edamontology.org/format_3590" # HDF5 format
   versions:
