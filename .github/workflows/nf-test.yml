@@ -239,13 +239,14 @@ jobs:
         if: ${{ contains(needs.*.result, 'success') }}
         run: exit 0
 
-      - name: debug-print
+      - name: Report test job results
         if: always()
+        env:
+          DISCOVERY_RESULT: ${{ needs.nf-test-changes.result }}
+          CPU_RESULT: ${{ needs.nf-test.result }}
+          GPU_RESULT: ${{ needs.nf-test-gpu.result }}
         run: |
-          echo "::group::DEBUG: `needs` Contents"
-          echo "DEBUG: toJSON(needs) = ${{ toJSON(needs) }}"
-          echo "DEBUG: toJSON(needs.*.result) = ${{ toJSON(needs.*.result) }}"
-          echo "::endgroup::"
+          printf 'Test discovery: %s\nCPU tests: %s\nGPU tests: %s\n' "$DISCOVERY_RESULT" "$CPU_RESULT" "$GPU_RESULT"
 
       - name: Download PR comment fragments
         if: ${{ always() }}
