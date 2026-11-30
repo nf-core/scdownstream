@@ -6,10 +6,10 @@ process SCIMILARITY_ANNOTATE {
     conda "${moduleDir}/${task.accelerator ? 'environment.gpu.yml' : 'environment.yml'}"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
         ? (task.accelerator
-            ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/4b/4be3b0a53a34f772027d3132d99e71448cbfe0092cfcb034a45c9ab66cf30721/data'
+            ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/d4/d4d479d2d2c114b8b4db1f99349c80dccf9faf4851a40450b2828214562daa41/data'
             : 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/06/0648cc3712e639ff28425b32ce23ce9426fbb05c3bf0b6980a1cfe7e7ba2c23d/data')
         : (task.accelerator
-            ? 'community.wave.seqera.io/library/python_anndata_pyarrow_pyyaml_pruned:f4f0615a5198942f'
+            ? 'community.wave.seqera.io/library/python_anndata_pyarrow_pyyaml_pruned:807d611baa2ea27c'
             : 'community.wave.seqera.io/library/python_anndata_pyarrow_pyyaml_pruned:bb1a128a5af6fc5c')}"
 
     input:
