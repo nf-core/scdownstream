@@ -3,22 +3,13 @@ nextflow_pipeline {
     name "Test Workflow main.nf"
     script "main.nf"
     tag "pipeline"
+    profile "test_mapping"
 
     test("Should perform scvi and symphony reference mapping") {
 
         when {
             params {
-                cell_cycle_scoring           = false
-                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/nictru/test-datasets/scdownstream/'
-                input                        = params.pipelines_testdata_base_path + 'samplesheet_single.csv'
-                integration_methods          = 'scvi,symphony'
-                ambient_correction           = 'decontx'
-                doublet_detection            = 'scrublet,scdblfinder'
-                celltypist_model             = 'Adult_COVID19_PBMC'
-                integration_n_features       = 500
-                outdir                       = "$outputDir"
-                scvi_model                   = params.pipelines_testdata_base_path + 'extension_base/model.pt'
-                symphony_reference           = params.pipelines_testdata_base_path + 'extension_base/symphony_reference.h5ad'
+                outdir = "$outputDir"
             }
         }
 

@@ -67,14 +67,14 @@ Once you have made your changes, run the pipeline with nf-test to test them loca
 For additional information, use the `--verbose` flag to view the Nextflow console log output.
 
 ```bash
-nf-test test --tag test --profile +docker --verbose
+nf-test test tests/ --tag pipeline --profile +docker --verbose
 ```
 
 If you have added new functionality, ensure you update the test assertions in the `.nf.test` files in the `tests/` directory.
 Update the snapshots with the following command:
 
 ```bash
-nf-test test --tag test --profile +docker --verbose --update-snapshots
+nf-test test tests/ --tag pipeline --profile +docker --verbose --update-snapshot
 ```
 
 When you create a pull request with changes, GitHub Actions will run automatic tests.
@@ -96,6 +96,23 @@ Generated pipeline logos can differ across CPU architectures. A local `files_unc
 For more information about linting tests, see [nf-core/tools API documentation](https://nf-co.re/docs/nf-core-tools/api_reference/latest/pipeline_lint_tests/actions_awsfulltest).
 
 #### Pipeline tests
+
+Run a compact test scenario directly from the pipeline checkout. Combine its profile with an execution profile and set `--outdir`.
+
+```bash
+nextflow run . -profile test_qc_only,docker --outdir results/qc
+```
+
+| Profile        | Scenario                                              |
+| -------------- | ----------------------------------------------------- |
+| `test_denovo`  | De novo integration                                   |
+| `test_qc_only` | Quality control and per-cell annotation               |
+| `test_extend`  | Extend an existing atlas with a query dataset         |
+| `test_mapping` | Map a query dataset to scVI and Symphony references   |
+| `test_sub`     | Reintegrate each label in an existing atlas using PCA |
+
+The pipeline nf-test suites use these profiles for the same scenarios. In the nf-test command, `+docker` adds Docker to the profile selected by each suite.
+The `test` profile is an alias for `test_denovo`.
 
 Each nf-core pipeline should be set up with a minimal set of test data.
 GitHub Actions runs the pipeline on this data to ensure it runs through and exits successfully.

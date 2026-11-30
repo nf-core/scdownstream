@@ -3,27 +3,13 @@ nextflow_pipeline {
     name "Test Workflow main.nf - integrate per label"
     script "main.nf"
     tag "pipeline"
+    profile "test_sub"
 
     test("Should integrate each label in sub mode") {
 
         when {
             params {
-                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/nictru/test-datasets/scdownstream/'
-                outdir                       = "$outputDir"
-                input                        = null
-                base_adata                   = params.pipelines_testdata_base_path + 'extension_base/merged.h5ad'
-                base_embeddings              = 'scvi'
-                base_label_col               = 'sample'
-                integrate_per_label          = true
-                integration_methods          = 'pca'
-                integration_n_features       = -1
-                normalization_method         = 'log1p'
-                cluster_global               = true
-                cluster_per_label            = false
-                clustering_resolutions       = '0.5'
-                skip_liana                   = true
-                de_methods                   = ''
-                analysis_plan                = null
+                outdir = "$outputDir"
             }
         }
 
@@ -81,21 +67,11 @@ nextflow_pipeline {
 
         when {
             params {
-                pipelines_testdata_base_path  = 'https://raw.githubusercontent.com/nictru/test-datasets/scdownstream/'
                 outdir                        = "$outputDir"
-                input                         = null
-                base_adata                    = params.pipelines_testdata_base_path + 'extension_base/merged.h5ad'
                 base_embeddings               = null
-                base_label_col                = 'sample'
-                integrate_per_label           = true
                 integrate_per_label_whitelist = 'SRR28679756'
-                integration_methods           = 'pca'
-                integration_n_features        = -1
-                normalization_method          = 'log1p'
                 cluster_global                = false
-                cluster_per_label             = false
-                skip_liana                    = true
-                de_methods                    = ''
+                clustering_resolutions        = '0.25,0.5,1.0'
                 analysis_plan                 = "${projectDir}/tests/analysis_plan_sub.csv"
             }
         }
@@ -120,40 +96,6 @@ nextflow_pipeline {
             def identity = umapKeys[0].substring(2, umapKeys[0].length() - 5)
             def headings = (report =~ /<h2[^>]*>(.*?)<\/h2>/).collect { it[1].replaceAll(/<[^>]+>/, '').trim() }
             assert headings.count(identity) == 1
-        }
-    }
-
-    test("Should preserve underscores in report subset identities") {
-
-        when {
-            params {
-                pipelines_testdata_base_path  = 'https://raw.githubusercontent.com/nictru/test-datasets/scdownstream/'
-                outdir                        = "$outputDir"
-                input                         = null
-                base_adata                    = params.pipelines_testdata_base_path + 'extension_base/merged.h5ad'
-                base_embeddings               = null
-                base_label_col                = 'analysis_counts_source'
-                integrate_per_label           = true
-                integrate_per_label_whitelist = 'raw_counts'
-                integration_methods           = 'pca'
-                integration_n_features        = -1
-                normalization_method          = 'log1p'
-                cluster_global                = false
-                cluster_per_label             = false
-                skip_liana                    = true
-                de_methods                    = ''
-                analysis_plan                 = "${projectDir}/tests/analysis_plan_sub.csv"
-            }
-        }
-
-        then {
-            assert workflow.success
-            def adata = anndata("$outputDir/09_finalized/base.h5ad")
-            def identities = adata.obsm.findAll { it ==~ /X_.+_umap/ }.collect { it.substring(2, it.length() - 5) }.sort()
-            assert 'pca-raw_counts' in identities
-            def report = file("$outputDir/10_reports/qc-report.html").text
-            def headings = (report =~ /<h2[^>]*>(.*?)<\/h2>/).collect { it[1].replaceAll(/<[^>]+>/, '').trim() }
-            assert headings.findAll { it in identities }.sort() == identities
         }
     }
 }

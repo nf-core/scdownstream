@@ -3,18 +3,13 @@ nextflow_pipeline {
     name "Test Workflow main.nf"
     script "main.nf"
     tag "pipeline"
+    profile "test_qc_only"
 
     test("Should process data from scratch") {
 
         when {
             params {
-                ambient_correction = 'decontx'
-                doublet_detection   = 'scrublet,scdblfinder'
-                cell_cycle_scoring  = false
-                celltypist_model    = 'Adult_COVID19_PBMC'
-                qc_only             = true
-                save_intermediates  = true
-                outdir              = "$outputDir"
+                outdir = "$outputDir"
             }
         }
 
