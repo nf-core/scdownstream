@@ -16,9 +16,9 @@ sc.settings.n_jobs = int("${task.cpus}")
 
 adata = sc.read_h5ad("${h5ad}", backed="r")
 prefix = "${prefix}"
-obs_key = "${obs_key}"
+obs_key = "${meta.obs_key ?: 'leiden'}"
 
-if adata.obs[obs_key].value_counts().size > 1:
+if adata.obs[obs_key].nunique() > 1:
     sc.tl.paga(adata, groups=obs_key)
 
     paga_dict = adata.uns["paga"]

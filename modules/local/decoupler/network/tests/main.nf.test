@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process DECOUPLER_NETWORK"
-    script "modules/local/decoupler/network/main.nf"
+    script "../main.nf"
     process "DECOUPLER_NETWORK"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "decoupler"
+    tag "decoupler/network"
 
     def networkTsv = [
         'source\ttarget\tweight',
@@ -35,7 +38,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }
@@ -61,10 +66,9 @@ nextflow_process {
             def lines = path(process.out.network[0][1]).readLines()
             assert lines[0] == "source\ttarget\tweight"
             assert lines.size() == 41
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }
@@ -93,10 +97,9 @@ nextflow_process {
             def lines = path(process.out.network[0][1]).readLines()
             assert lines[0] == "source\ttarget\tweight"
             assert lines.size() == 26
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }
@@ -122,10 +125,10 @@ nextflow_process {
             // Omnipath content can change over time, so only the structure is snapshotted
             def sources = lines.drop(1).collect { it.split('\t')[0] }.unique().sort()
             assert sources.size() == 14
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                sources
-            ).match()
+            assert lines.drop(1).countBy { it.split('\t')[0] }.values().max() == 500
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), sources).match() }
+            )
         }
 
     }

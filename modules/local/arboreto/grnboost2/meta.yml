@@ -13,19 +13,24 @@ tools:
       tool_dev_url: "https://github.com/aertslab/arboreto"
       doi: "10.1093/bioinformatics/bty916"
       licence: ["BSD-3-Clause"]
+      identifier: ""
 
 input:
   - - meta:
         type: map
-        description: Groovy Map containing sample information, including `obs_key` with the obs column that defines the groups
+        description: Groovy Map containing sample information, including `obs_key` with the obs column that defines
+          the groups
     - h5ad:
         type: file
         description: AnnData object in h5ad format with counts in X
         pattern: "*.{h5ad}"
+        ontologies: []
   - tfs:
       type: file
       description: Optional text file listing candidate regulator gene symbols, one per line
       pattern: "*.{txt,tsv,csv}"
+      ontologies:
+        - edam: http://edamontology.org/format_3475 # TSV
   - n_top_genes:
       type: integer
       description: Number of highly variable genes used as targets
@@ -44,21 +49,35 @@ output:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*.tsv":
+      - ${prefix}.tsv:
           type: file
           description: Table with group, TF, target and importance columns
           pattern: "*.tsv"
+          ontologies:
+            - edam: http://edamontology.org/format_3475 # TSV
   uns:
-    - "*.parquet":
+    - ${prefix}.parquet:
         type: file
         description: The same table as a Parquet uns fragment with an explicit __index__ column
         pattern: "*.parquet"
+        ontologies: []
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@kroy3"
 maintainers:

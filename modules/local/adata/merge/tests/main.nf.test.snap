@@ -2,25 +2,6 @@
     "Should run without base": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "combined"
-                        },
-                        "combined_outer.h5ad:md5,68079d34a02ee88e6ee7087f0bbd7e5b"
-                    ]
-                ],
-                "1": [
-                    [
-                        {
-                            "id": "combined"
-                        },
-                        "combined_integrate.h5ad:md5,68079d34a02ee88e6ee7087f0bbd7e5b"
-                    ]
-                ],
-                "2": [
-                    "versions.yml:md5,dc79dbf0379b2fd04be68c61570d9839"
-                ],
                 "integrate": [
                     [
                         {
@@ -40,14 +21,6 @@
                 "versions": [
                     "versions.yml:md5,dc79dbf0379b2fd04be68c61570d9839"
                 ]
-            },
-            {
-                "ADATA_MERGE": {
-                    "anndata": "0.13.4",
-                    "python": "3.13.12",
-                    "scanpy": "1.13.0",
-                    "scipy": "1.18.1"
-                }
             },
             {
                 "n_obs": 768,
@@ -152,53 +125,54 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-26T09:30:52.974958332",
+        "timestamp": "2026-11-30T20:34:09.667540664",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should retain per-sample gene presence when extending a merged base": {
+        "content": [
+            {
+                "integrate": [
+                    [
+                        {
+                            "id": "query"
+                        },
+                        "query_integrate.h5ad:md5,b001f6393ba3713f4c8d695efb416802"
+                    ]
+                ],
+                "outer": [
+                    [
+                        {
+                            "id": "query"
+                        },
+                        "query_outer.h5ad:md5,9ec88d9d917b2f18e64b6be39cd78714"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,dc79dbf0379b2fd04be68c61570d9839"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:39:29.590941089",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
         }
     },
     "Should run with base": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "SRR28679756",
-                            "raw_counts_layer": "X",
-                            "counts_layer": "X",
-                            "ambient_correction_layer": "ambient_corrected_decontx",
-                            "ambient_correction_method": "decontx",
-                            "analysis_counts_source": "raw_counts"
-                        },
-                        "SRR28679756_outer.h5ad:md5,5cd9050e8c258e55e15ee1de816ab599"
-                    ]
-                ],
-                "1": [
-                    [
-                        {
-                            "id": "SRR28679756",
-                            "raw_counts_layer": "X",
-                            "counts_layer": "X",
-                            "ambient_correction_layer": "ambient_corrected_decontx",
-                            "ambient_correction_method": "decontx",
-                            "analysis_counts_source": "raw_counts"
-                        },
-                        "SRR28679756_integrate.h5ad:md5,64faec30aca1c7969045c6d8613f91fa"
-                    ]
-                ],
-                "2": [
-                    "versions.yml:md5,dc79dbf0379b2fd04be68c61570d9839"
-                ],
                 "integrate": [
                     [
                         {
-                            "id": "SRR28679756",
-                            "raw_counts_layer": "X",
-                            "counts_layer": "X",
                             "ambient_correction_layer": "ambient_corrected_decontx",
                             "ambient_correction_method": "decontx",
-                            "analysis_counts_source": "raw_counts"
+                            "analysis_counts_source": "raw_counts",
+                            "counts_layer": "X",
+                            "id": "SRR28679756",
+                            "raw_counts_layer": "X"
                         },
                         "SRR28679756_integrate.h5ad:md5,64faec30aca1c7969045c6d8613f91fa"
                     ]
@@ -206,12 +180,12 @@
                 "outer": [
                     [
                         {
-                            "id": "SRR28679756",
-                            "raw_counts_layer": "X",
-                            "counts_layer": "X",
                             "ambient_correction_layer": "ambient_corrected_decontx",
                             "ambient_correction_method": "decontx",
-                            "analysis_counts_source": "raw_counts"
+                            "analysis_counts_source": "raw_counts",
+                            "counts_layer": "X",
+                            "id": "SRR28679756",
+                            "raw_counts_layer": "X"
                         },
                         "SRR28679756_outer.h5ad:md5,5cd9050e8c258e55e15ee1de816ab599"
                     ]
@@ -219,14 +193,6 @@
                 "versions": [
                     "versions.yml:md5,dc79dbf0379b2fd04be68c61570d9839"
                 ]
-            },
-            {
-                "ADATA_MERGE": {
-                    "anndata": "0.13.4",
-                    "python": "3.13.12",
-                    "scanpy": "1.13.0",
-                    "scipy": "1.18.1"
-                }
             },
             {
                 "n_obs": 768,
@@ -331,34 +297,15 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-26T09:33:27.099240756",
+        "timestamp": "2026-11-30T20:36:20.587586476",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without base - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "combined"
-                        },
-                        "combined_outer.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    [
-                        {
-                            "id": "combined"
-                        },
-                        "combined_integrate.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "2": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "integrate": [
                     [
                         {
@@ -380,10 +327,50 @@
                 ]
             }
         ],
-        "timestamp": "2026-07-13T12:50:24.222222655",
+        "timestamp": "2026-11-30T20:34:45.087684531",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.3"
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should merge a layered reference with a layerless query": {
+        "content": [
+            {
+                "integrate": [
+                    [
+                        {
+                            "ambient_correction_layer": "ambient_corrected_decontx",
+                            "ambient_correction_method": "decontx",
+                            "analysis_counts_source": "raw_counts",
+                            "counts_layer": "X",
+                            "id": "SRR28679756",
+                            "raw_counts_layer": "X"
+                        },
+                        "SRR28679756_integrate.h5ad:md5,e77ede5887426cfb7504e2e79a6a11c2"
+                    ]
+                ],
+                "outer": [
+                    [
+                        {
+                            "ambient_correction_layer": "ambient_corrected_decontx",
+                            "ambient_correction_method": "decontx",
+                            "analysis_counts_source": "raw_counts",
+                            "counts_layer": "X",
+                            "id": "SRR28679756",
+                            "raw_counts_layer": "X"
+                        },
+                        "SRR28679756_outer.h5ad:md5,a46fb9d07e51581bc9127d92a01660c3"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,dc79dbf0379b2fd04be68c61570d9839"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:41:51.330856985",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
         }
     }
 }

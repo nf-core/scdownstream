@@ -8,7 +8,7 @@ process ADATA_SPLITEMBEDDINGS {
         : 'community.wave.seqera.io/library/python-igraph_python_pyyaml_scanpy:1ea7adbfe9ea8cad'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/*')
     val embeddings
 
     output:
@@ -19,13 +19,20 @@ process ADATA_SPLITEMBEDDINGS {
     task.ext.when == null || task.ext.when
 
     script:
-    prefix = task.ext.prefix ?: "${meta.id}"
     template('split_embeddings.py')
 
     stub:
-    prefix = task.ext.prefix ?: "${meta.id}"
+    if (!embeddings) {
+        error("No embeddings to split.")
+    }
+    def outputs = embeddings
+        .collect { embedding ->
+            def filename = "${embedding}.h5ad".replace("'", "'\"'\"'")
+            "'${filename}'"
+        }
+        .join(' ')
     """
-    touch scvi.h5ad
+    touch -- ${outputs}
     touch versions.yml
     """
 }

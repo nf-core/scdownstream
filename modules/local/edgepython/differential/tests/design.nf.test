@@ -1,12 +1,19 @@
 nextflow_process {
 
     name "Test edgePython dispersion designs"
-    script "modules/local/edgepython/differential/main.nf"
+    script "../main.nf"
     process "EDGEPYTHON_DIFFERENTIAL"
 
     tag "modules"
     tag "modules_local"
     tag "dispersion_design"
+    tag "modules_nfcore"
+    tag "edgepython"
+    tag "edgepython/differential"
+    tag "adata"
+    tag "adata/extend"
+    tag "decoupler"
+    tag "decoupler/pseudobulk"
 
     setup {
         run("DECOUPLER_PSEUDOBULK") {
@@ -40,6 +47,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
             def tables = process.out.results[0][1]
             assert tables.collect { file(it).name }.sort() == [
                 'design_edgepython_TypeA_Disease_results.parquet',
@@ -101,6 +111,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
             def tables = process.out.results[0][1]
             assert tables.collect { file(it).name }.sort() == [
                 'design_edgepython_TypeA_Disease_results.parquet',

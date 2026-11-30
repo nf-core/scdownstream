@@ -2,18 +2,6 @@
     "Should run without failures - stub": {
         "content": [
             {
-                "0": [
-                    "pca_metrics.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "1": [
-                    "pca_benchmark_info.json:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "2": [
-                    "pca_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "3": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "benchmark_info": [
                     "pca_benchmark_info.json:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
@@ -28,25 +16,33 @@
                 ]
             }
         ],
-        "timestamp": "2026-04-27T16:48:40.512545149",
+        "timestamp": "2026-11-30T20:58:36.190248913",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "25.10.2"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures": {
         "content": [
             {
-                "SCIBMETRICS_BENCHMARK": {
-                    "python": "3.12.14",
-                    "scib-metrics": "0.6.2"
-                }
+                "benchmark_info": [
+                    "pca_benchmark_info.json:md5,c8d9ab37d7034dfcefe5130c9e64449b"
+                ],
+                "metrics": [
+                    "pca_metrics.tsv:md5,de68d73116dc698ec18a00793a280684"
+                ],
+                "multiqc_files": [
+                    "pca_mqc.json"
+                ],
+                "versions": [
+                    "versions.yml:md5,f5683a155e93ed4a6824f3314886d021"
+                ]
             }
         ],
-        "timestamp": "2026-11-23T13:17:04.762549714",
+        "timestamp": "2026-11-30T20:57:53.728837917",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

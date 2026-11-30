@@ -1,7 +1,7 @@
 include { CELDA_DECONTX               } from '../../../modules/local/celda/decontx'
 include { CELLBENDER_REMOVEBACKGROUND } from '../../../modules/nf-core/cellbender/removebackground'
 include { CELLBENDER_MERGE            } from '../../../modules/nf-core/cellbender/merge'
-include { SOUPX                       } from '../../../modules/local/soupx'
+include { SOUPX                       } from '../../../modules/nf-core/soupx'
 include { SCVITOOLS_SCAR              } from '../../../modules/nf-core/scvitools/scar'
 
 def resolve_ambient_expression(meta, method, global_flag) {

@@ -22,7 +22,8 @@ for i in range(0, len(inputs), 500):
         species="${species}",
         as_dataframe=True,
     )
-    mapping.update(df_genes["symbol"].dropna().to_dict())
+    if "symbol" in df_genes:
+        mapping.update(df_genes["symbol"].dropna().to_dict())
 
 outputs = [mapping.get(i, i) for i in inputs]
 

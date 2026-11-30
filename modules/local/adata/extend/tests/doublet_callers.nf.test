@@ -1,11 +1,15 @@
 nextflow_process {
 
     name "Test doublet annotation fragments through ADATA_EXTEND"
-    script "modules/local/adata/extend/main.nf"
+    script "../main.nf"
     process "ADATA_EXTEND"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "adata"
+    tag "adata/extend"
+    tag "subworkflows/doublet_detection"
 
     test("Should finalise numeric scores and classes for all four methods without removing cells") {
 
@@ -47,7 +51,7 @@ nextflow_process {
             def outputs = process.out.h5ad.collectEntries { meta, h5ad -> [(meta.id): h5ad] }
             def result = anndata(outputs.finalised)
             def original = anndata(outputs.original)
-            def raw = anndata(path(outputs.finalised).parent.resolve('test.h5ad'))
+            def raw = anndata(path(outputs.finalised).parent.resolve('base/test.h5ad'))
             assert result.n_obs == 384
             assert result.obs.index.values == original.obs.index.values
             assert raw.obs.index.values == original.obs.index.values
@@ -81,7 +85,15 @@ nextflow_process {
             }
             assert !('solo_score' in result.obs.colnames)
             assert result.obs.colnames.toList().unique().size() == result.obs.colnames.size()
-            assert snapshot(process.out.versions.collect { path(it).yaml }, result.yaml).match()
+            assertAll(
+                {
+                    assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ["h5ad"]),
+                    process.out.versions.collect { path(it).yaml },
+                    result.yaml
+                    ).match()
+                }
+            )
         }
     }
 
@@ -124,7 +136,7 @@ nextflow_process {
             def outputs = process.out.h5ad.collectEntries { meta, h5ad -> [(meta.id): h5ad] }
             def full = anndata(outputs.full)
             def retained = anndata(outputs.retained)
-            def raw = anndata(path(outputs.retained).parent.resolve('test.h5ad'))
+            def raw = anndata(path(outputs.retained).parent.resolve('base/test.h5ad'))
             assert full.n_obs == 384
             assert retained.n_obs > 0
             assert retained.n_obs < full.n_obs
@@ -147,7 +159,16 @@ nextflow_process {
                 assert retained.obs.get(column).data.toList() == keep.collect { values[it] }
             }
             assert !('solo_score' in retained.obs.colnames)
-            assert snapshot(process.out.versions.collect { path(it).yaml }, retained.yaml, full.yaml).match()
+            assertAll(
+                {
+                    assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ["h5ad"]),
+                    process.out.versions.collect { path(it).yaml },
+                    retained.yaml,
+                    full.yaml
+                    ).match()
+                }
+            )
         }
     }
 }

@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process SCANPY_LEIDEN"
-    script "modules/local/scanpy/leiden/main.nf"
+    script "../main.nf"
     process "SCANPY_LEIDEN"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "scanpy"
+    tag "scanpy/leiden"
 
     test("Should run without failures") {
 
@@ -48,10 +51,9 @@ nextflow_process {
             assert rows.collect { it.__index__ }.toSet().size() == fragment.rowCount
             assert rows.collect { it.__index__ } == adata.obs.index.values.toList()
             assert rows.collect { it.leiden } == adata.obs.get('leiden').data.toList()
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "obs", "plots", "multiqc_files"]), adata.yaml).match() }
+            )
         }
 
     }
@@ -104,7 +106,9 @@ nextflow_process {
         then {
             assert process.success
 
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

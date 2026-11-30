@@ -8,7 +8,7 @@ process ADATA_MERGEEMBEDDINGS {
         : 'community.wave.seqera.io/library/leidenalg_pyarrow_python-igraph_python_pruned:8631c4d5e6493952'}"
 
     input:
-    tuple val(meta), val(integration_key), path(integrated, stageAs: 'integrated.h5ad'), path(base), path(combined)
+    tuple val(meta), val(integration_key), path(integrated, stageAs: 'integrated/integrated.h5ad'), path(base, stageAs: 'base/*'), path(combined, stageAs: 'combined/*')
 
     output:
     tuple val(meta), path("${prefix}.h5ad"), emit: h5ad
@@ -27,7 +27,9 @@ process ADATA_MERGEEMBEDDINGS {
     prefix = task.ext.prefix ?: "${meta.id}"
     """
     touch ${prefix}.h5ad
-    touch ${prefix}.parquet
+    if [ "${integration_key}" = "scanvi" ]; then
+        touch "${prefix}.parquet"
+    fi
     touch X_${prefix}.parquet
     touch versions.yml
     """

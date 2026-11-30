@@ -8,7 +8,7 @@ process ADATA_MYGENE {
         : 'community.wave.seqera.io/library/mygene_anndata_python_pyarrow_pyyaml:00f473d9060bc114'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/*')
     val species
     val input_col
 
@@ -21,9 +21,6 @@ process ADATA_MYGENE {
 
     script:
     prefix = task.ext.prefix ?: "${meta.id}"
-    if ("${prefix}.h5ad" == "${h5ad}") {
-        error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
-    }
     template('mygene.py')
 
     stub:

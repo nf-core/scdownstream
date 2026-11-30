@@ -34,6 +34,7 @@ input:
     - reference_model:
         type: file
         description: Directory or file containing the trained expiMap reference model
+        ontologies: []
   - condition_col:
       type: string
       description: obs column used as the condition or batch covariate
@@ -48,25 +49,33 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: Query AnnData with expiMap latent embedding
           pattern: "*.h5ad"
           ontologies:
             - edam: "http://edamontology.org/format_3590"
   obsm:
-    - "X_*.parquet":
+    - X_${prefix}.parquet:
         type: file
         description: Parquet latent embedding with explicit __index__ cell identifiers
         pattern: "X_*.parquet"
+        ontologies: []
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: http://edamontology.org/format_3750
-
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

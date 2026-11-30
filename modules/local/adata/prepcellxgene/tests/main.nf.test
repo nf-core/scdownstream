@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process ADATA_PREPCELLXGENE"
-    script "modules/local/adata/prepcellxgene/main.nf"
+    script "../main.nf"
     process "ADATA_PREPCELLXGENE"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "adata"
+    tag "adata/prepcellxgene"
 
     test("Should run without failures") {
 
@@ -28,11 +31,9 @@ nextflow_process {
         then {
             def adata = anndata(process.out.h5ad[0][1])
             assert process.success
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
 
     }
@@ -66,6 +67,9 @@ nextflow_process {
 
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"])).match() }
+            )
             assert process.out.h5ad.size() == 1
             assert !anndata(process.out.h5ad[0][1]).uns.contains('log1p')
         }
@@ -94,7 +98,9 @@ nextflow_process {
         then {
             assert process.success
 
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

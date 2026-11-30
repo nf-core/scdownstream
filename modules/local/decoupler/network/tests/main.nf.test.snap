@@ -2,17 +2,6 @@
     "Should convert a custom TSV network": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "custom"
-                        },
-                        "custom.tsv:md5,96353151985ea8bec3c5d32073ae9de5"
-                    ]
-                ],
-                "1": [
-                    "versions.yml:md5,921ddb91c7e0e540741fc4504e56ab4b"
-                ],
                 "network": [
                     [
                         {
@@ -24,29 +13,28 @@
                 "versions": [
                     "versions.yml:md5,921ddb91c7e0e540741fc4504e56ab4b"
                 ]
-            },
-            {
-                "DECOUPLER_NETWORK": {
-                    "decoupler": "2.3.1",
-                    "pandas": "3.1.1",
-                    "python": "3.12.16"
-                }
             }
         ],
-        "timestamp": "2026-11-23T12:20:28.353457045",
+        "timestamp": "2026-11-30T20:43:34.315576997",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should download PROGENy from Omnipath": {
         "content": [
             {
-                "DECOUPLER_NETWORK": {
-                    "decoupler": "2.3.1",
-                    "pandas": "3.1.1",
-                    "python": "3.12.16"
-                }
+                "network": [
+                    [
+                        {
+                            "id": "progeny"
+                        },
+                        "progeny.tsv:md5,efd180e1bf4bdb10ec4a6320545c1660"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,921ddb91c7e0e540741fc4504e56ab4b"
+                ]
             },
             [
                 "Androgen",
@@ -65,26 +53,15 @@
                 "p53"
             ]
         ],
-        "timestamp": "2026-11-23T12:24:51.248727229",
+        "timestamp": "2026-11-30T20:45:56.552361653",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should convert a custom GMT network": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "custom_gmt"
-                        },
-                        "custom_gmt.tsv:md5,4d8463e5fb744b4e3841fc916b7ef888"
-                    ]
-                ],
-                "1": [
-                    "versions.yml:md5,921ddb91c7e0e540741fc4504e56ab4b"
-                ],
                 "network": [
                     [
                         {
@@ -96,35 +73,17 @@
                 "versions": [
                     "versions.yml:md5,921ddb91c7e0e540741fc4504e56ab4b"
                 ]
-            },
-            {
-                "DECOUPLER_NETWORK": {
-                    "decoupler": "2.3.1",
-                    "pandas": "3.1.1",
-                    "python": "3.12.16"
-                }
             }
         ],
-        "timestamp": "2026-11-23T12:21:31.100509203",
+        "timestamp": "2026-11-30T20:44:30.743344744",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "progeny"
-                        },
-                        "progeny.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "network": [
                     [
                         {
@@ -138,10 +97,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-09-27T15:49:57.632307933",
+        "timestamp": "2026-11-30T20:42:33.590721546",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

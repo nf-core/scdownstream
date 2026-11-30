@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process ADATA_UPSETGENES"
-    script "modules/local/adata/upsetgenes/main.nf"
+    script "../main.nf"
     process "ADATA_UPSETGENES"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "adata"
+    tag "adata/upsetgenes"
 
     test("Should run without failures") {
 
@@ -35,10 +38,15 @@ nextflow_process {
             def versions = path(process.out.versions[0]).yaml.ADATA_UPSETGENES
             assert plot.length() > 1000
             assert multiqc.data.contains('data:image/png;base64,')
-            assert snapshot(
-                [plot: plot.name, multiqc: multiqc.findAll { key, value -> key in ['id', 'parent_id', 'section_name', 'plot_type'] }],
-                versions.findAll { key, value -> key != 'matplotlib' }
-            ).match()
+            assertAll(
+                {
+                    assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ["plot", "multiqc_files"]),
+                    [plot: plot.name, multiqc: multiqc.findAll { key, value -> key in ['id', 'parent_id', 'section_name', 'plot_type'] }],
+                    versions.findAll { key, value -> key != 'matplotlib' }
+                    ).match()
+                }
+            )
         }
 
     }
@@ -69,7 +77,9 @@ nextflow_process {
         then {
             assert process.success
 
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

@@ -12,6 +12,7 @@ tools:
       documentation: "https://pandas.pydata.org/docs"
       tool_dev_url: "https://github.com/pandas-dev/pandas"
       licence: ["BSD-3-Clause"]
+      identifier: ""
 
 input:
   - - meta:
@@ -22,26 +23,43 @@ input:
         description: TSV of cell counts per sample and pipeline stage
         pattern: "*.{tsv,txt,csv}"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3475 # TSV
 output:
   tsv:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*.tsv":
+      - ${prefix}.tsv:
           type: file
           description: Pivoted cell-count table across pipeline stages
           pattern: "*.tsv"
+          ontologies:
+            - edam: http://edamontology.org/format_3475 # TSV
   multiqc_files:
-    - "*_mqc.json":
+    - ${prefix}_mqc.json:
         type: file
         description: MultiQC custom content JSON for cell counts
         pattern: "*_mqc.json"
+        ontologies:
+          - edam: http://edamontology.org/format_3464 # JSON
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

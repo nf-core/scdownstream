@@ -1,11 +1,15 @@
 nextflow_process {
 
     name "Test Process HUGOUNIFIER_APPLY"
-    script "modules/local/hugounifier/apply/main.nf"
+    script "../main.nf"
     process "HUGOUNIFIER_APPLY"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "hugounifier"
+    tag "hugounifier/apply"
+    tag "hugounifier/get"
 
     setup {
         run("HUGOUNIFIER_GET") {
@@ -51,10 +55,9 @@ nextflow_process {
                 assert var.rownames.size() > 0
                 assert obs.rownames.size() > 0
             }
-            assert snapshot(
-                process.out.versions,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"]), adata.yaml).match() }
+            )
         }
 
     }
@@ -82,7 +85,9 @@ nextflow_process {
         then {
             assert process.success
 
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

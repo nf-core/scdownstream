@@ -1,11 +1,18 @@
 nextflow_process {
 
     name "Test merging QC-finalised doublet fragments"
-    script "modules/local/adata/merge/main.nf"
+    script "../main.nf"
     process "ADATA_MERGE"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "adata"
+    tag "adata/merge"
+    tag "adata/extend"
+    tag "adata/unify"
+    tag "custom"
+    tag "custom/doubletremoval"
 
     setup {
         run("ADATA_UNIFY") {
@@ -111,7 +118,9 @@ nextflow_process {
                     ['scdblfinder_class', 'scdblfinder_predicted_doublet', 'scrublet_class', 'scrublet_predicted_doublet', 'scrublet_score']
                 assert !adata.obs.colnames.any { it in ['doublet_score', 'predicted_doublet'] || it ==~ /.*\.[0-9]+$/ }
             }
-            assert snapshot(process.out, path(process.out.versions[0]).yaml, outer.yaml, integrate.yaml).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), outer.yaml, integrate.yaml).match() }
+            )
         }
     }
 
@@ -163,7 +172,9 @@ nextflow_process {
                     ['scdblfinder_class', 'scdblfinder_predicted_doublet', 'scrublet_class', 'scrublet_predicted_doublet', 'scrublet_score']
                 assert !adata.obs.colnames.any { it in ['doublet_score', 'predicted_doublet'] || it ==~ /.*\.[0-9]+$/ }
             }
-            assert snapshot(process.out, path(process.out.versions[0]).yaml, outer.yaml, integrate.yaml).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), outer.yaml, integrate.yaml).match() }
+            )
         }
     }
 }

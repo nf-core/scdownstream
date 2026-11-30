@@ -14,19 +14,37 @@ process HUGOUNIFIER_GET {
     tuple val(meta), path("${meta.id}/*.csv"), emit: changes
     tuple val("${task.process}"), val('hugo-unifier'), eval('hugo-unifier --version | grep -oP "(?<=version )[\\d.]+"'), emit: versions_hugo_unifier, topic: versions
 
+    when:
+    task.ext.when == null || task.ext.when
+
     script:
-    def namedFiles = [[names].flatten(), [h5ads].flatten()].transpose()
-    def input = namedFiles.collect { name, h5ad -> "-i ${name}:${h5ad}" }.join(' ')
+    def files = [h5ads].flatten()
+    if (names.size() != files.size() || names.toSet().size() != names.size()) {
+        error("Supply one distinct dataset name per H5AD input")
+    }
+    def input = [names, files]
+        .transpose()
+        .collect { name, h5ad ->
+            def argument = "${name}:${h5ad}".replace("'", "'\"'\"'")
+            "-i '${argument}'"
+        }
+        .join(' ')
     """
-    hugo-unifier get -o ${meta.id} ${input}
+    hugo-unifier get -o "${meta.id}" ${input}
     """
 
     stub:
+    if (names.size() != [h5ads].flatten().size() || names.toSet().size() != names.size()) {
+        error("Supply one distinct dataset name per H5AD input")
+    }
+    def outputs = names
+        .collect { name ->
+            def filename = "${meta.id}/${name}.csv".replace("'", "'\"'\"'")
+            "'${filename}'"
+        }
+        .join(' ')
     """
-    mkdir -p ${meta.id}
-
-    for name in ${names.join(' ')}; do
-        touch ${meta.id}/\${name}.csv
-    done
+    mkdir -p "${meta.id}"
+    touch -- ${outputs}
     """
 }

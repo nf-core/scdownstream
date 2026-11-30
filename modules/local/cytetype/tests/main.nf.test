@@ -2,11 +2,15 @@
 nextflow_process {
 
     name "Test Process CYTETYPE"
-    script "modules/local/cytetype/main.nf"
+    script "../main.nf"
     process "CYTETYPE"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "cytetype"
+    tag "scanpy"
+    tag "scanpy/rankgenesgroups"
 
     setup {
         run("SCANPY_RANKGENESGROUPS") {
@@ -107,7 +111,9 @@ nextflow_process {
             assert process.success
             assert file(process.out.obs[0]).name == 'test_cytetype.parquet'
 
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

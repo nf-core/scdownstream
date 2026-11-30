@@ -12,6 +12,7 @@ tools:
       documentation: "https://genentech.github.io/scimilarity"
       tool_dev_url: "https://github.com/Genentech/scimilarity"
       licence: ["Apache-2.0"]
+      identifier: ""
 
 input:
   - - meta:
@@ -21,6 +22,7 @@ input:
         type: file
         description: AnnData object in h5ad format with raw counts in X
         pattern: "*.{h5ad}"
+        ontologies: []
   - - meta2:
         type: map
         description: Groovy Map containing model information
@@ -28,26 +30,40 @@ input:
         type: directory
         description: Directory containing the pretrained SCimilarity model
 
+        ontologies: []
 output:
   h5ad:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: AnnData with SCimilarity embedding in obsm
           pattern: "*.h5ad"
+          ontologies: []
   obsm:
-    - "X_*.parquet":
+    - X_${prefix}.parquet:
         type: file
         description: Parquet SCimilarity embedding matrix with explicit __index__ cell identifiers
         pattern: "X_*.parquet"
+        ontologies: []
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

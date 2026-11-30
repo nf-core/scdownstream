@@ -8,27 +8,28 @@ process SCRY_DEVIANCE {
         : 'community.wave.seqera.io/library/scry_deviance:6d5e52d3e9cc908f'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/query.h5ad')
     val n_genes
-    path excluded_genes
+    path excluded_genes, stageAs: 'input/excluded_genes.txt'
     val batch_col
 
     output:
-    tuple val(meta), path("*.h5ad"), emit: h5ad
-    path "*_features.parquet", emit: var
+    tuple val(meta), path("${prefix}.h5ad"), emit: h5ad
+    path "${prefix}_features.parquet", emit: var
     path "versions.yml", emit: versions, topic: versions
 
     when:
     task.ext.when == null || task.ext.when
 
     script:
-    prefix = task.ext.prefix ?: "${meta.id}"
+    feature_prefix = task.ext.prefix ?: "${meta.id}"
+    prefix = feature_prefix.replace(':', '_')
     template('deviance.R')
 
     stub:
-    prefix = task.ext.prefix ?: "${meta.id}"
+    prefix = (task.ext.prefix ?: "${meta.id}").replace(':', '_')
     """
-    Rscript -e 'prefix <- gsub(":", "_", "${prefix}", fixed = TRUE); file.create(paste0(prefix, c(".h5ad", "_features.parquet")))'
+    touch "${prefix}.h5ad" "${prefix}_features.parquet"
     touch versions.yml
     """
 }

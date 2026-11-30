@@ -8,9 +8,9 @@ process SCANPY_PEARSONRESIDUALS_HVGS {
         : 'community.wave.seqera.io/library/leidenalg_pyarrow_python-igraph_python_pruned:8631c4d5e6493952'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/*')
     val n_genes
-    path excluded_genes
+    path excluded_genes, stageAs: 'reference/*'
     val batch_key
     val counts_layer
 

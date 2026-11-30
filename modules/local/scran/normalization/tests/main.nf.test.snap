@@ -2,17 +2,6 @@
     "Should run without failures - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_scran.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "h5ad": [
                     [
                         {
@@ -26,19 +15,26 @@
                 ]
             }
         ],
-        "timestamp": "2026-07-13T13:27:59.437293968",
+        "timestamp": "2026-11-30T20:54:41.418457609",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.3"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures": {
         "content": [
             {
-                "SCRAN_NORMALIZATION": {
-                    "R": "4.5.3",
-                    "scran": "1.40.0"
-                }
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_scran.h5ad"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,cfa3010ab5726b79208cce3983608af8"
+                ]
             },
             {
                 "n_obs": 384,
@@ -84,10 +80,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-29T03:17:51.081158782",
+        "timestamp": "2026-11-30T20:54:18.529690866",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

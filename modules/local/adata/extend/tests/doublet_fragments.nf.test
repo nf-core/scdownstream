@@ -1,11 +1,16 @@
 nextflow_process {
 
     name "Test canonical doublet fragment attachment"
-    script "modules/local/adata/extend/main.nf"
+    script "../main.nf"
     process "ADATA_EXTEND"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "adata"
+    tag "adata/extend"
+    tag "custom"
+    tag "custom/doubletremoval"
 
     test("Should attach reordered native scores and classes for every method without inventing SOLO scores") {
         setup {
@@ -62,7 +67,9 @@ nextflow_process {
             assert adata.obs.get('scrublet_predicted_doublet').data.collect { it.toString().toLowerCase() } == (0..<128).collect { (it in [0,3]).toString() }
             assert adata.obs.get('solo_predicted_doublet').data.collect { it.toString().toLowerCase() } == (0..<128).collect { (it == 4).toString() }
             assert !('solo_score' in adata.obs.colnames)
-            assert snapshot(adata.yaml).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"]), adata.yaml).match() }
+            )
         }
     }
 
@@ -108,7 +115,9 @@ nextflow_process {
             assert full.obs.index.values == (0..<128).collect { String.format('cell_%03d', it) }
             assert full.obs.get('scrublet_score').data == (0..<128).collect { 3000+it }
             assert full.obs.get('scrublet_class').data == (0..<128).collect { it in [0,3] ? 'doublet' : 'singlet' }
-            assert snapshot(adata.yaml, full.yaml).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"]), adata.yaml, full.yaml).match() }
+            )
         }
     }
 }

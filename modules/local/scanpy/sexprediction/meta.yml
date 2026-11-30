@@ -12,6 +12,7 @@ tools:
       documentation: "https://scanpy.readthedocs.io"
       tool_dev_url: "https://github.com/scverse/scanpy"
       licence: ["BSD-3-Clause"]
+      identifier: ""
 
 input:
   - - meta:
@@ -21,14 +22,19 @@ input:
         type: file
         description: AnnData object in h5ad format with raw counts in X
         pattern: "*.{h5ad}"
+        ontologies: []
   - y_genes:
       type: file
       description: Text file listing genes from the male-specific region of chromosome Y
       pattern: "*.{txt,tsv,csv}"
+      ontologies:
+        - edam: http://edamontology.org/format_3475 # TSV
   - x_genes:
       type: file
       description: Text file listing X-inactivation genes such as XIST
       pattern: "*.{txt,tsv,csv}"
+      ontologies:
+        - edam: http://edamontology.org/format_3475 # TSV
   - symbol_col:
       type: string
       description: var column containing gene symbols
@@ -38,32 +44,48 @@ output:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*.parquet":
+      - ${prefix}.parquet:
           type: file
-          description: Parquet obs with per-cell sex marker fractions, per-cell calls, the sample call and an explicit __index__ column
+          description: Parquet obs with per-cell sex marker fractions, per-cell calls, the sample call and an explicit
+            __index__ column
           pattern: "*.parquet"
+          ontologies: []
   h5ad:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: AnnData with sex prediction annotations
           pattern: "*.h5ad"
+          ontologies: []
   tsv:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*.tsv":
+      - ${prefix}.tsv:
           type: file
           description: One-row summary of the sample-level sex prediction
           pattern: "*.tsv"
+          ontologies:
+            - edam: http://edamontology.org/format_3475 # TSV
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@kroy3"
 maintainers:

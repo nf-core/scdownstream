@@ -1,15 +1,32 @@
 nextflow_process {
 
     name "Test Process CELL2CELL_TENSOR"
-    script "modules/local/cell2cell/tensor/main.nf"
+    script "../main.nf"
+    config "./nextflow.config"
     process "CELL2CELL_TENSOR"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "cell2cell"
+    tag "cell2cell/tensor"
+    tag "liana"
+    tag "liana/bysample"
 
     test("Should decompose by-sample LIANA results") {
 
+        tag "enrichment"
+
         setup {
+            run("DECOUPLER_NETWORK") {
+                script "modules/local/decoupler/network/main.nf"
+                process {
+                    """
+                    input[0] = channel.of([[id: 'progeny'], []])
+                    input[1] = 'human'
+                    """
+                }
+            }
             run("LIANA_BYSAMPLE") {
                 script "modules/local/liana/bysample/main.nf"
                 process {
@@ -44,16 +61,16 @@ nextflow_process {
                 input[1] = 'condition'
                 input[2] = 2
                 input[3] = 42
-                input[4] = 'human'
+                input[4] = DECOUPLER_NETWORK.out.network.first()
                 """
             }
         }
 
         then {
             assert process.success
-            assert process.out.plots
-            assert process.out.loadings
-            assert process.out.tensor
+            assert process.out.plots.size() == 1
+            assert process.out.loadings.size() == 1
+            assert process.out.tensor.size() == 1
             assert process.out.multiqc_files
             def plot_names = process.out.plots[0][1].collect { file(it).name }.sort()
             def loading_names = process.out.loadings.flatten().collect { file(it).name }.sort()
@@ -62,21 +79,39 @@ nextflow_process {
             assert plot_names.any { it.endsWith('_tensor_factors.png') }
             assert plot_names.any { it.endsWith('_loadings_lr_clustermap.png') }
             assert plot_names.any { it.endsWith('_loadings_contexts_clustermap.png') }
-            // Pathway enrichment needs Omnipath; assert only when produced
-            if (plot_names.any { it.endsWith('_pathway_enrichment_dotplot.png') }) {
-                assert mqc_names.any { it.endsWith('_pathway_enrichment_dotplot_mqc.json') }
+            assert plot_names.any { it.endsWith('_pathway_enrichment_dotplot.png') }
+            assert mqc_names.any { it.endsWith('_pathway_enrichment_dotplot_mqc.json') }
+            def enrichment = path(process.out.enrichment[0]).readLines()
+            assert enrichment[0] == 'factor,pathway,score,pval,size,significant'
+            assert enrichment.size() > 1
+            def enrichment_rows = enrichment.drop(1).sort().collect { line ->
+                def (factor, pathway, score, pval, size, significant) = line.split(',').toList()
+                [
+                    factor: factor,
+                    pathway: pathway,
+                    score: score.toBigDecimal().round(6),
+                    pval: pval.toBigDecimal().round(6),
+                    size: size.toBigDecimal().round(6),
+                    significant: significant.toBoolean(),
+                ]
             }
             assert mqc_names.every { it.endsWith('_mqc.json') }
             assert mqc_names.size() == plot_names.size()
+            assert loading_names.size() == 4
             assert loading_names.any { it.contains('loadings_contexts') }
             assert loading_names.any { it.contains('loadings_sender_cells') }
             assert loading_names.any { it.contains('loadings_receiver_cells') }
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                plot_names,
-                loading_names,
-                mqc_names
-            ).match()
+            assertAll(
+                {
+                    assert snapshot(
+                        sanitizeOutput(process.out, unstableKeys: ["plots", "loadings", "enrichment", "tensor", "multiqc_files"]),
+                        plot_names,
+                        loading_names,
+                        mqc_names,
+                        enrichment_rows
+                    ).match()
+                }
+            )
         }
 
     }
@@ -102,14 +137,18 @@ nextflow_process {
                 input[1] = 'sample'
                 input[2] = 2
                 input[3] = 42
-                input[4] = 'human'
+                input[4] = [[id: 'progeny'], []]
                 """
             }
         }
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assert process.out.enrichment.isEmpty()
+            assert process.out.plots[0][1].every { !file(it).name.contains('_pathway_enrichment') }
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

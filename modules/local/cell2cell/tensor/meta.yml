@@ -13,7 +13,7 @@ tools:
       tool_dev_url: "https://github.com/earmingol/cell2cell"
       doi: "10.1038/s41467-022-31369-2"
       licence: ["BSD-3-Clause"]
-      identifier: null
+      identifier: ""
   - "liana":
       description: "LIANA+: a one-stop-shop framework for cell-cell communication."
       homepage: "https://liana-py.readthedocs.io"
@@ -34,13 +34,13 @@ input:
         description: Compressed LIANA by-sample results table
         pattern: "*.csv.gz"
         ontologies:
-          - edam: "http://edamontology.org/format_3752"
+          - edam: "http://edamontology.org/format_3752" # CSV
     - contexts:
         type: file
         description: Context metadata table
         pattern: "*_contexts.tsv"
         ontologies:
-          - edam: "http://edamontology.org/format_3475"
+          - edam: "http://edamontology.org/format_3475" # TSV
   - context_key:
       type: string
       description: Context column name shared by the by-sample table and contexts metadata
@@ -50,9 +50,15 @@ input:
   - seed:
       type: integer
       description: Random seed for tensor factorisation
-  - species:
-      type: string
-      description: Species for PROGENy pathway enrichment (e.g. human, mouse)
+  - - meta2:
+        type: map
+        description: Groovy Map identifying the PROGENy pathway network
+    - progeny_network:
+        type: file
+        description: Optional PROGENy network with source, target and weight columns
+        pattern: "*.tsv"
+        ontologies:
+          - edam: "http://edamontology.org/format_3475" # TSV
 
 output:
   plots:
@@ -61,46 +67,55 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*.png":
+      - ${prefix}_*.png:
           type: file
-          description: Tensor-cell2cell plots (factor overview, LR/context loadings, sender-receiver loadings-product)
-          pattern: "*.png"
+          description: Optional tensor-cell2cell plots (factor overview, LR/context loadings, sender-receiver
+            loadings-product)
+          pattern: "${prefix}_*.png"
           ontologies:
             - edam: "http://edamontology.org/format_3603"
   loadings:
-    - "*_loadings_*.csv":
+    - ${prefix}_loadings_*.csv:
         type: file
-        description: Factor loading tables for each tensor dimension
-        pattern: "*_loadings_*.csv"
+        description: Optional factor loading tables for each tensor dimension
+        pattern: "${prefix}_loadings_*.csv"
         ontologies:
-          - edam: "http://edamontology.org/format_3752"
-  tensor:
-    - "*_tensor.pkl":
-        type: file
-        description: Serialised Tensor-cell2cell interaction tensor
-        pattern: "*_tensor.pkl"
+          - edam: "http://edamontology.org/format_3752" # CSV
   enrichment:
-    - "*_pathway_enrichment.csv":
+    - ${prefix}_pathway_enrichment.csv:
         type: file
-        description: PROGENy pathway enrichment scores and p-values across factors
-        pattern: "*_pathway_enrichment.csv"
+        description: Optional PROGENy pathway enrichment scores and p-values across factors
+        pattern: "${prefix}_pathway_enrichment.csv"
         ontologies:
-          - edam: "http://edamontology.org/format_3752"
+          - edam: "http://edamontology.org/format_3752" # CSV
+  tensor:
+    - ${prefix}_tensor.pkl:
+        type: file
+        description: Optional serialised Tensor-cell2cell interaction tensor
+        pattern: "${prefix}_tensor.pkl"
+        ontologies: []
   multiqc_files:
-    - "*_mqc.json":
+    - ${prefix}_*_mqc.json:
         type: file
-        description: MultiQC custom content JSON embedding Cell2cell plots
-        pattern: "*_mqc.json"
+        description: Optional multiQC custom content JSON embedding Cell2cell plots
+        pattern: "${prefix}_*_mqc.json"
         ontologies:
-          - edam: "http://edamontology.org/format_3464"
+          - edam: "http://edamontology.org/format_3464" # JSON
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: "http://edamontology.org/format_3750"
-
+          - edam: "http://edamontology.org/format_3750" # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: "http://edamontology.org/format_3750" # YAML
 authors:
   - "@nictru"
 maintainers:

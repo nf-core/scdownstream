@@ -6,6 +6,10 @@ nextflow_process {
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "singler"
+    tag "adata"
+    tag "adata/extend"
 
     test("Should preserve all label and flattened numeric score columns") {
         setup {
@@ -40,6 +44,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"])).match() }
+            )
             def output = path(process.out.h5ad[0][1])
             def adata = anndata(output)
             def fragment = output.parent.resolve('obs/test_singler_predictions.parquet').parquet

@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process CELDA_DECONTX"
-    script "modules/local/celda/decontx/main.nf"
+    script "../main.nf"
     process "CELDA_DECONTX"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "celda"
+    tag "celda/decontx"
 
     test("Should run without failures without batch column") {
 
@@ -33,10 +36,9 @@ nextflow_process {
             assert process.success
             // output written to X, so no named decontx layer
             assert !("ambient_corrected_decontx" in adata.layers)
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"]), adata.yaml).match() }
+            )
         }
 
     }
@@ -67,10 +69,9 @@ nextflow_process {
             assert process.success
             // output written to X, so no named decontx layer
             assert !("ambient_corrected_decontx" in adata.layers)
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"]), adata.yaml).match() }
+            )
         }
 
     }
@@ -101,10 +102,9 @@ nextflow_process {
             assert process.success
             // output written to X, so no named decontx layer
             assert !("ambient_corrected_decontx" in adata.layers)
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"]), adata.yaml).match() }
+            )
         }
 
     }
@@ -135,10 +135,9 @@ nextflow_process {
             assert process.success
             // output written to X, so no named decontx layer
             assert !("ambient_corrected_decontx" in adata.layers)
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"]), adata.yaml).match() }
+            )
         }
 
     }
@@ -170,10 +169,9 @@ nextflow_process {
 
             assert "ambient_corrected_decontx" in adata.layers
 
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"]), adata.yaml).match() }
+            )
         }
 
     }
@@ -204,7 +202,9 @@ nextflow_process {
         then {
             assert process.success
 
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

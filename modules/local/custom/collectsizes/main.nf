@@ -8,12 +8,15 @@ process CUSTOM_COLLECTSIZES {
         : 'community.wave.seqera.io/library/anndata_python_pyyaml:f7811e63d92e9821'}"
 
     input:
-    tuple val(meta), path(sizes)
+    tuple val(meta), path(sizes, stageAs: 'input/*')
 
     output:
-    tuple val(meta), path("*.tsv"), emit: tsv
-    path ("*_mqc.json"), emit: multiqc_files
+    tuple val(meta), path("${prefix}.tsv"), emit: tsv
+    path "${prefix}_mqc.json", emit: multiqc_files
     path "versions.yml", emit: versions, topic: versions
+
+    when:
+    task.ext.when == null || task.ext.when
 
     script:
     prefix = task.ext.prefix ?: "${meta.id}"
@@ -22,7 +25,7 @@ process CUSTOM_COLLECTSIZES {
     stub:
     prefix = task.ext.prefix ?: "${meta.id}"
     """
-    touch ${prefix}_sizes.tsv
+    touch ${prefix}.tsv
     touch ${prefix}_mqc.json
     touch versions.yml
     """

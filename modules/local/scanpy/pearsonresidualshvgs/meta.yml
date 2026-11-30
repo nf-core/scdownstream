@@ -1,4 +1,4 @@
-name: "scanpy_pearsonresidualshvgs"
+name: "scanpy_pearsonresiduals_hvgs"
 description: Select highly variable genes using analytic Pearson residuals on raw counts
 keywords:
   - feature-selection
@@ -26,22 +26,23 @@ input:
         pattern: "*.{h5ad}"
         ontologies:
           - edam: "http://edamontology.org/format_3590"
-    - n_genes:
-        type: integer
-        description: |
-          Number of highly variable genes to retain. If 0, defaults to 4000.
-    - excluded_genes:
-        type: file
-        description: |
-          Optional file with one gene symbol per line to exclude before feature selection.
-    - batch_key:
-        type: string
-        description: |
-          Optional column in obs for batch-aware Pearson residual HVG selection.
-    - counts_layer:
-        type: string
-        description: |
-          Layer containing raw counts, or `X` to use the main matrix.
+  - n_genes:
+      type: integer
+      description: |
+        Number of highly variable genes to retain. If 0, defaults to 4000.
+  - excluded_genes:
+      type: file
+      description: |
+        Optional file with one gene symbol per line to exclude before feature selection.
+      ontologies: []
+  - batch_key:
+      type: string
+      description: |
+        Optional column in obs for batch-aware Pearson residual HVG selection.
+  - counts_layer:
+      type: string
+      description: |
+        Layer containing raw counts, or `X` to use the main matrix.
 
 output:
   h5ad:
@@ -59,16 +60,25 @@ output:
   var:
     - "*.parquet":
         type: file
-        description: Snappy-compressed Parquet HVG flags with explicit __index__ gene identifiers and the column named by ext.prefix, or meta.id when unset
+        description: Snappy-compressed Parquet HVG flags with explicit __index__ gene identifiers and the column named
+          by ext.prefix, or meta.id when unset
         pattern: "*.parquet"
+        ontologies: []
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: http://edamontology.org/format_3750
-
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

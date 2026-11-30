@@ -2,6 +2,40 @@
     "Should attach full-cell fragments only to retained cells in their original order": {
         "content": [
             {
+                "h5ad": [
+                    [
+                        {
+                            "id": "full_fragment"
+                        },
+                        "full_fragment.h5ad"
+                    ],
+                    [
+                        {
+                            "id": "retained_finalized"
+                        },
+                        "retained_finalized.h5ad"
+                    ]
+                ],
+                "metadata": [
+                    [
+                        {
+                            "id": "full_fragment"
+                        },
+                        "full_fragment_metadata.csv:md5,6866436b2e4b7d59811276f1303eef1f"
+                    ],
+                    [
+                        {
+                            "id": "retained_finalized"
+                        },
+                        "retained_finalized_metadata.csv:md5,3aa9d801c7ac253034bafdc2a27ebcd6"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,0aa6ecf90d3424fe98cc860f937f5cea",
+                    "versions.yml:md5,0aa6ecf90d3424fe98cc860f937f5cea"
+                ]
+            },
+            {
                 "n_obs": 126,
                 "n_vars": 128,
                 "obs": {
@@ -82,14 +116,35 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-13T17:27:46.14880598",
+        "timestamp": "2026-11-30T20:34:38.723083704",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should attach reordered native scores and classes for every method without inventing SOLO scores": {
         "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "all_finalized"
+                        },
+                        "all_finalized.h5ad"
+                    ]
+                ],
+                "metadata": [
+                    [
+                        {
+                            "id": "all_finalized"
+                        },
+                        "all_finalized_metadata.csv:md5,0702ff10d626974d39e58a571362564f"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,0aa6ecf90d3424fe98cc860f937f5cea"
+                ]
+            },
             {
                 "n_obs": 128,
                 "n_vars": 128,
@@ -142,10 +197,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-13T18:52:13.063296488",
+        "timestamp": "2026-11-30T20:33:29.978295467",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

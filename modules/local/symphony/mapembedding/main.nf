@@ -8,7 +8,7 @@ process SYMPHONY_MAPEMBEDDING {
         : 'community.wave.seqera.io/library/pyarrow_python_pyyaml_scanpy_pruned:72d2e71f5f34cb15'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/query.h5ad')
     tuple val(meta2), path(reference_h5ad, stageAs: 'reference/reference.h5ad')
     val batch_col
     val counts_layer
@@ -18,11 +18,11 @@ process SYMPHONY_MAPEMBEDDING {
     path "X_${prefix}.parquet", emit: obsm
     path "versions.yml", emit: versions, topic: versions
 
+    when:
+    task.ext.when == null || task.ext.when
+
     script:
     prefix = task.ext.prefix ?: "${meta.id}"
-    if ("${prefix}.h5ad" == "${h5ad}") {
-        error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
-    }
     template('map_embedding.py')
 
     stub:

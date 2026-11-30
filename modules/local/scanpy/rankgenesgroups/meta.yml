@@ -11,6 +11,7 @@ tools:
       documentation: "https://scanpy.readthedocs.io"
       tool_dev_url: "https://github.com/scverse/scanpy"
       licence: ["BSD-3-Clause"]
+      identifier: ""
 
 input:
   - - meta:
@@ -20,6 +21,7 @@ input:
         type: file
         description: AnnData object in h5ad format
         pattern: "*.{h5ad}"
+        ontologies: []
   - obs_key:
       type: string
       description: obs column used to group cells for differential expression
@@ -37,7 +39,8 @@ input:
       description: uns key for rank_genes_groups results
   - apply_log1p:
       type: boolean
-      description: Apply log1p to X before differential expression; false when the caller supplies log-transformed expression
+      description: Apply log1p to X before differential expression; false when the caller supplies log-transformed
+        expression
 
 output:
   h5ad:
@@ -46,42 +49,61 @@ output:
           description: Groovy Map containing sample information
       - "*.h5ad":
           type: file
-          description: AnnData with rank_genes_groups results
+          description: Optional annData with rank_genes_groups results
           pattern: "*.h5ad"
+          ontologies: []
   uns:
     - "*.pkl":
         type: file
-        description: Pickled uns contents including rank_genes_groups
+        description: Optional pickled uns contents including rank_genes_groups
         pattern: "*.pkl"
+        ontologies: []
   plots:
     - "*.png":
         type: file
-        description: Rank gene and dot plots
+        description: Optional rank gene and dot plots
         pattern: "*.png"
+        ontologies: []
   markers:
     - "*.csv":
         type: file
-        description: Marker gene tables
+        description: Optional marker gene tables
         pattern: "*.csv"
+        ontologies:
+          - edam: http://edamontology.org/format_3752 # CSV
   results:
     - - meta:
           type: map
           description: Groovy Map containing sample information
       - "*_results.parquet":
           type: file
-          description: Standardised differential expression results in parquet format
+          description: Optional standardised differential expression results in parquet format
           pattern: "*_results.parquet"
+          ontologies: []
   multiqc_files:
     - "*_mqc.json":
         type: file
-        description: MultiQC custom content JSON for rank gene and dot plots
+        description: Optional multiQC custom content JSON for rank gene and dot plots
         pattern: "*_mqc.json"
+        ontologies:
+          - edam: http://edamontology.org/format_3464 # JSON
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

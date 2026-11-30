@@ -2,17 +2,6 @@
     "Should run without failures - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_log1pnorm.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "h5ad": [
                     [
                         {
@@ -26,19 +15,26 @@
                 ]
             }
         ],
-        "timestamp": "2026-07-13T13:00:12.615557843",
+        "timestamp": "2026-11-30T20:56:29.111208982",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.3"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures": {
         "content": [
             {
-                "SCANPY_LOG1PNORM": {
-                    "python": "3.13.12",
-                    "scanpy": "1.13.0"
-                }
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_log1pnorm.h5ad"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,4a3476eff86106a872aeb036a3d3efb9"
+                ]
             },
             {
                 "n_obs": 768,
@@ -89,19 +85,26 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-23T12:23:18.090392902",
+        "timestamp": "2026-11-30T20:55:02.84260576",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should retain arbitrary input expression layers": {
         "content": [
             {
-                "SCANPY_LOG1PNORM": {
-                    "python": "3.13.12",
-                    "scanpy": "1.13.0"
-                }
+                "h5ad": [
+                    [
+                        {
+                            "id": "layered"
+                        },
+                        "layered_log1pnorm.h5ad"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,4a3476eff86106a872aeb036a3d3efb9"
+                ]
             },
             {
                 "n_obs": 768,
@@ -157,10 +160,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-23T12:24:11.552978466",
+        "timestamp": "2026-11-30T20:56:04.835564974",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

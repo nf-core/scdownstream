@@ -2,28 +2,6 @@
     "Should emit the base and fragment in stub mode": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "stub"
-                        },
-                        "stub.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    [
-                        {
-                            "id": "stub"
-                        },
-                        "stub.obs.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "2": [
-                    "stub_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "3": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "h5ad": [
                     [
                         {
@@ -33,7 +11,7 @@
                     ]
                 ],
                 "multiqc_files": [
-                    "stub_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    
                 ],
                 "obs": [
                     [
@@ -43,19 +21,51 @@
                         "stub.obs.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
+                "plots": [
+                    
+                ],
                 "versions": [
                     "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ]
             }
         ],
-        "timestamp": "2026-11-15T23:17:23.212685692",
+        "timestamp": "2026-11-30T20:38:59.801644522",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should remove only cells with two Boolean votes and leave annotations in the fragment": {
         "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "counts_layer": "X",
+                            "id": "votes"
+                        },
+                        "votes.h5ad"
+                    ]
+                ],
+                "multiqc_files": [
+                    "votes_mqc.json"
+                ],
+                "obs": [
+                    [
+                        {
+                            "counts_layer": "X",
+                            "id": "votes"
+                        },
+                        "votes.obs.parquet"
+                    ]
+                ],
+                "plots": [
+                    "votes_predictions_mqc.png:md5,428b7af0028d62832af56a0317e8b600"
+                ],
+                "versions": [
+                    "versions.yml:md5,94036d11434ded4f415477f8dcfa55c5"
+                ]
+            },
             {
                 "n_obs": 125,
                 "n_vars": 128,
@@ -92,26 +102,43 @@
                 "uns": [
                     
                 ]
-            },
-            {
-                "CUSTOM_DOUBLETREMOVAL": {
-                    "anndata": "0.13.4",
-                    "matplotlib": "3.10.9",
-                    "pandas": "2.3.3",
-                    "pyarrow": "21.0.0",
-                    "python": "3.13.12",
-                    "upsetplot": "0.9.0"
-                }
             }
         ],
-        "timestamp": "2026-11-23T12:29:31.506189957",
+        "timestamp": "2026-11-30T20:36:44.0449617",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should accept SOLO alone without score inputs": {
         "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "solo"
+                        },
+                        "solo.h5ad"
+                    ]
+                ],
+                "multiqc_files": [
+                    
+                ],
+                "obs": [
+                    [
+                        {
+                            "id": "solo"
+                        },
+                        "solo.obs.parquet"
+                    ]
+                ],
+                "plots": [
+                    
+                ],
+                "versions": [
+                    "versions.yml:md5,94036d11434ded4f415477f8dcfa55c5"
+                ]
+            },
             {
                 "n_obs": 127,
                 "n_vars": 128,
@@ -150,14 +177,41 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-13T18:56:19.247253445",
+        "timestamp": "2026-11-30T20:38:37.046983473",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should retain all cells and layers with removal disabled": {
         "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "annotate"
+                        },
+                        "annotate.h5ad"
+                    ]
+                ],
+                "multiqc_files": [
+                    
+                ],
+                "obs": [
+                    [
+                        {
+                            "id": "annotate"
+                        },
+                        "annotate.obs.parquet"
+                    ]
+                ],
+                "plots": [
+                    
+                ],
+                "versions": [
+                    "versions.yml:md5,94036d11434ded4f415477f8dcfa55c5"
+                ]
+            },
             {
                 "n_obs": 128,
                 "n_vars": 128,
@@ -196,10 +250,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-13T17:21:06.986163025",
+        "timestamp": "2026-11-30T20:43:44.672842828",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

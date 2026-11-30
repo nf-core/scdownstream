@@ -1,12 +1,15 @@
 nextflow_process {
 
     name "Test edgePython single-cell fold-change units"
-    script "modules/local/edgepython/sc_differential/main.nf"
+    script "../main.nf"
     process "EDGEPYTHON_SCDIFFERENTIAL"
 
     tag "modules"
     tag "modules_local"
     tag "singlecell_units"
+    tag "modules_nfcore"
+    tag "edgepython"
+    tag "edgepython/sc_differential"
 
     test("Should fit an eligible single-cell condition contrast") {
         when {
@@ -27,6 +30,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
             assert process.out.results.size() == 1
             def table = process.out.results[0][1]
             assert file(table).name == 'units_TypeA_edgepython_sc_Disease_results.parquet'

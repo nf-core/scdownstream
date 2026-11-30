@@ -1,11 +1,20 @@
 nextflow_process {
 
     name "Test Process SCIBMETRICS_BENCHMARK"
-    script "modules/local/scibmetrics/benchmark/main.nf"
+    script "../main.nf"
     process "SCIBMETRICS_BENCHMARK"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "scibmetrics"
+    tag "scibmetrics/benchmark"
+    tag "adata"
+    tag "adata/unify"
+    tag "scanpy"
+    tag "scanpy/filter"
+    tag "scanpy/hvgs"
+    tag "scanpy/pca"
 
     setup {
         run("ADATA_UNIFY") {
@@ -43,7 +52,7 @@ nextflow_process {
             }
         }
         run("SCANPY_FILTER") {
-            script "modules/local/scanpy/filter/main.nf"
+            script "modules/nf-core/scanpy/filter/main.nf"
             process {
                 """
                 input[0] = SCANPY_HVGS.out.h5ad
@@ -65,7 +74,7 @@ nextflow_process {
             }
         }
         run("SCANPY_PCA") {
-            script "modules/local/scanpy/pca/main.nf"
+            script "modules/nf-core/scanpy/pca/main.nf"
             process {
                 """
                 input[0] = SCANPY_FILTER.out.h5ad
@@ -111,7 +120,9 @@ nextflow_process {
             def metricNames = file(process.out.metrics[0]).readLines()[0].split('\t') as List
             assert metricNames.contains('BRAS') == eligible
             assert metricNames.containsAll(['iLISI', 'KBET', 'Graph connectivity'])
-            assert snapshot(path(process.out.versions[0]).yaml).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["multiqc_files"])).match() }
+            )
         }
 
     }
@@ -141,7 +152,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

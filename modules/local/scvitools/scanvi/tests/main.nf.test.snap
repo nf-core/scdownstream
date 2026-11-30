@@ -2,31 +2,6 @@
     "Should run without failures - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_scanvi.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "model.pt:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "2": [
-                    "test_scanvi.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "3": [
-                    "X_test_scanvi.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "4": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "h5ad": [
                     [
                         {
@@ -54,25 +29,44 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-15T15:36:02.815263562",
+        "timestamp": "2026-11-30T20:52:57.560771011",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should write label predictions to obs": {
         "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_scanvi.h5ad"
+                    ]
+                ],
+                "model": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "model.pt"
+                    ]
+                ],
+                "obs": [
+                    "test_scanvi.parquet"
+                ],
+                "obsm": [
+                    "X_test_scanvi.parquet"
+                ],
+                "versions": [
+                    "versions.yml:md5,cb5cb4c06ef29dee0295d02c71ec33cf"
+                ]
+            },
             "test_scanvi.h5ad",
             "model.pt",
             "X_test_scanvi.parquet",
-            {
-                "SCVITOOLS_SCANVI": {
-                    "cuda": "no CUDA available",
-                    "pyarrow": "21.0.0",
-                    "scvi": "1.5.2",
-                    "torch": "2.14.1"
-                }
-            },
             {
                 "n_obs": 768,
                 "n_vars": 100,
@@ -133,25 +127,44 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-23T15:50:34.043917494",
+        "timestamp": "2026-11-30T20:54:59.371546426",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures": {
         "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_scanvi.h5ad"
+                    ]
+                ],
+                "model": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "model.pt"
+                    ]
+                ],
+                "obs": [
+                    "test_scanvi.parquet"
+                ],
+                "obsm": [
+                    "X_test_scanvi.parquet"
+                ],
+                "versions": [
+                    "versions.yml:md5,cb5cb4c06ef29dee0295d02c71ec33cf"
+                ]
+            },
             "test_scanvi.h5ad",
             "model.pt",
             "X_test_scanvi.parquet",
-            {
-                "SCVITOOLS_SCANVI": {
-                    "cuda": "no CUDA available",
-                    "pyarrow": "21.0.0",
-                    "scvi": "1.5.2",
-                    "torch": "2.14.1"
-                }
-            },
             {
                 "n_obs": 768,
                 "n_vars": 100,
@@ -212,10 +225,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-23T15:48:10.653032085",
+        "timestamp": "2026-11-30T20:51:48.545126298",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

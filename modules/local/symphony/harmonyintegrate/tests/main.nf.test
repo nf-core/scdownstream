@@ -1,12 +1,15 @@
 nextflow_process {
 
     name "Test Process SYMPHONY_HARMONYINTEGRATE"
-    script "modules/local/symphony/harmonyintegrate/main.nf"
+    script "../main.nf"
     process "SYMPHONY_HARMONYINTEGRATE"
 
     tag "modules"
     tag "modules_local"
     tag "fragment_embeddings"
+    tag "modules_nfcore"
+    tag "symphony"
+    tag "symphony/harmonyintegrate"
 
     test("Should run without failures") {
 
@@ -48,11 +51,9 @@ nextflow_process {
             assert embedding.schemaDetails.fields.drop(1).every { it.physicalType in ['FLOAT', 'DOUBLE'] }
             assert embedding.compressionCodecs == ['SNAPPY']
             assert embedding.rowMaps.collect { it.__index__ } == adata.obs.index.values
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.yaml,
-                reference.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "obsm"]), adata.yaml, reference.yaml).match() }
+            )
         }
 
     }
@@ -80,7 +81,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

@@ -1,6 +1,29 @@
 {
     "Should score pseudobulk profiles with a custom network": {
         "content": [
+            {
+                "multiqc_files": [
+                    "test_custom_activity_mqc.json:md5,fa5d77f8d05eeac59f806d86be76475f"
+                ],
+                "plots": [
+                    "test_custom_activity.png:md5,9e80d114067b3494548ffcbddd5c286e"
+                ],
+                "scores": [
+                    [
+                        {
+                            "id": "test",
+                            "integration": "scvi"
+                        },
+                        "test_custom_scores.parquet:md5,369d92a6f0833fc36e822ecbd762ace1"
+                    ]
+                ],
+                "uns": [
+                    "test_decoupler_activity.pkl"
+                ],
+                "versions": [
+                    "versions.yml:md5,3cd15cf831c8d23eb02db4295d25f590"
+                ]
+            },
             [
                 [
                     {
@@ -18,46 +41,17 @@
             ],
             [
                 "test_custom_activity_mqc.json:md5,fa5d77f8d05eeac59f806d86be76475f"
-            ],
-            {
-                "DECOUPLER_ACTIVITY": {
-                    "anndata": "0.13.4",
-                    "decoupler": "2.3.1",
-                    "pandas": "3.1.1",
-                    "python": "3.12.16",
-                    "scanpy": "1.12.2"
-                }
-            }
+            ]
         ],
-        "timestamp": "2026-11-23T12:21:32.896640099",
+        "timestamp": "2026-11-30T20:44:27.588041814",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_network_scores.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    "test_decoupler_activity.pkl:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "2": [
-                    "test_network_activity.png:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "3": [
-                    "test_network_activity_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "4": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "multiqc_files": [
                     "test_network_activity_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
@@ -80,10 +74,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-09-27T15:54:00.221006822",
+        "timestamp": "2026-11-30T20:41:46.669953513",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

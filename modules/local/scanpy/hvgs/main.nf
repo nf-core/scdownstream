@@ -8,9 +8,9 @@ process SCANPY_HVGS {
         : 'community.wave.seqera.io/library/leidenalg_pyarrow_python-igraph_python_pruned:8631c4d5e6493952'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/*')
     val n_hvgs
-    path excluded_genes
+    path excluded_genes, stageAs: 'reference/*'
     val input_layer
     val log_normalize
     val batch_key

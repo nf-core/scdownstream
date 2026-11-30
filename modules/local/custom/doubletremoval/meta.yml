@@ -12,12 +12,14 @@ tools:
       documentation: "https://anndata.readthedocs.io"
       tool_dev_url: "https://github.com/scverse/anndata"
       licence: ["BSD-3-Clause"]
+      identifier: ""
   - "upsetplot":
       description: "Python package for drawing UpSet plots of set intersections"
       homepage: "https://upsetplot.readthedocs.io"
       documentation: "https://upsetplot.readthedocs.io"
       tool_dev_url: "https://github.com/jnothman/UpSetPlot"
       licence: ["BSD-3-Clause"]
+      identifier: ""
 
 input:
   - - meta:
@@ -27,13 +29,16 @@ input:
         type: file
         description: AnnData object in h5ad format
         pattern: "*.{h5ad}"
+        ontologies: []
     - methods:
         type: list
-        description: Sorted unique method identifiers aligned with predictions (doubletdetection, scdblfinder, scrublet, solo)
+        description: Sorted unique method identifiers aligned with predictions (doubletdetection, scdblfinder,
+          scrublet, solo)
     - predictions:
         type: file
         description: Parquet doublet prediction tables with cell identifiers in __index__
         pattern: "*.parquet"
+        ontologies: []
   - threshold:
       type: integer
       description: Minimum number of positive doublet calls required to flag a cell
@@ -46,29 +51,49 @@ output:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: Original AnnData with only optional cell filtering applied, without newly computed annotations
           pattern: "*.h5ad"
+          ontologies: []
   obs:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*.obs.parquet":
+      - ${prefix}.obs.parquet:
           type: file
           description: Full-cell indexed method-scoped Boolean calls and classes; no scores
           pattern: "*.obs.parquet"
+          ontologies: []
   multiqc_files:
-    - "*_mqc.json":
+    - ${prefix}_mqc.json:
         type: file
         description: Optional MultiQC custom content JSON with UpSet plot
         pattern: "*_mqc.json"
+        ontologies:
+          - edam: http://edamontology.org/format_3464 # JSON
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+  plots:
+    - ${prefix}_predictions_mqc.png:
+        type: file
+        description: Optional UpSet plot for multiple doublet prediction methods
+        pattern: "*_predictions_mqc.png"
 
+        ontologies: []
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

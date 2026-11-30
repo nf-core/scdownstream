@@ -11,6 +11,7 @@ tools:
       documentation: "https://github.com/pachterlab/edgePython"
       tool_dev_url: "https://github.com/pachterlab/edgePython"
       licence: ["GPL-3.0"]
+      identifier: ""
 
 input:
   - - meta:
@@ -20,6 +21,7 @@ input:
         type: file
         description: Pseudobulk AnnData object in h5ad format
         pattern: "*.{h5ad}"
+        ontologies: []
   - reference_condition:
       type: string
       description: Reference condition level for contrasts
@@ -29,16 +31,28 @@ output:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*_results.parquet":
+      - ${prefix}_*_results.parquet:
           type: file
           description: Standardised edgePython results per cell-type stratum in parquet format
           pattern: "*_results.parquet"
+          ontologies: []
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

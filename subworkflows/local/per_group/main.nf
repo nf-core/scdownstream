@@ -2,6 +2,7 @@ include { SCANPY_PAGA                       } from '../../../modules/local/scanp
 include { LIANA_RANKAGGREGATE               } from '../../../modules/local/liana/rankaggregate'
 include { LIANA_BYSAMPLE                    } from '../../../modules/local/liana/bysample'
 include { CELL2CELL_TENSOR                  } from '../../../modules/local/cell2cell/tensor'
+include { DECOUPLER_NETWORK as CELL2CELL_PROGENY } from '../../../modules/local/decoupler/network'
 include { DIFFERENTIAL_EXPRESSION           } from '../differential_expression'
 include { CLUSTER_ANNOTATION                } from '../cluster_annotation'
 include { DECOUPLER                         } from '../decoupler'
@@ -99,14 +100,26 @@ workflow PER_GROUP {
             species,
         )
 
+        ch_tensor_inputs = LIANA_BYSAMPLE.out.results.join(LIANA_BYSAMPLE.out.contexts)
+        def organism = (species ?: '').trim().toLowerCase()
+        if (organism in ['', 'homo_sapiens', 'hsapiens', 'hs']) {
+            organism = 'human'
+        }
+        else if (organism in ['mus_musculus', 'mmusculus', 'mm']) {
+            organism = 'mouse'
+        }
+        def progeny_request = [[id: 'progeny'], []]
+        CELL2CELL_PROGENY(ch_tensor_inputs.take(1).map { progeny_request }, organism)
+        ch_progeny = CELL2CELL_PROGENY.out.network
+            .ifEmpty(progeny_request)
+            .first()
+
         CELL2CELL_TENSOR(
-            LIANA_BYSAMPLE.out.results
-                .join(LIANA_BYSAMPLE.out.contexts)
-                .map { meta, results, contexts -> [meta, results, contexts] },
+            ch_tensor_inputs,
             LIANA_BYSAMPLE.out.results.map { meta, _results -> meta.donor_col ?: 'donor' },
             cell2cell_rank ?: '',
             cell2cell_seed,
-            species,
+            ch_progeny,
         )
         ch_multiqc_files = ch_multiqc_files.mix(CELL2CELL_TENSOR.out.multiqc_files)
     }

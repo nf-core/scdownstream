@@ -1,7 +1,7 @@
 nextflow_process {
 
     name "Test SCVITOOLS_SCANVI reference mapping"
-    script "modules/local/scvitools/scanvi/main.nf"
+    script "../main.nf"
     process "SCVITOOLS_SCANVI"
     config './nextflow.config'
 
@@ -10,6 +10,10 @@ nextflow_process {
     tag "fragment_embeddings"
     tag "adata/readcsv"
     tag "adata/unify"
+    tag "modules_nfcore"
+    tag "scvitools"
+    tag "scvitools/scanvi"
+    tag "adata"
 
     test("Map an unlabeled query to a reference with custom labels and a counts layer") {
         setup {
@@ -73,6 +77,9 @@ nextflow_process {
 
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "model", "obs", "obsm"])).match() }
+            )
             def mapped = anndata(process.out.h5ad[0][1])
             def predictions = path(process.out.obs[0]).parquet
             assertAll(

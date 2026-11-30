@@ -1,6 +1,44 @@
 {
     "Should finalise numeric scores and classes for all four methods without removing cells": {
         "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "batch_col": "sample",
+                            "id": "finalised"
+                        },
+                        "finalised.h5ad"
+                    ],
+                    [
+                        {
+                            "batch_col": "sample",
+                            "id": "original"
+                        },
+                        "original.h5ad"
+                    ]
+                ],
+                "metadata": [
+                    [
+                        {
+                            "batch_col": "sample",
+                            "id": "finalised"
+                        },
+                        "finalised_metadata.csv:md5,549444d4754c2c64c40c10d4586a69da"
+                    ],
+                    [
+                        {
+                            "batch_col": "sample",
+                            "id": "original"
+                        },
+                        "original_metadata.csv:md5,590db237cb0c8586bc10e580fe41c5b1"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,0aa6ecf90d3424fe98cc860f937f5cea",
+                    "versions.yml:md5,0aa6ecf90d3424fe98cc860f937f5cea"
+                ]
+            },
             [
                 {
                     "ADATA_EXTEND": {
@@ -80,14 +118,52 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-23T11:24:59.984415771",
+        "timestamp": "2026-11-30T20:43:59.051937061",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should retain the full-cell fragment and finalise only cells below the vote threshold": {
         "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "batch_col": "sample",
+                            "id": "full"
+                        },
+                        "full.h5ad"
+                    ],
+                    [
+                        {
+                            "batch_col": "sample",
+                            "id": "retained"
+                        },
+                        "retained.h5ad"
+                    ]
+                ],
+                "metadata": [
+                    [
+                        {
+                            "batch_col": "sample",
+                            "id": "full"
+                        },
+                        "full_metadata.csv:md5,95f6e75505097cbddd885f57aa52b91b"
+                    ],
+                    [
+                        {
+                            "batch_col": "sample",
+                            "id": "retained"
+                        },
+                        "retained_metadata.csv:md5,7c50438afc1d63abc632f85aa686a33e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,0aa6ecf90d3424fe98cc860f937f5cea",
+                    "versions.yml:md5,0aa6ecf90d3424fe98cc860f937f5cea"
+                ]
+            },
             [
                 {
                     "ADATA_EXTEND": {
@@ -225,10 +301,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-23T11:27:27.472513423",
+        "timestamp": "2026-11-30T20:46:05.247314175",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

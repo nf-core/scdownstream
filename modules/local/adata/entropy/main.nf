@@ -8,7 +8,7 @@ process ADATA_ENTROPY {
         : 'community.wave.seqera.io/library/leidenalg_pyarrow_python-igraph_python_pruned:8631c4d5e6493952'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/*')
     val group_col
     val entropy_col
     val plot_basis
@@ -20,6 +20,9 @@ process ADATA_ENTROPY {
     path "${prefix}_mqc.json", emit: multiqc_files, optional: true
     path "versions.yml", emit: versions, topic: versions
 
+    when:
+    task.ext.when == null || task.ext.when
+
     script:
     prefix = task.ext.prefix ?: "${meta.id}_entropy"
     template('entropy.py')
@@ -30,12 +33,10 @@ process ADATA_ENTROPY {
     touch ${prefix}.h5ad
     touch ${prefix}.parquet
 
-    if [ ${plot_basis ? 'true' : 'false'} ]; then
+    if ${plot_basis ? 'true' : 'false'}; then
         touch ${prefix}.png
         touch ${prefix}_mqc.json
     fi
-
-    touch ${prefix}_mqc.json
     touch versions.yml
     """
 }

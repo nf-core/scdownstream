@@ -12,16 +12,16 @@ process CUSTOM_VOLCANOPLOT {
     path interesting_genes
 
     output:
-    path "*.png"       , emit: plots        , optional: true
-    path "*_mqc.json"  , emit: multiqc_files, optional: true
-    path "versions.yml", emit: versions     , topic: versions
+    path "*.png", emit: plots, optional: true
+    path "*_mqc.json", emit: multiqc_files, optional: true
+    path "versions.yml", emit: versions, topic: versions
 
     when:
     task.ext.when == null || task.ext.when
 
     script:
     prefix = task.ext.prefix ?: "${meta.id}"
-    template 'volcanoplot.py'
+    template('volcanoplot.py')
 
     stub:
     prefix = task.ext.prefix ?: "${meta.id}"

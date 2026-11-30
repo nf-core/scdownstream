@@ -8,7 +8,7 @@ process SCRAN_NORMALIZATION {
         : 'community.wave.seqera.io/library/bioconductor-scran_bioconductor-scuttle_bioconductor-scater_bioconductor-anndatar_pruned:3f12b5aeb80aefa2'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/query.h5ad')
 
     output:
     tuple val(meta), path("${prefix}.h5ad"), emit: h5ad

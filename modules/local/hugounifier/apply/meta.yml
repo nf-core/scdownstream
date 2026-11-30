@@ -12,6 +12,7 @@ tools:
       documentation: "https://pypi.org/project/hugo-unifier"
       tool_dev_url: "https://github.com/nictru/hugo-unifier"
       licence: ["MIT"]
+      identifier: ""
 
 input:
   - - meta:
@@ -21,30 +22,46 @@ input:
         type: file
         description: AnnData object in h5ad format
         pattern: "*.{h5ad}"
+        ontologies: []
     - changes:
         type: file
         description: CSV of gene symbol changes from hugounifier get
         pattern: "*.{csv}"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3752 # CSV
 output:
   h5ad:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: AnnData with unified HUGO gene symbols applied
           pattern: "*.h5ad"
+          ontologies: []
   versions_hugo_unifier:
-    - - process:
+    - - ${task.process}:
           type: string
           description: Nextflow process name
-      - tool:
+      - hugo-unifier:
           type: string
           description: Software name
-      - version:
+      - hugo-unifier --version | grep -oP "(?<=version )[\d.]+":
+          type: eval
+          description: Expression used to obtain the software version
+
+topics:
+  versions:
+    - - ${task.process}:
           type: string
-          description: Software version
+          description: Nextflow process name
+      - hugo-unifier:
+          type: string
+          description: Software name
+      - hugo-unifier --version | grep -oP "(?<=version )[\d.]+":
+          type: eval
+          description: Expression used to obtain the software version
 
 authors:
   - "@nictru"

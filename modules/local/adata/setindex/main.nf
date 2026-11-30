@@ -8,7 +8,7 @@ process ADATA_SETINDEX {
         : 'community.wave.seqera.io/library/anndata_python_pyyaml:f7811e63d92e9821'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/*')
     val axis
     val column
 
@@ -24,9 +24,6 @@ process ADATA_SETINDEX {
 
     if (!(axis in ["obs", "var"])) {
         error("Axis must be either 'obs' or 'var', but got '${axis}'! Set it with the \"axis\" input!")
-    }
-    if ("${prefix}.h5ad" == "${h5ad}") {
-        error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
     }
     template('setindex.py')
 

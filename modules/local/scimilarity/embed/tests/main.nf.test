@@ -1,16 +1,15 @@
-// NOTE: A full test is not feasible because the SCimilarity model
-// file is almost 30GB large, which exceeds practical test data limits.
-// Only stub tests are provided for this module.
-
 nextflow_process {
 
     name "Test Process SCIMILARITY_EMBED"
-    script "modules/local/scimilarity/embed/main.nf"
+    script "../main.nf"
     process "SCIMILARITY_EMBED"
 
     tag "modules"
     tag "modules_local"
     tag "fragment_embeddings"
+    tag "modules_nfcore"
+    tag "scimilarity"
+    tag "scimilarity/embed"
 
     test("Should run without failures - stub") {
 
@@ -40,7 +39,9 @@ nextflow_process {
             assert process.success
             assert file(process.out.obsm[0]).name == 'X_test.parquet'
 
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

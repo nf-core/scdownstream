@@ -56,9 +56,10 @@ for (ref_idx in seq_along(references)) {
   reflabel <- reference_labels[ref_idx]
   ref_name <- reference_names[ref_idx]
 
-  # Untar the reference files into a directory named after the reference without the extension
-  ref_dir <- gsub(".tar", "", ref)
-  untar(ref, exdir = "./")
+  extraction_dir <- file.path("extracted", ref_idx)
+  dir.create(extraction_dir, recursive = TRUE)
+  untar(ref, exdir = extraction_dir)
+  ref_dir <- file.path(extraction_dir, tools::file_path_sans_ext(basename(ref), compression = TRUE))
   # Read the SummarizedExperiment object from the provided path
   # Realize the HDF5-backed assay into a sparse matrix to avoid
   # multi-threaded HDF5 file locking inside SingleR's C++ thread pool

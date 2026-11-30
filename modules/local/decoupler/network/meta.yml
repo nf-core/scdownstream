@@ -1,5 +1,7 @@
 name: "decoupler_network"
-description: Prepare a prior-knowledge network for decoupler from Omnipath resources or a custom file
+description: |
+  Prepare a prior-knowledge network for decoupler from Omnipath resources or a custom file.
+  Use `--top` in `ext.args` to change the maximum number of PROGENy targets per pathway from 500.
 keywords:
   - pathway
   - transcription-factor
@@ -12,6 +14,7 @@ tools:
       documentation: "https://decoupler.readthedocs.io/"
       tool_dev_url: "https://github.com/saezlab/decoupler-py"
       licence: ["GPL-3.0"]
+      identifier: ""
 
 input:
   - - meta:
@@ -25,6 +28,8 @@ input:
           Optional custom network. TSV or CSV files need `source` and `target` columns and may
           contain a `weight` column. GMT files are read as unweighted gene sets.
         pattern: "*.{tsv,txt,csv,gmt}"
+        ontologies:
+          - edam: http://edamontology.org/format_3475 # TSV
   - species:
       type: string
       description: Organism used for Omnipath resources, for example `human` or `mouse`
@@ -34,16 +39,29 @@ output:
     - - meta:
           type: map
           description: Groovy Map with the network name in `id`
-      - "${prefix}.tsv":
+      - ${prefix}.tsv:
           type: file
           description: Network in long format with `source`, `target` and `weight` columns
           pattern: "*.tsv"
+          ontologies:
+            - edam: http://edamontology.org/format_3475 # TSV
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

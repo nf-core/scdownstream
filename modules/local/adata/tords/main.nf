@@ -1,5 +1,5 @@
 process ADATA_TORDS {
-    tag "$meta.id"
+    tag "${meta.id}"
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
@@ -13,7 +13,7 @@ process ADATA_TORDS {
 
     output:
     tuple val(meta), path("*.rds"), emit: rds
-    path "versions.yml"           , emit: versions, topic: versions
+    path "versions.yml", emit: versions, topic: versions
 
     when:
     task.ext.when == null || task.ext.when
@@ -21,7 +21,7 @@ process ADATA_TORDS {
     script:
     counts_layer = counts_layer ?: 'X'
     prefix = task.ext.prefix ?: "${meta.id}"
-    template 'tords.R'
+    template('tords.R')
 
     stub:
     prefix = task.ext.prefix ?: "${meta.id}"

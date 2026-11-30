@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process SCANPY_SEXPREDICTION"
-    script "modules/local/scanpy/sexprediction/main.nf"
+    script "../main.nf"
     process "SCANPY_SEXPREDICTION"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "scanpy"
+    tag "scanpy/sexprediction"
 
     test("Should run without failures - human") {
 
@@ -51,11 +54,9 @@ nextflow_process {
             assert summary[0].predicted_sex == rows[0].predicted_sex
             // Parquet and H5AD bytes depend on the build of the libraries writing them,
             // so their content is checked above and only stable outputs are snapshotted.
-            assert snapshot(
-                summary,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["obs", "h5ad"]), summary, adata.yaml).match() }
+            )
         }
 
     }
@@ -85,7 +86,9 @@ nextflow_process {
         then {
             assert process.success
 
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

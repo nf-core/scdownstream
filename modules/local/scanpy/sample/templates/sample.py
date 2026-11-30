@@ -17,12 +17,13 @@ fraction = "${fraction ?: ''}"
 
 kwargs = {"rng": 0}
 
+if bool(n) == bool(fraction):
+    raise ValueError("Set exactly one of n or fraction")
+
 if n:
     kwargs["n"] = int(n)
-elif fraction:
-    kwargs["fraction"] = float(fraction)
 else:
-    raise ValueError("Either n or fraction must be set")
+    kwargs["fraction"] = float(fraction)
 
 if "n" in kwargs and kwargs["n"] >= adata.n_obs:
     print(f"Warning: n is greater than the number of cells in the dataset ({adata.n_obs}). Using the entire dataset.")

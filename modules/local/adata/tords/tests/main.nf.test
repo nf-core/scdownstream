@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process ADATA_TORDS"
-    script "modules/local/adata/tords/main.nf"
+    script "../main.nf"
     process "ADATA_TORDS"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "adata"
+    tag "adata/tords"
 
     test("Should export layered input with selected counts in X") {
 
@@ -27,7 +30,9 @@ nextflow_process {
         then {
             assert process.success
             assert path(process.out.rds[0][1]).exists()
-            assert snapshot(path(process.out.versions[0]).yaml).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["rds"])).match() }
+            )
         }
     }
 
@@ -78,10 +83,9 @@ nextflow_process {
             assert process.out.rds.size() == 1
             def (meta, rds) = process.out.rds[0]
             assert file(rds).length() > 0
-            assert snapshot(
-                [meta, file(rds).name],
-                path(process.out.versions[0]).yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["rds"]), [meta, file(rds).name]).match() }
+            )
         }
 
     }
@@ -109,7 +113,9 @@ nextflow_process {
         then {
             assert process.success
 
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

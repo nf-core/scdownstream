@@ -1,10 +1,14 @@
 nextflow_process {
 
     name "Test Process ADATA_ENTROPY"
-    script "modules/local/adata/entropy/main.nf"
+    script "../main.nf"
     process "ADATA_ENTROPY"
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "adata"
+    tag "adata/entropy"
+    tag "adata/extend"
 
     test("Should compute finite entropy in [0,1] for multi-label case") {
 
@@ -49,10 +53,9 @@ nextflow_process {
             assert rows.every { it.__index__ instanceof String }
             assert rows.collect { it.__index__ }.toSet().size() == fragment.rowCount
             assert rows.collect { it['test:entropy'] } == adata.obs.get('test:entropy').data.toList()
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "obs", "plots", "multiqc_files"]), adata.yaml).match() }
+            )
         }
 
     }
@@ -92,10 +95,9 @@ nextflow_process {
             assert fragment.columnNames == ['__index__', 'single:entropy']
             assert fragment.rowCount == adata.n_obs
             assert fragment.rowMaps.every { it['single:entropy'] == 0.0 }
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "obs", "plots", "multiqc_files"]), adata.yaml).match() }
+            )
         }
 
     }
@@ -218,7 +220,9 @@ nextflow_process {
         then {
             assert process.success
 
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

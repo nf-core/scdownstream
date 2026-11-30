@@ -12,6 +12,7 @@ tools:
       documentation: "https://github.com/potulabe/symphonypy"
       tool_dev_url: "https://github.com/potulabe/symphonypy"
       licence: ["GPL-3.0"]
+      identifier: ""
 
 input:
   - - meta:
@@ -39,7 +40,7 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: Integrated AnnData with Harmony embedding
           pattern: "*.h5ad"
@@ -51,25 +52,33 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*_reference.h5ad":
+      - ${prefix}_reference.h5ad:
           type: file
           description: Symphony reference AnnData for downstream query mapping
           pattern: "*_reference.h5ad"
           ontologies:
             - edam: "http://edamontology.org/format_3590"
   obsm:
-    - "X_*.parquet":
+    - X_${prefix}.parquet:
         type: file
         description: Parquet Harmony embedding with explicit __index__ cell identifiers
         pattern: "X_*.parquet"
+        ontologies: []
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: http://edamontology.org/format_3750
-
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

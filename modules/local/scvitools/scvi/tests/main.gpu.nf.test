@@ -1,10 +1,14 @@
 nextflow_process {
     name "Test Process SCVITOOLS_SCVI on GPU"
-    script "modules/local/scvitools/scvi/main.nf"
+    script "../main.nf"
     process "SCVITOOLS_SCVI"
     config "./nextflow.gpu.config"
 
     tag "gpu"
+    tag "modules"
+    tag "modules_nfcore"
+    tag "scvitools"
+    tag "scvitools/scvi"
 
     def inputs = """
         input[0] = channel.of([
@@ -26,6 +30,9 @@ nextflow_process {
 
     test("PBMC - H5AD - embedding on GPU") {
         when {
+            params {
+                outdir = "$outputDir"
+            }
             process { inputs }
         }
 
@@ -37,6 +44,28 @@ nextflow_process {
             def embedding = path(process.out.obsm[0]).parquet
             assert embedding.columnNames == ['__index__', '0', '1', '2', '3', '4']
             assert embedding.rowMaps.collect { it.__index__ } == adata.obs.index.values
+
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['h5ad', 'model', 'obsm']), embedding.columnNames, embedding.rowMaps.size()).match() }
+            )
+        }
+    }
+
+    test("PBMC - H5AD - embedding on GPU - stub") {
+        options '-stub'
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process { inputs }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
     }
 }

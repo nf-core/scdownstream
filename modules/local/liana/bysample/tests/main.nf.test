@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process LIANA_BYSAMPLE"
-    script "modules/local/liana/bysample/main.nf"
+    script "../main.nf"
     process "LIANA_BYSAMPLE"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "liana"
+    tag "liana/bysample"
 
     test("Should run by-sample LIANA with multi-context input") {
 
@@ -52,11 +55,9 @@ nextflow_process {
             def interactions = rows.drop(1).collect { it.split(',') }
             assert interactions.collect { it[contextIndex] }.toSet() == contextNames
             assert interactions.every { it[rankIndex].toDouble() >= 0 && it[rankIndex].toDouble() <= 1 }
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                results.name,
-                contexts.name
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), results.name, contexts.name).match() }
+            )
         }
 
     }
@@ -90,9 +91,9 @@ nextflow_process {
             assert process.success
             assert process.out.results.size() == 0
             assert process.out.contexts.size() == 0
-            assert snapshot(
-                path(process.out.versions[0]).yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }
@@ -157,7 +158,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

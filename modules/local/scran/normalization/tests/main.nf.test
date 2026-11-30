@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process SCRAN_NORMALIZATION"
-    script "modules/local/scran/normalization/main.nf"
+    script "../main.nf"
     process "SCRAN_NORMALIZATION"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "scran"
+    tag "scran/normalization"
 
     test("Should run without failures") {
 
@@ -28,10 +31,9 @@ nextflow_process {
             def adata = anndata(process.out.h5ad[0][1])
             assert process.success
             assert "scran" in adata.layers
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"]), adata.yaml).match() }
+            )
         }
 
     }
@@ -57,7 +59,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

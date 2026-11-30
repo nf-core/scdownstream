@@ -8,7 +8,7 @@ process SCANPY_BBKNN {
         : 'community.wave.seqera.io/library/python-igraph_python_pyyaml_scanpy:1ea7adbfe9ea8cad'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/*')
     val batch_col
     val input_layer
     val log_normalize

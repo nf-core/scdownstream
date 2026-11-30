@@ -39,8 +39,8 @@ if reference_model_type:
         state = torch.load(reference_model_file, map_location="cpu", weights_only=False)
         setup = state["attr_dict"]["registry_"]["setup_args"]
         batch_key = setup["batch_key"]
-        if batch_key != "batch":
-            adata_work.obs[batch_key] = adata_work.obs["batch"]
+        if batch_key is not None and batch_key != "${batch_col}":
+            adata_work.obs[batch_key] = adata_work.obs["${batch_col}"]
         SCVI.prepare_query_anndata(adata_work, reference_model_dir)
         model = SCVI.load_query_data(adata_work, reference_model_dir)
         plan_kwargs["weight_decay"] = 0.0

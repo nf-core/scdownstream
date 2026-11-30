@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 
+import argparse
 import platform
+import shlex
 from pathlib import Path
 
 import decoupler as dc
@@ -13,8 +15,10 @@ species = "${species}"
 prefix = "${prefix}"
 
 OMNIPATH_RESOURCES = ("progeny", "collectri", "hallmark")
-# Top PROGENy targets per pathway recommended by the decoupler tutorials
-PROGENY_TOP = 500
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--top", type=int, default=500, help="Maximum PROGENy targets per pathway")
+options = parser.parse_args(shlex.split("${args}"))
 
 
 def read_gmt(path: Path) -> pd.DataFrame:
@@ -39,7 +43,7 @@ def read_table(path: Path) -> pd.DataFrame:
 
 def load_omnipath(name: str, organism: str) -> pd.DataFrame:
     if name == "progeny":
-        return dc.op.progeny(organism=organism, top=PROGENY_TOP)
+        return dc.op.progeny(organism=organism, top=options.top)
     if name == "collectri":
         return dc.op.collectri(organism=organism)
     if name == "hallmark":

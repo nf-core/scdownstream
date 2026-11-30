@@ -5,7 +5,7 @@ library(SingleCellExperiment)
 library(anndataR)
 
 set.seed(123)
-file_prefix <- gsub(":", "_", "${prefix}", fixed = TRUE)
+file_prefix <- "${prefix}"
 
 adata <- read_h5ad("${h5ad}")
 sce <- adata\$as_SingleCellExperiment(x_mapping = "counts", assays_mapping = FALSE)
@@ -60,7 +60,7 @@ features_df <- data.frame(
     row.names = rownames(sce)
 )
 
-colnames(features_df) <- paste0("${prefix}:", colnames(features_df))
+colnames(features_df) <- paste0("${feature_prefix}:", colnames(features_df))
 
 features_df <- data.frame(
     "__index__" = rownames(features_df),

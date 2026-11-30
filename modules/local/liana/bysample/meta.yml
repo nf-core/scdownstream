@@ -62,32 +62,39 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*.csv.gz":
+      - ${prefix}.csv.gz:
           type: file
-          description: Compressed long-format LIANA by-sample results
-          pattern: "*.csv.gz"
+          description: Optional compressed long-format LIANA by-sample results
+          pattern: "${prefix}.csv.gz"
           ontologies:
-            - edam: "http://edamontology.org/format_3752"
+            - edam: "http://edamontology.org/format_3752" # CSV
   contexts:
     - - meta:
           type: map
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*_contexts.tsv":
+      - ${prefix}_contexts.tsv:
           type: file
-          description: Context metadata table with optional condition column
-          pattern: "*_contexts.tsv"
+          description: Optional context metadata table with optional condition column
+          pattern: "${prefix}_contexts.tsv"
           ontologies:
-            - edam: "http://edamontology.org/format_3475"
+            - edam: "http://edamontology.org/format_3475" # TSV
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: "http://edamontology.org/format_3750"
-
+          - edam: "http://edamontology.org/format_3750" # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: "http://edamontology.org/format_3750" # YAML
 authors:
   - "@nictru"
 maintainers:

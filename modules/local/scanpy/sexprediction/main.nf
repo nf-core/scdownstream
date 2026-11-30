@@ -8,9 +8,9 @@ process SCANPY_SEXPREDICTION {
         : 'community.wave.seqera.io/library/leidenalg_pyarrow_python-igraph_python_pruned:8631c4d5e6493952'}"
 
     input:
-    tuple val(meta), path(h5ad)
-    path y_genes
-    path x_genes
+    tuple val(meta), path(h5ad, stageAs: 'input/*')
+    path y_genes, stageAs: 'chromosome_y/*'
+    path x_genes, stageAs: 'chromosome_x/*'
     val symbol_col
 
     output:
@@ -24,9 +24,6 @@ process SCANPY_SEXPREDICTION {
 
     script:
     prefix = task.ext.prefix ?: "${meta.id}"
-    if ("${prefix}.h5ad" == "${h5ad}") {
-        error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
-    }
     template('sexprediction.py')
 
     stub:

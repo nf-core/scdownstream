@@ -6,6 +6,11 @@ nextflow_process {
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "scanpy"
+    tag "scanpy/leiden"
+    tag "adata"
+    tag "adata/extend"
 
     test("Should extend the original AnnData with a real Leiden Parquet fragment") {
 
@@ -61,7 +66,9 @@ nextflow_process {
             assert rows.collect { it.roundtrip_cluster } == adata.obs.get('roundtrip_cluster').data.toList()
             assert adata.obs.get('roundtrip_cluster').data.toList() == producer.obs.get('roundtrip_cluster').data.toList()
             assert adata.obs.get('roundtrip_cluster').n_unique() >= 5
-            assert snapshot(adata.yaml).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"]), adata.yaml).match() }
+            )
         }
     }
 }

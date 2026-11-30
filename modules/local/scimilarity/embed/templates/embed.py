@@ -12,17 +12,17 @@ import scanpy as sc
 import scimilarity
 import torch
 import yaml
-from scimilarity import CellQuery
+from scimilarity import CellEmbedding
 from scimilarity.utils import align_dataset
 
 adata = sc.read_h5ad("${h5ad}")
 
 use_gpu = "${task.accelerator ? 'true' : 'false'}" == "true"
-cq = CellQuery("${model}", use_gpu=use_gpu)
+encoder = CellEmbedding("${model}", use_gpu=use_gpu)
 
 aligned = align_dataset(
     ad.AnnData(X=adata.X, obs=pd.DataFrame(index=adata.obs_names), var=pd.DataFrame(index=adata.var_names)),
-    cq.gene_order,
+    encoder.gene_order,
 )
 aligned.layers["log1p"] = aligned.X.copy()
 if isinstance(aligned.layers["log1p"], np.ndarray) and np.isnan(aligned.layers["log1p"]).any():
@@ -31,7 +31,7 @@ if isinstance(aligned.layers["log1p"], np.ndarray) and np.isnan(aligned.layers["
 sc.pp.normalize_total(aligned, layer="log1p", target_sum=1e4)
 sc.pp.log1p(aligned, layer="log1p")
 
-embeddings = cq.get_embeddings(aligned.layers["log1p"])
+embeddings = encoder.get_embeddings(aligned.layers["log1p"])
 
 # Store the embeddings
 adata.obsm["X_emb"] = embeddings

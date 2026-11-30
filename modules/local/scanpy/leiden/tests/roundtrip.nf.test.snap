@@ -2,6 +2,31 @@
     "Should extend the original AnnData with a real Leiden Parquet fragment": {
         "content": [
             {
+                "h5ad": [
+                    [
+                        {
+                            "fragment_path": "roundtrip:leiden_leiden.parquet",
+                            "id": "roundtrip:leiden",
+                            "producer_path": "roundtrip:leiden_leiden.h5ad"
+                        },
+                        "roundtrip:leiden.h5ad"
+                    ]
+                ],
+                "metadata": [
+                    [
+                        {
+                            "fragment_path": "roundtrip:leiden_leiden.parquet:md5,fe7009872488a34ff09e853e88d9a422",
+                            "id": "roundtrip:leiden",
+                            "producer_path": "roundtrip:leiden_leiden.h5ad:md5,aa7d9d5334b2180e1bdc8b2a46c000e2"
+                        },
+                        "roundtrip:leiden_metadata.csv:md5,51e0103e12315422e322ab0908d00bbb"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,0aa6ecf90d3424fe98cc860f937f5cea"
+                ]
+            },
+            {
                 "n_obs": 384,
                 "n_vars": 3000,
                 "obs": {
@@ -54,10 +79,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-15T14:46:17.842377271",
+        "timestamp": "2026-11-30T20:53:39.164859532",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

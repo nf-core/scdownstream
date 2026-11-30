@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Parquet fragment categories and nullable values"
-    script "modules/local/adata/extend/main.nf"
+    script "../main.nf"
     process "ADATA_EXTEND"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "adata"
+    tag "adata/extend"
 
     test("Should retain nullable integers above the exact floating-point range") {
         when {
@@ -24,6 +27,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"])).match() }
+            )
             def values = anndata(process.out.h5ad[0][1]).obs.get('large_integer').data
             assert values[0] == 9007199254740993L
             assert values[1] == null
@@ -48,6 +54,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"])).match() }
+            )
             def adata = anndata(process.out.h5ad[0][1])
             assert adata.n_obs == 16
             assert adata.n_vars == 32

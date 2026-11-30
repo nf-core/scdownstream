@@ -1,12 +1,14 @@
 nextflow_process {
 
     name "Test Process CELLTYPES_AZIMUTH"
-    script "modules/local/azimuth/main.nf"
+    script "../main.nf"
     process "CELLTYPES_AZIMUTH"
 
     tag "modules"
     tag "modules_local"
     tag "fragment_embeddings"
+    tag "modules_nfcore"
+    tag "azimuth"
 
     test("Should run without failures") {
 
@@ -60,10 +62,9 @@ nextflow_process {
                 assert "annotation:azimuth:full_hierarchy:per_cell" in obs.colnames
                 assert "X_azimuth" in obsm
             }
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.obs.colnames
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "obs", "obsm"]), adata.obs.colnames).match() }
+            )
         }
 
     }
@@ -117,10 +118,9 @@ nextflow_process {
                 assert "annotation:azimuth:full_hierarchy:per_cell" in obs.colnames
                 assert "X_azimuth" in obsm
             }
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.obs.colnames
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "obs", "obsm"]), adata.obs.colnames).match() }
+            )
         }
 
     }
@@ -175,7 +175,9 @@ nextflow_process {
             assert process.success
             assert file(process.out.obsm[0][1]).name == 'X_azimuth.parquet'
             assert file(process.out.obs[0][1]).name == 'test_azimuth.parquet'
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

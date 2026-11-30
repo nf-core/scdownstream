@@ -12,6 +12,7 @@ tools:
       tool_dev_url: https://github.com/theislab/scConcept
       doi: "10.1101/2025.10.14.682419"
       licence: ["MIT"]
+      identifier: ""
 input:
   - - meta:
         type: map
@@ -20,6 +21,7 @@ input:
         type: file
         description: AnnData with human gene symbols or Ensembl IDs and counts in X.
         pattern: "*.h5ad"
+        ontologies: []
   - - model_meta:
         type: map
         description: Metadata containing the model identifier.
@@ -27,33 +29,50 @@ input:
         type: file
         description: Pinned scConcept model configuration.
         pattern: "config.yaml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
     - checkpoint:
         type: file
         description: Pinned scConcept model checkpoint.
         pattern: "model.ckpt"
+        ontologies: []
     - vocabulary:
         type: file
         description: Pinned human gene vocabulary.
         pattern: "hsapiens.csv"
+        ontologies:
+          - edam: http://edamontology.org/format_3752 # CSV
 output:
   h5ad:
     - - meta:
           type: map
           description: Metadata containing the input identifier.
-      - "${prefix}.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: AnnData with cell embeddings in obsm["X_emb"].
           pattern: "*.h5ad"
+          ontologies: []
   obsm:
-    - "X_${prefix}.parquet":
+    - X_${prefix}.parquet:
         type: file
         description: Cell embeddings indexed by cell barcode.
         pattern: "X_*.parquet"
+        ontologies: []
   versions:
     - versions.yml:
         type: file
         description: Software versions for scConcept and PyTorch.
         pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: Software versions for scConcept and PyTorch.
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

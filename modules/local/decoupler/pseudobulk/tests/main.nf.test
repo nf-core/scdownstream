@@ -1,11 +1,15 @@
 nextflow_process {
 
     name "Test Process DECOUPLER_PSEUDOBULK"
-    script "modules/local/decoupler/pseudobulk/main.nf"
+    script "../main.nf"
     process "DECOUPLER_PSEUDOBULK"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "decoupler"
+    tag "decoupler/pseudobulk"
+    tag "soupx"
 
     test("Should run without failures - stub") {
 
@@ -38,7 +42,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }
@@ -72,7 +78,7 @@ nextflow_process {
     test("Should aggregate fractional SoupX counts without rounding") {
         setup {
             run("SOUPX") {
-                script "modules/local/soupx/main.nf"
+                script "modules/nf-core/soupx/main.nf"
                 process {
                     """
                     input[0] = channel.of([
@@ -105,6 +111,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "multiqc_files"])).match() }
+            )
             def adata = anndata(process.out.h5ad[0][1])
             assert adata.n_obs > 0
             assert adata.obs.get("total_counts").unique().any { (it as double) != Math.rint(it as double) }
@@ -134,6 +143,9 @@ nextflow_process {
 
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "multiqc_files"])).match() }
+            )
             def adata = anndata(process.out.h5ad[0][1])
             // Eleven profiles reach 13,000 counts across all genes. None reach it across shared genes.
             assert adata.n_obs == 11
@@ -175,11 +187,9 @@ nextflow_process {
                 assert "celltype" in obs.colnames
                 assert "condition" in obs.colnames
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
 
     }

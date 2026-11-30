@@ -2,13 +2,33 @@
     "Should run with a custom model file": {
         "content": [
             {
-                "CELLTYPES_CELLTYPIST": {
-                    "celltypist": "1.7.1",
-                    "pandas": "3.1.1",
-                    "pyarrow": "21.0.0",
-                    "python": "3.13.18",
-                    "scanpy": "1.10.4"
-                }
+                "annotation_columns": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist_annotation_columns.csv:md5,7fd93cbab6c1114c772577af60ac3489"
+                    ]
+                ],
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist.h5ad"
+                    ]
+                ],
+                "obs": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist.parquet"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,3e3d2f6a737d5004f7a55169e74a7903"
+                ]
             },
             [
                 "sample",
@@ -25,22 +45,42 @@
                 "annotation:celltypist:Immune_All_Low:per_cell:confidence"
             ]
         ],
-        "timestamp": "2026-11-23T11:35:58.949030648",
+        "timestamp": "2026-11-30T20:42:24.466106107",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run with a symbol column other than index": {
         "content": [
             {
-                "CELLTYPES_CELLTYPIST": {
-                    "celltypist": "1.7.1",
-                    "pandas": "3.1.1",
-                    "pyarrow": "21.0.0",
-                    "python": "3.13.18",
-                    "scanpy": "1.10.4"
-                }
+                "annotation_columns": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist_annotation_columns.csv:md5,a1b205901822b3df97b6aad8a640dfda"
+                    ]
+                ],
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist.h5ad"
+                    ]
+                ],
+                "obs": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist.parquet"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,3e3d2f6a737d5004f7a55169e74a7903"
+                ]
             },
             [
                 "sample",
@@ -57,42 +97,15 @@
                 "annotation:celltypist:Adult_COVID19_PBMC:per_cell:confidence"
             ]
         ],
-        "timestamp": "2026-11-23T11:34:17.930547764",
+        "timestamp": "2026-11-30T20:40:31.849275496",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_celltypist.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_celltypist.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "2": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_celltypist_annotation_columns.csv:md5,844397d2b335534df33b2700210dd8d3"
-                    ]
-                ],
-                "3": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "annotation_columns": [
                     [
                         {
@@ -122,22 +135,42 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-15T16:30:49.835616418",
+        "timestamp": "2026-11-30T20:44:09.850855104",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures": {
         "content": [
             {
-                "CELLTYPES_CELLTYPIST": {
-                    "celltypist": "1.7.1",
-                    "pandas": "3.1.1",
-                    "pyarrow": "21.0.0",
-                    "python": "3.13.18",
-                    "scanpy": "1.10.4"
-                }
+                "annotation_columns": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist_annotation_columns.csv:md5,a1b205901822b3df97b6aad8a640dfda"
+                    ]
+                ],
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist.h5ad"
+                    ]
+                ],
+                "obs": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist.parquet"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,3e3d2f6a737d5004f7a55169e74a7903"
+                ]
             },
             [
                 "sample",
@@ -154,10 +187,10 @@
                 "annotation:celltypist:Adult_COVID19_PBMC:per_cell:confidence"
             ]
         ],
-        "timestamp": "2026-11-23T11:33:16.570476265",
+        "timestamp": "2026-11-30T20:39:28.696939414",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

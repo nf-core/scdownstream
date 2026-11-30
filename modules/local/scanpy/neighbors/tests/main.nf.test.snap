@@ -2,10 +2,17 @@
     "Should run without failures when n_pcs is empty array": {
         "content": [
             {
-                "SCANPY_NEIGHBORS": {
-                    "python": "3.13.12",
-                    "scanpy": "1.13.0"
-                }
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_neighbors.h5ad"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,e4a41cd33f75bc91b8f5974a2055c448"
+                ]
             },
             {
                 "n_obs": 384,
@@ -59,26 +66,15 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-23T12:24:16.609859452",
+        "timestamp": "2026-11-30T20:49:58.272999596",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_neighbors.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "h5ad": [
                     [
                         {
@@ -92,19 +88,26 @@
                 ]
             }
         ],
-        "timestamp": "2026-07-14T12:13:16.659775",
+        "timestamp": "2026-11-30T20:52:14.366378972",
         "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.04.4"
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures when n_pcs is provided": {
         "content": [
             {
-                "SCANPY_NEIGHBORS": {
-                    "python": "3.13.12",
-                    "scanpy": "1.13.0"
-                }
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_neighbors.h5ad"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,e4a41cd33f75bc91b8f5974a2055c448"
+                ]
             },
             {
                 "n_obs": 384,
@@ -158,10 +161,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-23T12:25:49.678292711",
+        "timestamp": "2026-11-30T20:51:40.111374062",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

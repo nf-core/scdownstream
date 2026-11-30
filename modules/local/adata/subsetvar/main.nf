@@ -8,7 +8,7 @@ process ADATA_SUBSETVAR {
         : 'community.wave.seqera.io/library/anndata_python_pyyaml:f7811e63d92e9821'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/*')
     val column
 
     output:
@@ -20,9 +20,6 @@ process ADATA_SUBSETVAR {
 
     script:
     prefix = task.ext.prefix ?: "${meta.id}"
-    if ("${prefix}.h5ad" == "${h5ad}") {
-        error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
-    }
     template('subsetvar.py')
 
     stub:

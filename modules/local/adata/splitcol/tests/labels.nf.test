@@ -1,11 +1,15 @@
 nextflow_process {
 
     name "Test ADATA_SPLITCOL label validation"
-    script "modules/local/adata/splitcol/main.nf"
+    script "../main.nf"
     process "ADATA_SPLITCOL"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "adata"
+    tag "adata/splitcol"
+    tag "adata/extend"
 
     setup {
         run("ADATA_EXTEND") {
@@ -34,6 +38,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"])).match() }
+            )
             def outputs = process.out.h5ad[0][1]
             assert outputs.collect { path(it).fileName.toString() }.sort() == ['A_B.h5ad', 'B-cell.(naive).h5ad', 'T:CD4+.h5ad', 'a_b.h5ad'].sort()
             def originalLabels = ['A_B.h5ad': 'A B', 'a_b.h5ad': 'a_b', 'T:CD4+.h5ad': 'T:CD4+', 'B-cell.(naive).h5ad': 'B-cell.(naive)']

@@ -8,7 +8,7 @@ process SCANORAMA_INTEGRATE {
         : 'community.wave.seqera.io/library/pyarrow_python_pyyaml_scanpy_scanorama:f20e88c532f183ec'}"
 
     input:
-    tuple val(meta), path(h5ad, arity: 1)
+    tuple val(meta), path(h5ad, arity: 1, stageAs: 'input/query.h5ad')
     val batch_col
     val input_layer
     val log_normalize

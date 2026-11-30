@@ -8,21 +8,21 @@ process SCANPY_RANKGENESGROUPS {
         : 'community.wave.seqera.io/library/anndata_pandas_pyarrow_python_pruned:c38efc9f3be39e99'}"
 
     input:
-    tuple val(meta), path(h5ad)
-    val(obs_key)
+    tuple val(meta), path(h5ad, stageAs: 'input/*')
+    val obs_key
     tuple val(filter_col), val(filter_val)
-    val(method)
-    val(rank_key)
-    val(apply_log1p)
+    val method
+    val rank_key
+    val apply_log1p
 
     output:
-    tuple val(meta), path("*.h5ad")           , emit: h5ad, optional: true
-    path "*.pkl"                              , emit: uns, optional: true
-    path "*.png"                              , emit: plots, optional: true
-    path "*.csv"                              , emit: markers, optional: true
+    tuple val(meta), path("*.h5ad"), emit: h5ad, optional: true
+    path "*.pkl", emit: uns, optional: true
+    path "*.png", emit: plots, optional: true
+    path "*.csv", emit: markers, optional: true
     tuple val(meta), path("*_results.parquet"), emit: results, optional: true
-    path "*_mqc.json"                         , emit: multiqc_files, optional: true
-    path "versions.yml"                       , emit: versions, topic: versions
+    path "*_mqc.json", emit: multiqc_files, optional: true
+    path "versions.yml", emit: versions, topic: versions
 
     when:
     task.ext.when == null || task.ext.when
@@ -41,6 +41,7 @@ process SCANPY_RANKGENESGROUPS {
     touch "${prefix}_mqc.json"
     touch "${prefix}_dotplot_mqc.json"
     touch "${prefix}_results.parquet"
+    touch "${prefix}_markers.csv"
     touch "versions.yml"
     """
 }

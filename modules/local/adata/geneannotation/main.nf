@@ -9,7 +9,7 @@ process ADATA_GENEANNOTATION {
 
     input:
     tuple val(meta), path(h5ad)
-    path gene_table
+    path gene_table, stageAs: 'reference/*'
     val species
 
     output:

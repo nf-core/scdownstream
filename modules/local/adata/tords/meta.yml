@@ -12,6 +12,7 @@ tools:
       documentation: "https://bioconductor.org/packages/release/bioc/html/anndataR.html"
       tool_dev_url: "https://github.com/scverse/anndataR"
       licence: ["MIT"]
+      identifier: ""
 
 input:
   - - meta:
@@ -48,8 +49,15 @@ output:
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: http://edamontology.org/format_3750
-
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

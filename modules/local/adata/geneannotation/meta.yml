@@ -1,5 +1,6 @@
 name: "adata_geneannotation"
-description: Annotate the genes of an AnnData object with biotype, chromosome and a broad biotype group, from a GTF-derived table or from mygene
+description: Annotate the genes of an AnnData object with biotype, chromosome and a broad biotype group, from a
+  GTF-derived table or from mygene
 keywords:
   - gene-annotation
   - biotype
@@ -14,12 +15,14 @@ tools:
       documentation: "https://docs.mygene.info/en/latest/"
       tool_dev_url: "https://github.com/biothings/mygene.py"
       licence: ["BSD-3-Clause"]
+      identifier: ""
   - "anndata":
       description: "Annotated data matrices in Python"
       homepage: "https://anndata.readthedocs.io"
       documentation: "https://anndata.readthedocs.io"
       tool_dev_url: "https://github.com/scverse/anndata"
       licence: ["BSD-3-Clause"]
+      identifier: ""
 
 input:
   - - meta:
@@ -41,7 +44,7 @@ input:
         When empty, annotations are retrieved from mygene.
       pattern: "*.tsv"
       ontologies:
-        - edam: "http://edamontology.org/format_3475"
+        - edam: "http://edamontology.org/format_3475" # TSV
   - species:
       type: string
       description: Species name or taxonomy identifier passed to mygene. Unused when a gene table is given.
@@ -59,6 +62,7 @@ output:
             Parquet table keyed by var name with categorical columns gene_biotype,
             chromosome and biotype_group, and boolean gene_annotation_ambiguous, for ADATA_EXTEND
           pattern: "*.parquet"
+          ontologies: []
   csv:
     - - meta:
           type: map
@@ -70,15 +74,22 @@ output:
           description: The same gene table as CSV
           pattern: "*.csv"
           ontologies:
-            - edam: "http://edamontology.org/format_3752"
+            - edam: "http://edamontology.org/format_3752" # CSV
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: http://edamontology.org/format_3750
-
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@kroy3"
 maintainers:

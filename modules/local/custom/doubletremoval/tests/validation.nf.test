@@ -1,11 +1,16 @@
 nextflow_process {
 
     name "Test strict doublet prediction validation"
-    script "modules/local/custom/doubletremoval/main.nf"
+    script "../main.nf"
     process "CUSTOM_DOUBLETREMOVAL"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "custom"
+    tag "custom/doubletremoval"
+    tag "adata"
+    tag "adata/extend"
 
     test("Should leave existing call annotations to finalisation") {
         setup {
@@ -33,6 +38,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "obs", "multiqc_files"])).match() }
+            )
             def adata = anndata(process.out.h5ad[0][1])
             assert adata.n_obs == 128
             assert adata.obs.get('solo_class').data[0] == 'singlet'

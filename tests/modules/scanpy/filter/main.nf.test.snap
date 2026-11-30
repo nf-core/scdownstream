@@ -1,0 +1,998 @@
+{
+    "Should run fail with a symbol column that does not exist": {
+        "content": [
+            {
+                "h5ad": [
+                    
+                ],
+                "multiqc_files": [
+                    
+                ],
+                "plots": [
+                    
+                ],
+                "versions": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:36:10.477368683",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.6"
+        }
+    },
+    "Should run without failures - with MAD filtering": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_filtered.h5ad"
+                    ]
+                ],
+                "multiqc_files": [
+                    
+                ],
+                "plots": [
+                    
+                ],
+                "versions": [
+                    "versions.yml:md5,1706c2552ea46e2b7f0b6f0bde2b5850"
+                ]
+            },
+            {
+                "n_obs": 355,
+                "n_vars": 3000,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample",
+                        "source_sample",
+                        "source_barcode",
+                        "is_selected_filtered_cell",
+                        "source_role",
+                        "synthetic_donor",
+                        "synthetic_condition",
+                        "synthetic_label",
+                        "original_total_counts",
+                        "original_n_genes_by_counts",
+                        "n_genes_by_counts",
+                        "log1p_n_genes_by_counts",
+                        "total_counts",
+                        "log1p_total_counts",
+                        "pct_counts_in_top_20_genes",
+                        "total_counts_mt",
+                        "log1p_total_counts_mt",
+                        "pct_counts_mt",
+                        "total_counts_ribo",
+                        "log1p_total_counts_ribo",
+                        "pct_counts_ribo",
+                        "total_counts_hb",
+                        "log1p_total_counts_hb",
+                        "pct_counts_hb",
+                        "n_counts",
+                        "n_genes"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "mt",
+                        "ribo",
+                        "hb",
+                        "n_cells_by_counts",
+                        "mean_counts",
+                        "log1p_mean_counts",
+                        "pct_dropout_by_counts",
+                        "total_counts",
+                        "log1p_total_counts",
+                        "n_counts",
+                        "n_cells"
+                    ]
+                },
+                "layers": [
+                    
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            },
+            [
+                "SRR28679756::GGGTTGCTCTCCGGTT",
+                "SRR28679756::CCCTCCTGTGTTTGGT",
+                "SRR28679756::TACTTACCACGTCTCT",
+                "SRR28679756::CTCCTAGGTTCACGGC",
+                "SRR28679756::GCACTCTCAAGCCGCT",
+                "SRR28679756::CACCACTGTTGCTCCT",
+                "SRR28679756::TGGCTGGTCTGCTGCT",
+                "SRR28679756::TTTGGTTCATGGTTGT",
+                "SRR28679756::AACTCTTCACATCTTT",
+                "SRR28679756::ACATGGTCACGCCAGT",
+                "SRR28679756::TGGCTGGTCTCCGGTT",
+                "SRR28679756::CCTTTCTGTCTCTTTA",
+                "SRR28679756::CCTACACCAAAGCAAT",
+                "SRR28679756::CTACATTGTTGCTCCT",
+                "SRR28679756::CTTCTCTGTCAACTGT",
+                "SRR28679756::ATCATCTTCGTTTGCC",
+                "SRR28679756::CATGCCTGTACTTCTT",
+                "SRR28679756::CTGCTGTTCCTTTCTC",
+                "SRR28679756::CTACATTCATCACAAC",
+                "SRR28679756::CCACTACGTTGCCTCT",
+                "SRR28679756::CCTCAGTTCCTTAATC",
+                "SRR28679756::CTCGTCATCCTCGCAT",
+                "SRR28679756::TTTCCTCTCTGCTTGC",
+                "SRR28679756::CACCTTGTCTAACTCT",
+                "SRR28679756::ACGGGTCTCTCTGCTG",
+                "SRR28679756::CTAGCCTTCCTCGCAT",
+                "SRR28679756::CCTTTCTCATGGTTGT",
+                "SRR28679756::CTACACCTCTGCTGTC",
+                "SRR28679756::TGGCCAGGTACTTCTT",
+                "SRR28679756::CACAAACCACATTCGA",
+                "SRR28679756::CCCTCCTCATGCCTTC",
+                "SRR28679756::GTCTTCGCACAACTGT",
+                "SRR28679756::CTTGGCTCAGTCCTTC",
+                "SRR28679756::TACTTGTTCTACTCAT",
+                "SRR28679756::ACGCCGATCCAATGGT",
+                "SRR28679756::CTGCTGTGTCCTCTTG",
+                "SRR28679756::CCCTCCTGTGCTTCTC",
+                "SRR28679756::CTCTGGTCACTCAGGC",
+                "SRR28679756::CTGCCTAAGGCTCATT",
+                "SRR28679756::CACTCCAGTTCCGGCA",
+                "SRR28679756::CCACCTACAACTGGCC",
+                "SRR28679756::CTCACACTCTCTGCTG",
+                "SRR28679756::CGACCTTGTACCAGTT",
+                "SRR28679756::CATCCACTCTTTCCTC",
+                "SRR28679756::GCATGATTCTGATTCT",
+                "SRR28679756::ACCCACTTCATCATTC",
+                "SRR28679756::ATCATCTGTCCTCTTG",
+                "SRR28679756::CCATGTCTCTTGCATT",
+                "SRR28679756::CCTTTCTTCTGTTTGT",
+                "SRR28679756::CCCTCCTTCTATGTGG",
+                "SRR28679756::CCTTTCTCAGCCTTTC",
+                "SRR28679756::CTGGTCTTCCGCTGTT",
+                "SRR28679756::TCTTTCCGTCTCTCTG",
+                "SRR28679756::TTCTCCTGTCTCTTTA",
+                "SRR28679756::TTGACTTGTACCAGTT",
+                "SRR28679756::CCTTCCCAGCACACAG",
+                "SRR28679756::ACTGTCCTCTCTTGAT",
+                "SRR28679756::CAGTCCTCAGGTGGAT",
+                "SRR28679756::CCTTTCTCATGTCCTC",
+                "SRR28679756::GGCAATTGTCAACTGT",
+                "SRR28679756::GCTCTGTCAACTTGAC",
+                "SRR28679756::CCTCAGTTCTGTCTAT",
+                "SRR28679756::GGGCATCCATTGGCGC",
+                "SRR28679756::CAGCTGGTCTTCTGGC",
+                "SRR28679756::CTGCTGTGTCCAAGTT",
+                "SRR28679756::GCTGCTTTCCTTGGTC",
+                "SRR28679756::TGGTTCCGTCTCTCTG",
+                "SRR28679756::CTAGCCTCACAACGCC",
+                "SRR28679756::CCTTCCCGTCCTGCTT",
+                "SRR28679756::CTTCTCTCAGGACGTA",
+                "SRR28679756::GCTGCTTTCACCACCT",
+                "SRR28679756::TGCTGCTGTCTCTCTG",
+                "SRR28679756::CCCAGTTTCTCCGGTT",
+                "SRR28679756::GCACTCTTCTACCTGC",
+                "SRR28679756::CCCTCCTCAACACCTA",
+                "SRR28679756::CCTTTCTGTCGGCTCA",
+                "SRR28679756::TATCTCAGTTTGTTGG",
+                "SRR28679756::TTCTTAGCAACACGCC",
+                "SRR28679756::ACTGTCCTCTGCTTGC",
+                "SRR28679756::CCCTCCTTCCGCTGTT",
+                "SRR28679756::CTGCTGTTCAGGTTCA",
+                "SRR28679756::TTCTCAATCCTCCTAG",
+                "SRR28679756::CACCAGGTCTCTGCTG",
+                "SRR28679756::GCATGCGCACGTCTCT",
+                "SRR28679756::CTGGTCTTCTTTCCTC",
+                "SRR28679756::ATCTGCCTCACTATTC",
+                "SRR28679756::TACTTGTAGCGATAGC",
+                "SRR28679756::CACACCTCACCTCGTT",
+                "SRR28679756::CAGCTGGGTCTCTCTG",
+                "SRR28679756::GCTGCTTGTTCTGTTT",
+                "SRR28679756::ACACCCTCAAGGGTCA",
+                "SRR28679756::CTTCTCTTCTTCGGTC",
+                "SRR28679756::TCCACACCACCAACCG",
+                "SRR28679756::TTTGGTTCACTTACGA",
+                "SRR28679756::CTCTGGTCACGTTGGC",
+                "SRR28679756::CCCTCCTGTCCGTCAG",
+                "SRR28679756::TCATTTGGTACCGCTG",
+                "SRR28679756::ATCCACCTCTGTCTCG",
+                "SRR28679756::TCCACACCATTTCACT",
+                "SRR28679756::TTTCCTCGTCTCTCTG",
+                "SRR28679756::TTTCCTCTCCACGTTC",
+                "SRR28679756::TCTATTGTCTGCTGCT",
+                "SRR28679756::CATTATCTCTGCTGCT",
+                "SRR28679756::CTGGTCTCACGTCTCT",
+                "SRR28679756::GTCTTCGCAATCTGCA",
+                "SRR28679756::TATGCCCGTTCCGTCT",
+                "SRR28679756::CTGCCTATCTCTTATG",
+                "SRR28679756::CTTCTCTGTGCATCTA",
+                "SRR28679756::GTCACAATCTGCTGCT",
+                "SRR28679756::GTTCTCGTCTGCTGCT",
+                "SRR28679756::CAGTCCTGTCCTGCTT",
+                "SRR28679756::TTCTCCTCAGCTGTGC",
+                "SRR28679756::ACTGTCCTCTGTCTAT",
+                "SRR28679756::CACATTTGTCCTCTTG",
+                "SRR28679756::CCTTTCTTCTGTGCAA",
+                "SRR28679756::GGCAATTAGGCTCTTA",
+                "SRR28679756::GTACTTTGTCACTTCC",
+                "SRR28679756::ACACCAAGTCCCGACA",
+                "SRR28679756::CCTTTCTCACAGGCCT",
+                "SRR28679756::GACACGCTCCCTGACT",
+                "SRR28679756::TTCTCCTTCATCATTC",
+                "SRR28679756::ACATCAGGTGTTCTTT",
+                "SRR28679756::TTTCCTCCAGGTTTCA",
+                "SRR28679756::CATGCCTCAGCTGCAC",
+                "SRR28679756::CTGCCTATCCGTCATC",
+                "SRR28679756::CACACCTTCTATCGCC",
+                "SRR28679756::CCCAATCCACACATGT",
+                "SRR28679756::CCTTCCCGTGTCCTCT",
+                "SRR28679756::CTTCTCTTCTCCCTGA",
+                "SRR28679756::CAGTCCTCATCCCACT",
+                "SRR28679756::CATGCCTTCATCTGTT",
+                "SRR28679756::TCCCGATCAGCATACT",
+                "SRR28679756::TCTTTCCTCAGTTAGC",
+                "SRR28679756::ACATGGTGTTTACTCT",
+                "SRR28679756::ATCATCTTCTGTTTGT",
+                "SRR28679756::GTGCGGTTCTGCTGCT",
+                "SRR28679756::TGCTGCTCACAACGTT",
+                "SRR28679756::TTCTTAGCACATTTCT",
+                "SRR28679756::ATCATGGTCTTCCTTC",
+                "SRR28679756::CCTCAGTTCTCTGCTG",
+                "SRR28679756::CCTTTCTGTCTCCATC",
+                "SRR28679756::CTAGCCTTCTGTTTGT",
+                "SRR28679756::CTGCTGTTCTATCCTA",
+                "SRR28679756::GATGCTATCTAGCACA",
+                "SRR28679756::TTAGTTCTCTCTGCTG",
+                "SRR28679756::ACCCACTGTCTCTTTA",
+                "SRR28679756::CCTTTCTTCATGCTCC",
+                "SRR28679756::GCTGCAGGTGCTTCTC",
+                "SRR28679756::TGGTTCCAGGCCCGTT",
+                "SRR28679756::TTTACTGGTCTCTCGT",
+                "SRR28679756::AGGTCCGGTTTGCATG",
+                "SRR28679756::GCTGCTTGTCCTCTTG",
+                "SRR28679756::ACGCAGCTCAGCAACT",
+                "SRR28679756::CATGCCTGTACTCTCC",
+                "SRR28679756::TATGCCCTCCGCAAGC",
+                "SRR28679756::ATCTACTGTTCTGGTA",
+                "SRR28679756::CTTCTCTGTAAACCTC",
+                "SRR28679756::TCTTTCCAGGCTCATT",
+                "SRR28679756::CACCACTTCATCTGCC",
+                "SRR28679756::TTTGTCATCGCTTGTC",
+                "SRR28679756::CGATGGCTCTCTGCTG",
+                "SRR28679756::CTGCTGTTCTCGAGTA",
+                "SRR28679756::TGCTGCTTCTCGTATT",
+                "SRR28679756::TTCTCCTTCTCCGGTT",
+                "SRR28679756::CACTCCAAGCTACCTA",
+                "SRR28679756::CATGCCTGTGCCTGGT",
+                "SRR28679756::ACTTACTGTCTCTTTA",
+                "SRR28679756::GGGCATCCACGGTTTA",
+                "SRR28679756::TCTTTCCTCTTCAACT",
+                "SRR28679756::CATCCACTCTGCTTGC",
+                "SRR28679756::CTGGTCTCAAGGTTCT",
+                "SRR28679756::GTTCATTGTCCTCTTG",
+                "SRR28679756::CCTACACGTTCCGGCA",
+                "SRR28679756::CTCTGGTCAAATCCGT",
+                "SRR28679756::CTCTGGTCACGCTTTC",
+                "SRR28679756::TCTTTCCCAGGTCTCG",
+                "SRR28679756::AACTGGTTCTGTTTGT",
+                "SRR28679756::CACATTTCATCCTTGC",
+                "SRR28679756::CCACGGATCTTCCTTC",
+                "SRR28679756::CCTTTCTGTTTGTTTC",
+                "SRR28679756::CGCTATCTCAGCATGT",
+                "SRR28679756::TCATTTGCATCAGTCA",
+                "SRR28679756::TTAGGCATCACTCTTA",
+                "SRR28679756::ACTTACTTCCGTCATC",
+                "SRR28679756::ATCTGCCTCACTCTTA",
+                "SRR28679756::CAGCTGGCAGCATGAG",
+                "SRR28679756::TTATGCTGTTTCCACC",
+                "SRR28679756::TTGGCAATCTGCTGCT",
+                "SRR28679756::ATTTCTGGTCTTTCAT",
+                "SRR28679756::CAGTCCTTCCTCAATT",
+                "SRR28679756::CCTAGCTTCATCTGCC",
+                "SRR28679756::ACATGGTTCTCGCATC",
+                "SRR28679756::CTCTAATTCTGCTGCT",
+                "SRR28679756::CTGCTGTCATAACCTG",
+                "SRR28679756::CCCTCCTGTTTCGCTC",
+                "SRR28679756::CTAGCCTGTTGCCTCT",
+                "SRR28679756::TTCTACATCATCTGTT",
+                "SRR28679756::TTTATGCAGTCTCCTC",
+                "SRR28679756::ATTACTCTCCTTTACA",
+                "SRR28679756::CCAATCCCACCATCCT",
+                "SRR28679756::TCAGCTCTCGCAGGCT",
+                "SRR28679756::CGTTGGGGTCTCTCGT",
+                "SRR28679756::CTCTACGCAGTCCTTC",
+                "SRR28679756::GGGCACTTCTCTGCTG",
+                "SRR28679756::TGACTTTTCCTTTCTC",
+                "SRR28679756::TTCTCCTGTCTGCCAG",
+                "SRR28679756::TTCTCCTGTTATTCTC",
+                "SRR28679756::ACGATGTCATCCGGGT",
+                "SRR28679756::CACCTTGCACTCAGGC",
+                "SRR28679756::CCCTCCTCACGTTGGC",
+                "SRR28679756::CCTTTCTCAAGCCGCT",
+                "SRR28679756::CTCCTAGTCAGTTTGG",
+                "SRR28679756::GACTACAAGGACTGGT",
+                "SRR28679756::TACTCGCCAATTCCTT",
+                "SRR28679756::CATTATCTCCGCGTTT",
+                "SRR28679756::GTGGGTCTCTTCTGGC",
+                "SRR28679756::TTATGCTTCAACACTG",
+                "SRR28679756::ATTTCTGTCACCTCGT",
+                "SRR28679756::CTGCTGTTCATTTGGG",
+                "SRR28679756::CTGCTGTTCAGTCCCT",
+                "SRR28679756::TGCCAAATCTGCTGCT",
+                "SRR28679756::TCCACACCACAACTGT",
+                "SRR28679756::ACATACGGTCCAGTAT",
+                "SRR28679756::CCACTACTCACAGGCC",
+                "SRR28679756::CAAGGCCTCCCTCAGT",
+                "SRR28679756::CTCACACTCTTAACCT",
+                "SRR28679756::GAACATCAGTCTCCTC",
+                "SRR28679756::TCATTTGTCATCGCTC",
+                "SRR28679756::AGCTCCTGTATGCTTG",
+                "SRR28679756::CCTTTCTGTGCCTGCA",
+                "SRR28679756::CTCCTAGGTTCCTCCA",
+                "SRR28679756::CTTCTCTCAATGGTCT",
+                "SRR28679756::CCGTACTTCATGTCTT",
+                "SRR28679756::GACCTGGGTTCCGGCA",
+                "SRR28679756::GCTCCTAAGGCTACGA",
+                "SRR28679756::TACTCATTCTCTGCTG",
+                "SRR28679756::TCAATCTCACGTTGGC",
+                "SRR28679756::TCTATTGCATGGTCAT",
+                "SRR28679756::TTCCCAGTCCGCATCT",
+                "SRR28679756::TTCTACAGTCCCTACT",
+                "SRR28679756::TCTTTCCTCTACTCAT",
+                "SRR28679756::GCATGATTCCAAACAC",
+                "SRR28679756::GCTGCTTTCTACTTAC",
+                "SRR28679756::GTTCATTGTCTCTCTG",
+                "SRR28679756::CACAAACTCGCATGGC",
+                "SRR28679756::CCTTCGACATTCACTT",
+                "SRR28679756::CTCCTAGGTGCATCTA",
+                "SRR28679756::GAACATCTCTCTGCTG",
+                "SRR28679756::TCAATCTTCTGTCTAT",
+                "SRR28679756::TTTACTGTCTAGCACA",
+                "SRR28679756::CCCTCCTTCGGCGCTA",
+                "SRR28679756::CTGCTGTGTTGTCTTT",
+                "SRR28679756::GTATTCTTCTTATCTG",
+                "SRR28679756::ATCTGCCTCCAATGGT",
+                "SRR28679756::CTTCTCTTCAGCACAT",
+                "SRR28679756::ACCTTTATCACCGGGT",
+                "SRR28679756::CTGGTCTCATGCTGGC",
+                "SRR28679756::CTTTGCGCACAGACTT",
+                "SRR28679756::CCGGGATTCTCTGCTG",
+                "SRR28679756::GCATGATTCCTTGGTC",
+                "SRR28679756::TCTTTCCGTACGCTGC",
+                "SRR28679756::ATTGGACTCAGGATCT",
+                "SRR28679756::CACTCCACAAGGCTCC",
+                "SRR28679756::CCCAGTTTCCACGTTC",
+                "SRR28679756::CTTGGCTGTTTCCACC",
+                "SRR28679756::GCTGCTTTCTGGTATG",
+                "SRR28679756::GGCAATTGTATCGCAT",
+                "SRR28679756::TTTGGTTTCAGGTTCA",
+                "SRR28679756::ACCTTTATCCGTTGCT",
+                "SRR28679756::CAGTCCTTCCGTTGCT",
+                "SRR28679756::CGTTCTGGTTCGAATC",
+                "SRR28679756::CTGCCTAGTCATGCAT",
+                "SRR28679756::TGGCTGGGTGGCTCCA",
+                "SRR28679756::ACACCGGGTCTCTTTA",
+                "SRR28679756::AGCTCTCTCCGTTGCT",
+                "SRR28679756::AGTAGTCCACTGTCGG",
+                "SRR28679756::GACCAATGTTTGTTTC",
+                "SRR28679756::TAGGCATCATGCCCGA",
+                "SRR28679756::TCAGCTCCACCTTGTC",
+                "SRR28679756::CTTCTCTTCACTTATC",
+                "SRR28679756::GCGCCAATCTTCGGTC",
+                "SRR28679756::ACTTACTTCCTCGCAT",
+                "SRR28679756::CCGTACTCAGCTGCAC",
+                "SRR28679756::CCTACACCAATTGCTG",
+                "SRR28679756::CCTAGCTTCACCTCGT",
+                "SRR28679756::TCTTTCCGTACAGCAG",
+                "SRR28679756::CACTCCACAGCCTTGG",
+                "SRR28679756::TCTATTGTCTTTCCTC",
+                "SRR28679756::TGCACCTTCTCTGTCG",
+                "SRR28679756::CACCAGGTCTGTCTAT",
+                "SRR28679756::CTTCTCTCACAACTGT",
+                "SRR28679756::GCTGGGTTCTTGCATT",
+                "SRR28679756::CAGCATATCACTCCTG",
+                "SRR28679756::CTACACCGTGCTCTTC",
+                "SRR28679756::CTTTGCGAGCTCCTCT",
+                "SRR28679756::TACTTGTTCCCTCTTT",
+                "SRR28679756::TCTCATAGTCCTCTTG",
+                "SRR28679756::CACACTCTCAATCTCT",
+                "SRR28679756::TGGTTCCAGCTCCTCT",
+                "SRR28679756::AAATGCCTCTACCTGC",
+                "SRR28679756::AACCATGGTCCTCTTG",
+                "SRR28679756::ATCTACTTCTGGTTCC",
+                "SRR28679756::GATCGCGGTGCCTTGG",
+                "SRR28679756::GCTGCTTGTTTCCACC",
+                "SRR28679756::TACCTATGTCTAACGT",
+                "SRR28679756::TCATTTGGTGGCTCCA",
+                "SRR28679756::ACTATCTTCCTGCCAT",
+                "SRR28679756::AGCTCTCAGGGTCTCC",
+                "SRR28679756::CCACCTAGTACGCTGC",
+                "SRR28679756::GCTGCTTCAGCCTTTC",
+                "SRR28679756::GCTTCCAGTGACTACT",
+                "SRR28679756::CACACCTCACGTTGGC",
+                "SRR28679756::CACCTTGCATCATCCC",
+                "SRR28679756::CTCACACCATTCACTT",
+                "SRR28679756::GCACTCTGTCTCCACT",
+                "SRR28679756::GGCCGATCACCTTGTC",
+                "SRR28679756::TCATTTGGTACTTCTT",
+                "SRR28679756::TTCTTAGTCACTGGGC",
+                "SRR28679756::CTGTGCTGTCCTGCTT",
+                "SRR28679756::CTTCTCTCACAGGCCT",
+                "SRR28679756::GGATTACTCCCTCAGT",
+                "SRR28679756::GTACGTAAGGTACTCT",
+                "SRR28679756::TATGCCCAGCTCCTCT",
+                "SRR28679756::ACATGGTGTCCTCTTG",
+                "SRR28679756::ATTCTACTCTTACCGC",
+                "SRR28679756::CAAGGCCTCTGCTTGC",
+                "SRR28679756::CCTTTCTTCTCCCTGA",
+                "SRR28679756::CTTTGCGCAATTGCTG",
+                "SRR28679756::CAAGTTGTCTCTGTCG",
+                "SRR28679756::CTCTAATTCTTATCTG",
+                "SRR28679756::CTTCTCTGTCTTCTCG",
+                "SRR28679756::GCATACATCCGCATCT",
+                "SRR28679756::GCTCCTACATCCGTGG",
+                "SRR28679756::TTTCCTCAGTCCTCCT",
+                "SRR28679756::CACACCTCAAACGTGG",
+                "SRR28679756::CACTCCACAAGTCATC",
+                "SRR28679756::CTGCTGTGTGATGTGG",
+                "SRR28679756::GCAGCCAGTCTTCTCG",
+                "SRR28679756::GTCATTTGTTTGTGTG",
+                "SRR28679756::TATGCCCCACTTCTGC",
+                "SRR28679756::TCCCGATGTCGAATCT",
+                "SRR28679756::TTTGCGCTCCTTTCTC",
+                "SRR28679756::ACTATCTGTTTCCACC",
+                "SRR28679756::ATCATCTTCCTTGGTC",
+                "SRR28679756::CCTTTCTTCTGGAGCC",
+                "SRR28679756::CTACATTTCTGCCAGG",
+                "SRR28679756::CTCCTAGTCCCTTGTG",
+                "SRR28679756::GAACGGAGTTATGTGC",
+                "SRR28679756::TCAATCTCATTCTTAC",
+                "SRR28679756::CATCCACCAGTCTTCC",
+                "SRR28679756::CCCTCCTGTAGCGCTC",
+                "SRR28679756::CGTTCTGTCTGGGCCA",
+                "SRR28679756::CTGCTGTGTTAGTGGG",
+                "SRR28679756::GTGCTTCTCCGTTGCT",
+                "SRR28679756::CCTCAGTCAAGGTTCT"
+            ]
+        ],
+        "timestamp": "2026-11-30T20:45:51.264861686",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.6"
+        }
+    },
+    "Should run without failures - with partial MAD filtering": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_filtered.h5ad:md5,8ac0ef521ec7b4422c210b770bad5fec"
+                    ]
+                ],
+                "multiqc_files": [
+                    
+                ],
+                "plots": [
+                    
+                ],
+                "versions": [
+                    "versions.yml:md5,1706c2552ea46e2b7f0b6f0bde2b5850"
+                ]
+            },
+            {
+                "n_obs": 384,
+                "n_vars": 3000,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample",
+                        "source_sample",
+                        "source_barcode",
+                        "is_selected_filtered_cell",
+                        "source_role",
+                        "synthetic_donor",
+                        "synthetic_condition",
+                        "synthetic_label",
+                        "original_total_counts",
+                        "original_n_genes_by_counts",
+                        "n_genes_by_counts",
+                        "log1p_n_genes_by_counts",
+                        "total_counts",
+                        "log1p_total_counts",
+                        "pct_counts_in_top_20_genes",
+                        "total_counts_mt",
+                        "log1p_total_counts_mt",
+                        "pct_counts_mt",
+                        "total_counts_ribo",
+                        "log1p_total_counts_ribo",
+                        "pct_counts_ribo",
+                        "total_counts_hb",
+                        "log1p_total_counts_hb",
+                        "pct_counts_hb",
+                        "n_counts",
+                        "n_genes"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "mt",
+                        "ribo",
+                        "hb",
+                        "n_cells_by_counts",
+                        "mean_counts",
+                        "log1p_mean_counts",
+                        "pct_dropout_by_counts",
+                        "total_counts",
+                        "log1p_total_counts",
+                        "n_counts",
+                        "n_cells"
+                    ]
+                },
+                "layers": [
+                    
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:38:12.829893884",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.6"
+        }
+    },
+    "Should run without failures - with QC histogram plots": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_filtered.h5ad:md5,cb1d561f513188d6b6f8b431d2503363"
+                    ]
+                ],
+                "multiqc_files": [
+                    "test_filtered_qc_histograms_mqc.json:md5,2963f230207f7fbb2ced85050b22978a"
+                ],
+                "plots": [
+                    "test_filtered_qc_histograms.png:md5,265b348f42f4d064e2affc2799c7ddd7"
+                ],
+                "versions": [
+                    "versions.yml:md5,be911e6fe0a4dcae8ccab9784636fa77"
+                ]
+            },
+            {
+                "n_obs": 355,
+                "n_vars": 263,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample",
+                        "source_sample",
+                        "source_barcode",
+                        "is_selected_filtered_cell",
+                        "source_role",
+                        "synthetic_donor",
+                        "synthetic_condition",
+                        "synthetic_label",
+                        "original_total_counts",
+                        "original_n_genes_by_counts",
+                        "n_genes_by_counts",
+                        "log1p_n_genes_by_counts",
+                        "total_counts",
+                        "log1p_total_counts",
+                        "pct_counts_in_top_20_genes",
+                        "total_counts_mt",
+                        "log1p_total_counts_mt",
+                        "pct_counts_mt",
+                        "total_counts_ribo",
+                        "log1p_total_counts_ribo",
+                        "pct_counts_ribo",
+                        "total_counts_hb",
+                        "log1p_total_counts_hb",
+                        "pct_counts_hb",
+                        "n_counts",
+                        "n_genes"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "mt",
+                        "ribo",
+                        "hb",
+                        "n_cells_by_counts",
+                        "mean_counts",
+                        "log1p_mean_counts",
+                        "pct_dropout_by_counts",
+                        "total_counts",
+                        "log1p_total_counts",
+                        "n_counts",
+                        "n_cells"
+                    ]
+                },
+                "layers": [
+                    
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:40:06.124126105",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.6"
+        }
+    },
+    "Should run without failures - with custom symbol column": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_filtered.h5ad:md5,f1d30751687b303704528763d254d63b"
+                    ]
+                ],
+                "multiqc_files": [
+                    
+                ],
+                "plots": [
+                    
+                ],
+                "versions": [
+                    "versions.yml:md5,1706c2552ea46e2b7f0b6f0bde2b5850"
+                ]
+            },
+            {
+                "n_obs": 384,
+                "n_vars": 288,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample",
+                        "source_sample",
+                        "source_barcode",
+                        "is_selected_filtered_cell",
+                        "source_role",
+                        "synthetic_donor",
+                        "synthetic_condition",
+                        "synthetic_label",
+                        "original_total_counts",
+                        "original_n_genes_by_counts",
+                        "n_genes_by_counts",
+                        "log1p_n_genes_by_counts",
+                        "total_counts",
+                        "log1p_total_counts",
+                        "pct_counts_in_top_20_genes",
+                        "total_counts_mt",
+                        "log1p_total_counts_mt",
+                        "pct_counts_mt",
+                        "total_counts_ribo",
+                        "log1p_total_counts_ribo",
+                        "pct_counts_ribo",
+                        "total_counts_hb",
+                        "log1p_total_counts_hb",
+                        "pct_counts_hb",
+                        "n_counts",
+                        "n_genes"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "mt",
+                        "ribo",
+                        "hb",
+                        "n_cells_by_counts",
+                        "mean_counts",
+                        "log1p_mean_counts",
+                        "pct_dropout_by_counts",
+                        "total_counts",
+                        "log1p_total_counts",
+                        "n_counts",
+                        "n_cells"
+                    ]
+                },
+                "layers": [
+                    
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:35:12.9203461",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.6"
+        }
+    },
+    "Should run without failures - stub": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_filtered.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "multiqc_files": [
+                    "test_filtered_qc_histograms_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "plots": [
+                    "test_filtered_qc_histograms.png:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "versions": [
+                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:40:33.651468142",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.6"
+        }
+    },
+    "Should run without failures": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_filtered.h5ad:md5,f1d30751687b303704528763d254d63b"
+                    ]
+                ],
+                "multiqc_files": [
+                    
+                ],
+                "plots": [
+                    
+                ],
+                "versions": [
+                    "versions.yml:md5,1706c2552ea46e2b7f0b6f0bde2b5850"
+                ]
+            },
+            {
+                "n_obs": 384,
+                "n_vars": 288,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample",
+                        "source_sample",
+                        "source_barcode",
+                        "is_selected_filtered_cell",
+                        "source_role",
+                        "synthetic_donor",
+                        "synthetic_condition",
+                        "synthetic_label",
+                        "original_total_counts",
+                        "original_n_genes_by_counts",
+                        "n_genes_by_counts",
+                        "log1p_n_genes_by_counts",
+                        "total_counts",
+                        "log1p_total_counts",
+                        "pct_counts_in_top_20_genes",
+                        "total_counts_mt",
+                        "log1p_total_counts_mt",
+                        "pct_counts_mt",
+                        "total_counts_ribo",
+                        "log1p_total_counts_ribo",
+                        "pct_counts_ribo",
+                        "total_counts_hb",
+                        "log1p_total_counts_hb",
+                        "pct_counts_hb",
+                        "n_counts",
+                        "n_genes"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "mt",
+                        "ribo",
+                        "hb",
+                        "n_cells_by_counts",
+                        "mean_counts",
+                        "log1p_mean_counts",
+                        "pct_dropout_by_counts",
+                        "total_counts",
+                        "log1p_total_counts",
+                        "n_counts",
+                        "n_cells"
+                    ]
+                },
+                "layers": [
+                    
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:34:19.588236598",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.6"
+        }
+    },
+    "Should run without failures - with custom mito genes": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_filtered.h5ad:md5,f1d30751687b303704528763d254d63b"
+                    ]
+                ],
+                "multiqc_files": [
+                    
+                ],
+                "plots": [
+                    
+                ],
+                "versions": [
+                    "versions.yml:md5,1706c2552ea46e2b7f0b6f0bde2b5850"
+                ]
+            },
+            {
+                "n_obs": 384,
+                "n_vars": 288,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample",
+                        "source_sample",
+                        "source_barcode",
+                        "is_selected_filtered_cell",
+                        "source_role",
+                        "synthetic_donor",
+                        "synthetic_condition",
+                        "synthetic_label",
+                        "original_total_counts",
+                        "original_n_genes_by_counts",
+                        "n_genes_by_counts",
+                        "log1p_n_genes_by_counts",
+                        "total_counts",
+                        "log1p_total_counts",
+                        "pct_counts_in_top_20_genes",
+                        "total_counts_mt",
+                        "log1p_total_counts_mt",
+                        "pct_counts_mt",
+                        "total_counts_ribo",
+                        "log1p_total_counts_ribo",
+                        "pct_counts_ribo",
+                        "total_counts_hb",
+                        "log1p_total_counts_hb",
+                        "pct_counts_hb",
+                        "n_counts",
+                        "n_genes"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "mt",
+                        "ribo",
+                        "hb",
+                        "n_cells_by_counts",
+                        "mean_counts",
+                        "log1p_mean_counts",
+                        "pct_dropout_by_counts",
+                        "total_counts",
+                        "log1p_total_counts",
+                        "n_counts",
+                        "n_cells"
+                    ]
+                },
+                "layers": [
+                    
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:37:14.560992672",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.6"
+        }
+    }
+}

@@ -8,7 +8,7 @@ process ADATA_UNIFY {
         : 'community.wave.seqera.io/library/anndata_python_pyyaml:f7811e63d92e9821'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/*')
     val batch_col
     val label_col
     val condition_col

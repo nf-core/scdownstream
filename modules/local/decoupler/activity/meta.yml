@@ -12,6 +12,7 @@ tools:
       documentation: "https://decoupler.readthedocs.io/"
       tool_dev_url: "https://github.com/saezlab/decoupler-py"
       licence: ["GPL-3.0"]
+      identifier: ""
 
 input:
   - - meta:
@@ -21,10 +22,13 @@ input:
         type: file
         description: Pseudobulk AnnData with raw counts in X, as written by DECOUPLER_PSEUDOBULK
         pattern: "*.{h5ad}"
+        ontologies: []
   - networks:
       type: file
       description: Networks from DECOUPLER_NETWORK; the file stem names the resource
       pattern: "*.tsv"
+      ontologies:
+        - edam: http://edamontology.org/format_3475 # TSV
   - method:
       type: string
       description: decoupler method name, for example `ulm`, `mlm`, `viper` or `aucell`
@@ -37,31 +41,48 @@ output:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "${prefix}_*_scores.parquet":
+      - ${prefix}_*_scores.parquet:
           type: file
-          description: Long table of scores and adjusted p-values per pseudobulk sample and source, one file per network
+          description: Optional long table of scores and adjusted p-values per pseudobulk sample and source, one file
+            per network
           pattern: "*_scores.parquet"
+          ontologies: []
   uns:
-    - "${prefix}_decoupler_activity.pkl":
+    - ${prefix}_decoupler_activity.pkl:
         type: file
         description: Pickled dict of score tables keyed by network, stored in `uns`
         pattern: "*_decoupler_activity.pkl"
+        ontologies: []
   plots:
-    - "*_activity.png":
+    - ${prefix}_*_activity.png:
         type: file
-        description: Heatmap of mean scores per cell type and condition
+        description: Optional heatmap of mean scores per cell type and condition
         pattern: "*_activity.png"
+        ontologies: []
   multiqc_files:
-    - "*_mqc.json":
+    - ${prefix}_*_activity_mqc.json:
         type: file
-        description: MultiQC custom content with the embedded heatmap
+        description: Optional multiQC custom content with the embedded heatmap
         pattern: "*_mqc.json"
+        ontologies:
+          - edam: http://edamontology.org/format_3464 # JSON
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

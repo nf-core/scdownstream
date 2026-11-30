@@ -1,11 +1,16 @@
 nextflow_process {
 
     name "Test Process CUSTOM_AGGREGATE_PER_CELL_ANNOTATIONS"
-    script "modules/local/custom/aggregate_per_cell_annotations/main.nf"
+    script "../main.nf"
     process "CUSTOM_AGGREGATE_PER_CELL_ANNOTATIONS"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "custom"
+    tag "custom/aggregate_per_cell_annotations"
+    tag "adata"
+    tag "adata/extend"
 
     test("Should distinguish named subsets and preserve global annotation names") {
 
@@ -68,7 +73,9 @@ nextflow_process {
                 def h5ad = process.out.h5ad.find { it[0].id == meta.id }[1]
                 assert rows.collect { it.__index__ } == anndata(h5ad).obs.index.values.toList()
             }
-            assert snapshot(names).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "obs"]), names).match() }
+            )
         }
 
     }
@@ -126,7 +133,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

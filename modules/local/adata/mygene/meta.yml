@@ -12,12 +12,14 @@ tools:
       documentation: "https://docs.mygene.info/en/latest/"
       tool_dev_url: "https://github.com/biothings/mygene.py"
       licence: ["BSD-3-Clause"]
+      identifier: ""
   - "anndata":
       description: "Annotated data matrices in Python"
       homepage: "https://anndata.readthedocs.io"
       documentation: "https://anndata.readthedocs.io"
       tool_dev_url: "https://github.com/scverse/anndata"
       licence: ["BSD-3-Clause"]
+      identifier: ""
 
 input:
   - - meta:
@@ -57,8 +59,15 @@ output:
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: http://edamontology.org/format_3750
-
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

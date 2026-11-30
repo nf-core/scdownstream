@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process SCANPY_PAGA"
-    script "modules/local/scanpy/paga/main.nf"
+    script "../main.nf"
     process "SCANPY_PAGA"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "scanpy"
+    tag "scanpy/paga"
 
     test("Should run without failures") {
 
@@ -32,11 +35,9 @@ nextflow_process {
             with(adata) {
                 assert "paga" in uns
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
 
     }
@@ -62,7 +63,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

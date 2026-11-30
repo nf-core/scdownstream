@@ -1,12 +1,17 @@
 nextflow_process {
 
     name "Test Scanorama batch validation"
-    script "modules/local/scanorama/integrate/main.nf"
+    script "../main.nf"
     process "SCANORAMA_INTEGRATE"
 
     tag "modules"
     tag "modules_local"
     tag "fragment_embeddings"
+    tag "modules_nfcore"
+    tag "scanorama"
+    tag "scanorama/integrate"
+    tag "adata"
+    tag "adata/extend"
 
     test("Should reject a missing batch column before integration") {
         when {

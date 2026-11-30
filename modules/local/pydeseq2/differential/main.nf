@@ -21,6 +21,7 @@ process PYDESEQ2_DIFFERENTIAL {
 
     script:
     prefix = task.ext.prefix ?: "${meta.id}"
+    encoded_design = java.util.Base64.getEncoder().encodeToString((design_formula ?: '').toString().getBytes('UTF-8'))
     template('differential.py')
 
     stub:

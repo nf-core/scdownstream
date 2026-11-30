@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process SCANPY_PLOTQC"
-    script "modules/local/scanpy/plotqc/main.nf"
+    script "../main.nf"
     process "SCANPY_PLOTQC"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "scanpy"
+    tag "scanpy/plotqc"
 
     test("Should run without failures") {
 
@@ -29,10 +32,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }
@@ -62,7 +64,9 @@ nextflow_process {
         then {
             assert process.success
 
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

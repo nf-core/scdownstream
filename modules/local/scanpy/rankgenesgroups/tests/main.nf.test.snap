@@ -1,12 +1,92 @@
 {
+    "Should rank already logged expression without another log1p": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "logged_output"
+                        },
+                        "logged_output_characteristic_genes.h5ad"
+                    ]
+                ],
+                "markers": [
+                    "logged_output_characteristic_genes_markers.csv:md5,8b278d258a0871ed5b3ca82b2be34277"
+                ],
+                "multiqc_files": [
+                    [
+                        "logged_output_characteristic_genes_dotplot_mqc.json",
+                        "logged_output_characteristic_genes_mqc.json"
+                    ]
+                ],
+                "plots": [
+                    [
+                        "logged_output_characteristic_genes.png",
+                        "logged_output_characteristic_genes_dotplot.png"
+                    ]
+                ],
+                "results": [
+                    [
+                        {
+                            "id": "logged_output"
+                        },
+                        "logged_output_characteristic_genes_results.parquet:md5,3e08adc18596ebade2435797f414a219"
+                    ]
+                ],
+                "uns": [
+                    "logged_output_characteristic_genes.pkl"
+                ],
+                "versions": [
+                    "versions.yml:md5,daf89864f05bbc64253027c062fa01f7"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:51:51.061432505",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
     "Should preserve rank and marker outputs with logreg missing statistics": {
         "content": [
             {
-                "SCANPY_RANKGENESGROUPS": {
-                    "pandas": "2.3.3",
-                    "python": "3.13.12",
-                    "scanpy": "1.13.0"
-                }
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_characteristic_genes.h5ad"
+                    ]
+                ],
+                "markers": [
+                    "test_characteristic_genes_markers.csv:md5,e832c6fc51c50113e140d66fb3f3f895"
+                ],
+                "multiqc_files": [
+                    [
+                        "test_characteristic_genes_dotplot_mqc.json",
+                        "test_characteristic_genes_mqc.json"
+                    ]
+                ],
+                "plots": [
+                    [
+                        "test_characteristic_genes.png",
+                        "test_characteristic_genes_dotplot.png"
+                    ]
+                ],
+                "results": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_characteristic_genes_results.parquet:md5,df5d4d216686406b4f81efaf453cef6e"
+                    ]
+                ],
+                "uns": [
+                    "test_characteristic_genes.pkl"
+                ],
+                "versions": [
+                    "versions.yml:md5,daf89864f05bbc64253027c062fa01f7"
+                ]
             },
             {
                 "n_obs": 384,
@@ -62,52 +142,15 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-23T12:57:25.033754771",
+        "timestamp": "2026-11-30T20:50:33.188788505",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_characteristic_genes.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    "test_characteristic_genes.pkl:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "2": [
-                    [
-                        "test_characteristic_genes.png:md5,d41d8cd98f00b204e9800998ecf8427e",
-                        "test_characteristic_genes_dotplot.png:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "3": [
-                    
-                ],
-                "4": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_characteristic_genes_results.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "5": [
-                    [
-                        "test_characteristic_genes_dotplot_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
-                        "test_characteristic_genes_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "6": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "h5ad": [
                     [
                         {
@@ -117,7 +160,7 @@
                     ]
                 ],
                 "markers": [
-                    
+                    "test_characteristic_genes_markers.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "multiqc_files": [
                     [
@@ -147,36 +190,84 @@
                 ]
             }
         ],
-        "timestamp": "2026-09-10T15:37:45.86838868",
+        "timestamp": "2026-11-30T20:52:54.147982126",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run with label subsetting": {
         "content": [
             {
-                "SCANPY_RANKGENESGROUPS": {
-                    "pandas": "2.3.3",
-                    "python": "3.13.12",
-                    "scanpy": "1.13.0"
-                }
+                "h5ad": [
+                    
+                ],
+                "markers": [
+                    
+                ],
+                "multiqc_files": [
+                    
+                ],
+                "plots": [
+                    
+                ],
+                "results": [
+                    
+                ],
+                "uns": [
+                    
+                ],
+                "versions": [
+                    "versions.yml:md5,daf89864f05bbc64253027c062fa01f7"
+                ]
             }
         ],
-        "timestamp": "2026-11-23T13:00:44.66161229",
+        "timestamp": "2026-11-30T20:55:00.480160848",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures": {
         "content": [
             {
-                "SCANPY_RANKGENESGROUPS": {
-                    "pandas": "2.3.3",
-                    "python": "3.13.12",
-                    "scanpy": "1.13.0"
-                }
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_characteristic_genes.h5ad"
+                    ]
+                ],
+                "markers": [
+                    "test_characteristic_genes_markers.csv:md5,8b278d258a0871ed5b3ca82b2be34277"
+                ],
+                "multiqc_files": [
+                    [
+                        "test_characteristic_genes_dotplot_mqc.json",
+                        "test_characteristic_genes_mqc.json"
+                    ]
+                ],
+                "plots": [
+                    [
+                        "test_characteristic_genes.png",
+                        "test_characteristic_genes_dotplot.png"
+                    ]
+                ],
+                "results": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_characteristic_genes_results.parquet:md5,3e08adc18596ebade2435797f414a219"
+                    ]
+                ],
+                "uns": [
+                    "test_characteristic_genes.pkl"
+                ],
+                "versions": [
+                    "versions.yml:md5,daf89864f05bbc64253027c062fa01f7"
+                ]
             },
             {
                 "n_obs": 384,
@@ -232,20 +323,52 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-23T12:56:33.594387465",
+        "timestamp": "2026-11-30T20:49:46.1568532",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run with condition subsetting": {
         "content": [
             {
-                "SCANPY_RANKGENESGROUPS": {
-                    "pandas": "2.3.3",
-                    "python": "3.13.12",
-                    "scanpy": "1.13.0"
-                }
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_characteristic_genes.h5ad"
+                    ]
+                ],
+                "markers": [
+                    "test_characteristic_genes_markers.csv:md5,dc36b9b5b2050d238618cdde79c99be8"
+                ],
+                "multiqc_files": [
+                    [
+                        "test_characteristic_genes_dotplot_mqc.json",
+                        "test_characteristic_genes_mqc.json"
+                    ]
+                ],
+                "plots": [
+                    [
+                        "test_characteristic_genes.png",
+                        "test_characteristic_genes_dotplot.png"
+                    ]
+                ],
+                "results": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_characteristic_genes_results.parquet:md5,5becf50d8818a967357841ff8270c61b"
+                    ]
+                ],
+                "uns": [
+                    "test_characteristic_genes.pkl"
+                ],
+                "versions": [
+                    "versions.yml:md5,daf89864f05bbc64253027c062fa01f7"
+                ]
             },
             {
                 "n_obs": 383,
@@ -302,10 +425,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-23T13:00:03.689305544",
+        "timestamp": "2026-11-30T20:53:57.759474189",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

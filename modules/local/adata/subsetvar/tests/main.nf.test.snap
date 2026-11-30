@@ -2,11 +2,17 @@
     "Should subset by intersection column": {
         "content": [
             {
-                "ADATA_SUBSETVAR": {
-                    "anndata": "0.13.4",
-                    "numpy": "2.5.5",
-                    "python": "3.13.12"
-                }
+                "h5ad": [
+                    [
+                        {
+                            "id": "combined"
+                        },
+                        "combined.h5ad"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,c8fdc324732f07eae131bdcdabe055b4"
+                ]
             },
             {
                 "n_obs": 768,
@@ -60,26 +66,15 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-26T09:31:02.321869984",
+        "timestamp": "2026-11-30T20:34:38.972979361",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "combined"
-                        },
-                        "combined.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "h5ad": [
                     [
                         {
@@ -93,10 +88,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-07-14T14:54:55.156042",
+        "timestamp": "2026-11-30T20:38:16.720405944",
         "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.04.4"
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
         }
     }
 }

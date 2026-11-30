@@ -20,6 +20,7 @@ process DECOUPLER_NETWORK {
 
     script:
     prefix = task.ext.prefix ?: "${meta.id}"
+    args = task.ext.args ?: ''
     template('network.py')
 
     stub:

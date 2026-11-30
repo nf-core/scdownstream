@@ -9,13 +9,13 @@ process CELLTYPES_SINGLER {
 
     input:
     tuple val(meta), path(h5ad), val(symbol_col), val(counts_layer)
-    tuple val(meta2), val(names), val(labels), path(references)
+    tuple val(meta2), val(names), val(labels), path(references, arity: '1..*', stageAs: 'input/reference??/*')
 
     output:
-    tuple val(meta), path("*_predictions.parquet"), emit: obs
-    tuple val(meta), path("*_annotation_columns.csv"), emit: annotation_columns
-    tuple val(meta), path("*_distribution.pdf"), emit: distribution
-    tuple val(meta), path("*_heatmap.pdf"), emit: heatmap
+    tuple val(meta), path("${prefix}_predictions.parquet"), emit: obs
+    tuple val(meta), path("${prefix}_annotation_columns.csv"), emit: annotation_columns
+    tuple val(meta), path("${prefix}_*_distribution.pdf"), emit: distribution
+    tuple val(meta), path("${prefix}_*_heatmap.pdf"), emit: heatmap
     path "versions.yml", emit: versions, topic: versions
 
     when:
@@ -28,9 +28,9 @@ process CELLTYPES_SINGLER {
 
     stub:
     prefix = task.ext.prefix ?: "${meta.id}"
+    def plots = names.collect { name -> "touch \"${prefix}_${name}_distribution.pdf\" \"${prefix}_${name}_heatmap.pdf\"" }.join('\n')
     """
-    touch ${prefix}_distribution.pdf
-    touch ${prefix}_heatmap.pdf
+    ${plots}
     touch ${prefix}_predictions.parquet
     echo "obs_column,aggregatable" > ${prefix}_annotation_columns.csv
     touch versions.yml

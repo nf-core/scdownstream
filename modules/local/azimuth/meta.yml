@@ -1,4 +1,4 @@
-name: "azimuth"
+name: "celltypes_azimuth"
 description: Annotate cell types in an AnnData object using the Pan-human Azimuth neural network
 keywords:
   - cell-type
@@ -7,7 +7,9 @@ keywords:
   - scrnaseq
 tools:
   - "panhumanpy":
-      description: "Automated hierarchical cell type annotation of human scRNA-seq data with the Pan-human Azimuth neural network"
+      description:
+        "Automated hierarchical cell type annotation of human scRNA-seq data with the Pan-human Azimuth neural
+        network"
       homepage: "https://github.com/satijalab/panhumanpy"
       documentation: "https://github.com/satijalab/panhumanpy"
       tool_dev_url: "https://github.com/satijalab/panhumanpy"
@@ -40,7 +42,7 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "${prefix}.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: AnnData object with Pan-human Azimuth annotations and embedding
           pattern: "*.h5ad"
@@ -52,40 +54,49 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "${prefix}.parquet":
+      - ${prefix}.parquet:
           type: file
           description: Parquet Pan-human Azimuth annotations with explicit __index__ cell identifiers
           pattern: "*.parquet"
+          ontologies: []
   obsm:
     - - meta:
           type: map
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "X_azimuth.parquet":
+      - X_azimuth.parquet:
           type: file
           description: Parquet Pan-human Azimuth embedding with explicit __index__ cell identifiers
           pattern: "X_azimuth.parquet"
+          ontologies: []
   annotation_columns:
     - - meta:
           type: map
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*_annotation_columns.csv":
+      - ${prefix}_annotation_columns.csv:
           type: file
           description: CSV listing annotation columns and whether they are aggregatable
-          pattern: "*_annotation_columns.csv"
+          pattern: "${prefix}_annotation_columns.csv"
           ontologies:
-            - edam: "http://edamontology.org/format_3752"
+            - edam: "http://edamontology.org/format_3752" # CSV
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: http://edamontology.org/format_3750
-
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

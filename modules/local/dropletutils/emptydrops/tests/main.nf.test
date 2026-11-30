@@ -1,13 +1,14 @@
 nextflow_process {
 
     name "Test Process DROPLETUTILS_EMPTYDROPS"
-    script "modules/local/dropletutils/emptydrops/main.nf"
+    script "../main.nf"
     process "DROPLETUTILS_EMPTYDROPS"
 
     tag "modules"
     tag "modules_local"
     tag "dropletutils"
     tag "dropletutils/emptydrops"
+    tag "modules_nfcore"
 
     test("Should call cells from an unfiltered matrix") {
 
@@ -33,12 +34,9 @@ nextflow_process {
             def results = path(process.out.results[0][1]).readLines()
             assert path(process.out.barcodes[0][1]).readLines().size() > 0
             assert results[0] == '"barcode","Total","LogProb","PValue","Limited","FDR"'
-            assert snapshot(
-                process.out.barcodes,
-                file(process.out.results[0][1]).name,
-                results.size(),
-                path(process.out.versions[0]).yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), process.out.barcodes, file(process.out.results[0][1]).name, results.size()).match() }
+            )
         }
 
     }
@@ -66,7 +64,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

@@ -12,6 +12,7 @@ tools:
       documentation: "https://github.com/cytetype/cytetype"
       tool_dev_url: "https://github.com/cytetype/cytetype"
       licence: ["MIT"]
+      identifier: ""
 
 input:
   - - meta:
@@ -51,25 +52,33 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: AnnData object with CyteType annotations
           pattern: "*.h5ad"
           ontologies:
             - edam: "http://edamontology.org/format_3590"
   obs:
-    - "*.parquet":
+    - ${prefix}.parquet:
         type: file
         description: Parquet observation annotations from CyteType with an explicit __index__ column
         pattern: "*.parquet"
+        ontologies: []
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: http://edamontology.org/format_3750
-
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

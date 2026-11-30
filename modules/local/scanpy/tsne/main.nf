@@ -8,7 +8,7 @@ process SCANPY_TSNE {
         : 'community.wave.seqera.io/library/leidenalg_pyarrow_python-igraph_python_pruned:8631c4d5e6493952'}"
 
     input:
-    tuple val(meta), path(h5ad, arity: 1)
+    tuple val(meta), path(h5ad, stageAs: 'input/*', arity: 1)
     val representation
 
     output:
