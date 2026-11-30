@@ -1,58 +1,5 @@
 {
-    "scdownsteam - h5ad": {
-        "content": [
-            {
-                "n_obs": 7373,
-                "n_vars": 9887,
-                "obs": {
-                    "index": "_index",
-                    "columns": [
-                        "sample",
-                        "doublet",
-                        "doublet_score"
-                    ]
-                },
-                "var": {
-                    "index": "_index",
-                    "columns": [
-                        
-                    ]
-                },
-                "layers": [
-                    
-                ],
-                "obsm": [
-                    
-                ],
-                "varm": [
-                    
-                ],
-                "obsp": [
-                    
-                ],
-                "varp": [
-                    
-                ],
-                "uns": [
-                    
-                ]
-            },
-            {
-                "DOUBLETDETECTION": {
-                    "anndata": "0.11.4",
-                    "doubletdetection": "4.3.0.post1",
-                    "pyarrow": "21.0.0",
-                    "python": "3.13.3"
-                }
-            }
-        ],
-        "timestamp": "2026-11-15T15:47:50.155894301",
-        "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
-        }
-    },
-    "scdownstream - h5ad - stub": {
+    "homo sapiens - h5ad - stub": {
         "content": [
             {
                 "h5ad": [
@@ -60,7 +7,7 @@
                         {
                             "id": "test"
                         },
-                        "test_doubletdetection.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "test.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "predictions": [
@@ -68,7 +15,7 @@
                         {
                             "id": "test"
                         },
-                        "test_doubletdetection.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "test.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "scores": [
@@ -76,26 +23,65 @@
                         {
                             "id": "test"
                         },
-                        "test_doubletdetection.scores.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "test.scores.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,119ce850e469029acb5cf3be436db92e"
+                    "versions.yml:md5,7c8ddc03c77eecd1849916dbbc7ee8f6"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T14:50:44.064707576",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
+        }
+    },
+    "homo sapiens - h5ad - doublet calls and scores": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad"
+                    ]
+                ],
+                "predictions": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.parquet"
+                    ]
+                ],
+                "scores": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.scores.parquet"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,22895ce8efc851808942e988aaa2632b"
                 ]
             },
             {
-                "DOUBLETDETECTION": {
-                    "python": "3.13.3",
-                    "anndata": "0.11.4",
-                    "doubletdetection": "4.3.0.post1",
-                    "pyarrow": "21.0.0"
-                }
-            }
+                "__index__": "String",
+                "test": "Boolean"
+            },
+            {
+                "__index__": "String",
+                "doubletdetection_score": "Double"
+            },
+            7373
         ],
-        "timestamp": "2026-11-15T22:50:41.43575713",
+        "timestamp": "2026-11-30T15:17:57.948605641",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.0"
         }
     }
 }

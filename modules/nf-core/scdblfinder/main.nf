@@ -14,31 +14,37 @@ process SCDBLFINDER {
     tuple val(meta), path(h5ad)
 
     output:
-    tuple val(meta), path("${prefix}.h5ad"), emit: h5ad
+    tuple val(meta), path("${prefix}.h5ad")               , emit: h5ad
     tuple val(meta), path("${prefix}.predictions.parquet"), emit: predictions
-    tuple val(meta), path("${prefix}.scores.parquet"), emit: scores
-    path "versions.yml", emit: versions_scdblfinder, topic: versions
+    tuple val(meta), path("${prefix}.scores.parquet")     , emit: scores
+    path "versions.yml"                                   , emit: versions_scdblfinder, topic: versions
 
     when:
     task.ext.when == null || task.ext.when
 
     script:
-    args = task.ext.args ?: ''
+    args   = task.ext.args ?: ''
     prefix = task.ext.prefix ?: "${meta.id}_scdblfinder"
-    if ("${h5ad}" == "${prefix}.h5ad") {
-        error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
+    if (prefix == '__index__') {
+        error("Output prefix '__index__' is reserved for cell identifiers")
+    }
+    if (h5ad.name == "${prefix}.h5ad") {
+        error("Input and output names are the same, set task.ext.prefix to a different name.")
     }
     template('scdblfinder.R')
 
     stub:
     prefix = task.ext.prefix ?: "${meta.id}_scdblfinder"
-    if ("${h5ad}" == "${prefix}.h5ad") {
-        error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
+    if (prefix == '__index__') {
+        error("Output prefix '__index__' is reserved for cell identifiers")
+    }
+    if (h5ad.name == "${prefix}.h5ad") {
+        error("Input and output names are the same, set task.ext.prefix to a different name.")
     }
     """
-    touch ${prefix}.h5ad
-    touch ${prefix}.predictions.parquet
-    touch ${prefix}.scores.parquet
+    touch "${prefix}.h5ad"
+    touch "${prefix}.predictions.parquet"
+    touch "${prefix}.scores.parquet"
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
@@ -49,6 +55,8 @@ process SCDBLFINDER {
         biocparallel: \$(Rscript -e "suppressMessages(library(BiocParallel)); cat(as.character(packageVersion('BiocParallel')))")
         rhdf5: \$(Rscript -e "cat(as.character(packageVersion('rhdf5')))")
         arrow: \$(Rscript -e "cat(as.character(packageVersion('arrow')))")
+        tidyverse: \$(Rscript -e "cat(as.character(packageVersion('tidyverse')))")
+        xgboost: \$(Rscript -e "cat(as.character(packageVersion('xgboost')))")
     END_VERSIONS
     """
 }

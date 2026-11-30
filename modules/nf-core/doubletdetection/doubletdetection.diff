@@ -1,22 +1,20 @@
 Changes in component 'nf-core/doubletdetection'
-Changes in 'doubletdetection/environment.yml':
---- modules/nf-core/doubletdetection/environment.yml
-+++ modules/nf-core/doubletdetection/environment.yml
-@@ -3,8 +3,10 @@
-   - bioconda
- 
- dependencies:
-+  - conda-forge::pyarrow=21.0.0
-   - conda-forge::anndata=0.11.4
-   - conda-forge::pip=25.0.1
-+  - conda-forge::pyarrow=21.0.0
-   - conda-forge::python=3.13.3
-   - conda-forge::pyyaml=6.0.2
-   - pip:
-
 Changes in 'doubletdetection/meta.yml':
 --- modules/nf-core/doubletdetection/meta.yml
 +++ modules/nf-core/doubletdetection/meta.yml
+@@ -30,10 +30,10 @@
+           description: |
+             Groovy Map containing sample information
+             e.g. `[ id:'sample1', single_end:false ]`
+-      - "*.h5ad":
++      - "${prefix}.h5ad":
+           type: file
+           description: H5AD anndata object
+-          pattern: "*.h5ad"
++          pattern: "${prefix}.h5ad"
+           ontologies: []
+   predictions:
+     - - meta:
 @@ -41,10 +41,21 @@
            description: |
              Groovy Map containing sample information
@@ -74,7 +72,7 @@ Changes in 'doubletdetection/meta.yml':
 Changes in 'doubletdetection/main.nf':
 --- modules/nf-core/doubletdetection/main.nf
 +++ modules/nf-core/doubletdetection/main.nf
-@@ -4,16 +4,17 @@
+@@ -7,35 +7,51 @@
  
      conda "${moduleDir}/environment.yml"
      container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
@@ -87,22 +85,41 @@ Changes in 'doubletdetection/main.nf':
      tuple val(meta), path(h5ad)
  
      output:
-     tuple val(meta), path("*.h5ad"), emit: h5ad
+-    tuple val(meta), path("*.h5ad"), emit: h5ad
 -    tuple val(meta), path("*.pkl") , emit: predictions
 -    path "versions.yml"            , emit: versions, topic: versions
-+    tuple val(meta), path("${prefix}.parquet"), emit: predictions
++    tuple val(meta), path("${prefix}.h5ad")          , emit: h5ad
++    tuple val(meta), path("${prefix}.parquet")       , emit: predictions
 +    tuple val(meta), path("${prefix}.scores.parquet"), emit: scores
-+    path "versions.yml", emit: versions, topic: versions
++    path "versions.yml"                              , emit: versions, topic: versions
  
      when:
      task.ext.when == null || task.ext.when
-@@ -26,13 +27,15 @@
+ 
+     script:
      prefix = task.ext.prefix ?: "${meta.id}"
++    if (prefix == '__index__') {
++        error("Output prefix '__index__' is reserved for cell identifiers")
++    }
++    if ("${prefix}.h5ad" == h5ad.name) {
++        error("Output name matches an input file. Set task.ext.prefix to a different name.")
++    }
+     template('doubletdetection.py')
+ 
+     stub:
+     prefix = task.ext.prefix ?: "${meta.id}"
++    if (prefix == '__index__') {
++        error("Output prefix '__index__' is reserved for cell identifiers")
++    }
++    if ("${prefix}.h5ad" == h5ad.name) {
++        error("Output name matches an input file. Set task.ext.prefix to a different name.")
++    }
      """
-     touch ${prefix}.h5ad
+-    touch ${prefix}.h5ad
 -    touch ${prefix}.pkl
-+    touch ${prefix}.parquet
-+    touch ${prefix}.scores.parquet
++    touch "${prefix}.h5ad"
++    touch "${prefix}.parquet"
++    touch "${prefix}.scores.parquet"
  
      cat <<-END_VERSIONS > versions.yml
      ${task.process}:
@@ -110,178 +127,31 @@ Changes in 'doubletdetection/main.nf':
          anndata: \$(python3 -c 'import anndata as ad; print(ad.__version__)')
          doubletdetection: \$(python3 -c 'import doubletdetection as dt; print(dt.__version__)')
 +        pyarrow: \$(python3 -c 'import pyarrow; print(pyarrow.__version__)')
++        pyyaml: \$(python3 -c 'from importlib.metadata import version; print(version("PyYAML"))')
      END_VERSIONS
      """
  }
 
-Changes in 'doubletdetection/tests/main.nf.test.snap':
---- modules/nf-core/doubletdetection/tests/main.nf.test.snap
-+++ modules/nf-core/doubletdetection/tests/main.nf.test.snap
-@@ -1,20 +1,55 @@
- {
-     "scdownsteam - h5ad": {
-         "content": [
--            3262106,
--            148146,
-+            {
-+                "n_obs": 7373,
-+                "n_vars": 9887,
-+                "obs": {
-+                    "index": "_index",
-+                    "columns": [
-+                        "sample",
-+                        "doublet",
-+                        "doublet_score"
-+                    ]
-+                },
-+                "var": {
-+                    "index": "_index",
-+                    "columns": [
-+                        
-+                    ]
-+                },
-+                "layers": [
-+                    
-+                ],
-+                "obsm": [
-+                    
-+                ],
-+                "varm": [
-+                    
-+                ],
-+                "obsp": [
-+                    
-+                ],
-+                "varp": [
-+                    
-+                ],
-+                "uns": [
-+                    
-+                ]
-+            },
-             {
-                 "DOUBLETDETECTION": {
-                     "anndata": "0.11.4",
-                     "doubletdetection": "4.3.0.post1",
-+                    "pyarrow": "21.0.0",
-                     "python": "3.13.3"
-                 }
-             }
-         ],
--        "timestamp": "2026-04-23T17:14:06.033746024",
-+        "timestamp": "2026-11-15T15:47:50.155894301",
-         "meta": {
--            "nf-test": "0.9.5",
--            "nextflow": "26.03.2"
-+            "nf-test": "0.9.4",
-+            "nextflow": "26.04.6"
-         }
-     },
-     "scdownstream - h5ad - stub": {
-@@ -25,7 +60,7 @@
-                         {
-                             "id": "test"
-                         },
--                        "test.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-+                        "test_doubletdetection.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                     ]
-                 ],
-                 "predictions": [
-@@ -33,25 +68,34 @@
-                         {
-                             "id": "test"
-                         },
--                        "test.pkl:md5,d41d8cd98f00b204e9800998ecf8427e"
-+                        "test_doubletdetection.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
-+                    ]
-+                ],
-+                "scores": [
-+                    [
-+                        {
-+                            "id": "test"
-+                        },
-+                        "test_doubletdetection.scores.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
-                     ]
-                 ],
-                 "versions": [
--                    "versions.yml:md5,3ed20fc4bca7372f427cb84f3e689992"
-+                    "versions.yml:md5,119ce850e469029acb5cf3be436db92e"
-                 ]
-             },
-             {
-                 "DOUBLETDETECTION": {
-                     "python": "3.13.3",
-                     "anndata": "0.11.4",
--                    "doubletdetection": null
-+                    "doubletdetection": "4.3.0.post1",
-+                    "pyarrow": "21.0.0"
-                 }
-             }
-         ],
--        "timestamp": "2026-04-23T17:14:23.856426678",
-+        "timestamp": "2026-11-15T22:50:41.43575713",
-         "meta": {
--            "nf-test": "0.9.5",
--            "nextflow": "26.03.2"
-+            "nf-test": "0.9.4",
-+            "nextflow": "26.04.6"
-         }
-     }
- }
-Changes in 'doubletdetection/tests/main.nf.test':
---- modules/nf-core/doubletdetection/tests/main.nf.test
-+++ modules/nf-core/doubletdetection/tests/main.nf.test
-@@ -24,15 +24,36 @@
-             assertAll(
-                 { assert process.success },
- 
--                // Only check if output exists and has constant size,
--                // as phenotype supports no random seeding:
-+                // PhenoGraph does not support random seeding:
-                 // https://github.com/jacoblevine/PhenoGraph/issues/16
-                 { assert path(process.out.h5ad.get(0).get(1)).exists() },
-                 { assert path(process.out.predictions.get(0).get(1)).exists() },
-+                {
-+                    assert file(process.out.predictions[0][1]).name == 'test_doubletdetection.parquet'
-+                    def predictions = path(process.out.predictions[0][1]).parquet
-+                    assert predictions.columnNames == ['__index__', 'test_doubletdetection']
-+                    assert predictions.schemaDetails.fields.find { it.name == 'test_doubletdetection' }.physicalType == 'BOOLEAN'
-+                    assert predictions.compressionCodecs == ['SNAPPY']
-+                    def rows = predictions.rowMaps
-+                    def adata = anndata(process.out.h5ad[0][1])
-+                    assert rows.size() == adata.n_obs
-+                    assert rows.every { it.__index__ instanceof String && it.test_doubletdetection instanceof Boolean }
-+                    assert rows.collect { it.__index__ }.toSet().size() == rows.size()
-+                    assert rows.collect { it.__index__ } == adata.obs.index.values
-+                    def calls = adata.obs.get('doublet').data.collect {
-+                        it instanceof Boolean ? it : it.toString().equalsIgnoreCase('true')
-+                    }
-+                    assert rows.collect { it.test_doubletdetection } == calls
-+                    assert adata.obs.get('doublet_score').data.every { it instanceof Number }
-+                    def scores = path(process.out.scores[0][1]).parquet
-+                    assert scores.columnNames == ['__index__', 'doubletdetection_score']
-+                    assert scores.compressionCodecs == ['SNAPPY']
-+                    assert scores.rowMaps.collect { it.__index__ } == rows.collect { it.__index__ }
-+                    assert scores.rowMaps.collect { it.doubletdetection_score } == adata.obs.get('doublet_score').data
-+                },
- 
-                 { assert snapshot(
--                    path(process.out.h5ad.get(0).get(1)).size(),
--                    path(process.out.predictions.get(0).get(1)).size(),
-+                    anndata(process.out.h5ad[0][1]).yaml,
-                     path(process.out.versions[0]).yaml
-                 ).match() }
-             )
+Changes in 'doubletdetection/environment.yml':
+--- modules/nf-core/doubletdetection/environment.yml
++++ modules/nf-core/doubletdetection/environment.yml
+@@ -5,6 +5,7 @@
+ dependencies:
+   - conda-forge::anndata=0.11.4
+   - conda-forge::pip=25.0.1
++  - conda-forge::pyarrow=21.0.0
+   - conda-forge::python=3.13.3
+   - conda-forge::pyyaml=6.0.2
+   - pip:
 
-'modules/nf-core/doubletdetection/.conda-lock/linux_arm64-bd-e9ad45d8373454f2_1.txt' was created
-'modules/nf-core/doubletdetection/.conda-lock/linux_amd64-bd-af9720f5b3743d63_1.txt' was created
 Changes in 'doubletdetection/templates/doubletdetection.py':
 --- modules/nf-core/doubletdetection/templates/doubletdetection.py
 +++ modules/nf-core/doubletdetection/templates/doubletdetection.py
-@@ -2,12 +2,14 @@
+@@ -2,12 +2,15 @@
  
  import os
  import platform
++from importlib.metadata import version
 +from pathlib import Path
  
  os.environ["MPLCONFIGDIR"] = "./tmp"
@@ -293,7 +163,7 @@ Changes in 'doubletdetection/templates/doubletdetection.py':
  import yaml
  
  adata = ad.read_h5ad("${h5ad}")
-@@ -19,11 +21,17 @@
+@@ -19,11 +22,17 @@
  adata.obs["doublet"] = [label == 1 for label in doublets]
  adata.obs["doublet_score"] = scores
  
@@ -314,13 +184,201 @@ Changes in 'doubletdetection/templates/doubletdetection.py':
  
  # Versions
  versions = {
-@@ -31,6 +39,7 @@
+@@ -31,6 +40,8 @@
          "python": platform.python_version(),
          "anndata": ad.__version__,
          "doubletdetection": doubletdetection.__version__,
 +        "pyarrow": pyarrow.__version__,
++        "pyyaml": version("PyYAML"),
      }
  }
  
 
+Changes in 'doubletdetection/tests/main.nf.test':
+--- modules/nf-core/doubletdetection/tests/main.nf.test
++++ modules/nf-core/doubletdetection/tests/main.nf.test
+@@ -8,7 +8,7 @@
+     tag "modules_nfcore"
+     tag "doubletdetection"
+ 
+-    test("scdownsteam - h5ad") {
++    test("homo sapiens - h5ad - doublet calls and scores") {
+         when {
+             process {
+                 """
+@@ -21,26 +21,31 @@
+         }
+ 
+         then {
++            assert process.success
++            def predictions = path(process.out.predictions[0][1]).parquet
++            def calls = predictions.rowCount
++            def predictionRows = predictions.rows
++            def scoreTable = path(process.out.scores[0][1]).parquet
++            def scoreRows = scoreTable.rows
++            def adata = anndata(process.out.h5ad[0][1])
++            def normaliseScore = { value -> value == null || Double.isNaN(value.doubleValue()) ? null : value.doubleValue() }
+             assertAll(
+-                { assert process.success },
+-
+-                // Only check if output exists and has constant size,
+-                // as phenotype supports no random seeding:
+-                // https://github.com/jacoblevine/PhenoGraph/issues/16
+-                { assert path(process.out.h5ad.get(0).get(1)).exists() },
+-                { assert path(process.out.predictions.get(0).get(1)).exists() },
+-
++                { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
++                { assert scoreRows.collect { row -> row[0] } == adata.obs.index.values },
++                { assert predictionRows.collect { row -> row[0] } == adata.obs.index.values },
++                { assert predictionRows.collect { row -> row[1].toString() } == adata.obs.get('doublet').data.collect { value -> value.toString().toLowerCase() } },
++                { assert scoreRows.collect { row -> normaliseScore(row[1]) } == adata.obs.get('doublet_score').data.collect(normaliseScore) },
+                 { assert snapshot(
+-                    path(process.out.h5ad.get(0).get(1)).size(),
+-                    path(process.out.predictions.get(0).get(1)).size(),
+-                    path(process.out.versions[0]).yaml
++                    sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions', 'scores']),
++                    predictions.schema.collectEntries { field, type -> [(field): type.simpleName] },
++                    scoreTable.schema.collectEntries { field, type -> [(field): type.simpleName] },
++                    adata.n_obs
+                 ).match() }
+             )
+         }
+-
+     }
+ 
+-    test("scdownstream - h5ad - stub") {
++    test("homo sapiens - h5ad - stub") {
+ 
+         options "-stub"
+ 
+@@ -56,12 +61,9 @@
+         }
+ 
+         then {
++            assert process.success
+             assertAll(
+-                { assert process.success },
+-                { assert snapshot(
+-                    sanitizeOutput(process.out),
+-                    path(process.out.versions[0]).yaml
+-                ).match() }
++                { assert snapshot(sanitizeOutput(process.out)).match() }
+             )
+         }
+ 
+
+Changes in 'doubletdetection/tests/main.nf.test.snap':
+--- modules/nf-core/doubletdetection/tests/main.nf.test.snap
++++ modules/nf-core/doubletdetection/tests/main.nf.test.snap
+@@ -1,23 +1,5 @@
+ {
+-    "scdownsteam - h5ad": {
+-        "content": [
+-            3262106,
+-            148146,
+-            {
+-                "DOUBLETDETECTION": {
+-                    "anndata": "0.11.4",
+-                    "doubletdetection": "4.3.0.post1",
+-                    "python": "3.13.3"
+-                }
+-            }
+-        ],
+-        "timestamp": "2026-04-23T17:14:06.033746024",
+-        "meta": {
+-            "nf-test": "0.9.5",
+-            "nextflow": "26.03.2"
+-        }
+-    },
+-    "scdownstream - h5ad - stub": {
++    "homo sapiens - h5ad - stub": {
+         "content": [
+             {
+                 "h5ad": [
+@@ -33,24 +15,72 @@
+                         {
+                             "id": "test"
+                         },
+-                        "test.pkl:md5,d41d8cd98f00b204e9800998ecf8427e"
++                        "test.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "scores": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test.scores.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
+                     ]
+                 ],
+                 "versions": [
+-                    "versions.yml:md5,3ed20fc4bca7372f427cb84f3e689992"
++                    "versions.yml:md5,7c8ddc03c77eecd1849916dbbc7ee8f6"
++                ]
++            }
++        ],
++        "timestamp": "2026-11-30T14:50:44.064707576",
++        "meta": {
++            "nf-test": "0.9.4",
++            "nextflow": "26.04.0"
++        }
++    },
++    "homo sapiens - h5ad - doublet calls and scores": {
++        "content": [
++            {
++                "h5ad": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test.h5ad"
++                    ]
++                ],
++                "predictions": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test.parquet"
++                    ]
++                ],
++                "scores": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test.scores.parquet"
++                    ]
++                ],
++                "versions": [
++                    "versions.yml:md5,22895ce8efc851808942e988aaa2632b"
+                 ]
+             },
+             {
+-                "DOUBLETDETECTION": {
+-                    "python": "3.13.3",
+-                    "anndata": "0.11.4",
+-                    "doubletdetection": null
+-                }
+-            }
++                "__index__": "String",
++                "test": "Boolean"
++            },
++            {
++                "__index__": "String",
++                "doubletdetection_score": "Double"
++            },
++            7373
+         ],
+-        "timestamp": "2026-04-23T17:14:23.856426678",
++        "timestamp": "2026-11-30T15:17:57.948605641",
+         "meta": {
+-            "nf-test": "0.9.5",
+-            "nextflow": "26.03.2"
++            "nf-test": "0.9.4",
++            "nextflow": "26.04.0"
+         }
+     }
+'modules/nf-core/doubletdetection/.conda-lock/linux_amd64-bd-af9720f5b3743d63_1.txt' was created
+'modules/nf-core/doubletdetection/.conda-lock/linux_arm64-bd-e9ad45d8373454f2_1.txt' was created
 ************************************************************

@@ -571,7 +571,7 @@ If you encounter any issues, please report them on the [nf-core/scdownstream Git
 - GPU acceleration has only been tested with Docker, Singularity and Apptainer.
   - Other container technologies might work, but have not been tested.
   - Conda is not supported.
-- CellBender, scVI, scANVI, scAR and SOLO use the CUDA 13.5 runtime. Use a Turing or newer NVIDIA GPU with compute capability 7.5 or higher. NVIDIA drivers from the R620 branch onwards provide full CUDA 13.5 support. Earlier CUDA 13 drivers can run compatible workloads. [NVIDIA architecture matrix](https://docs.nvidia.com/datacenter/tesla/drivers/latest/cuda-toolkit-driver-and-architecture-matrix.html) and [minor version compatibility](https://docs.nvidia.com/deploy/cuda-compatibility/latest/minor-version-compatibility.html).
+- CellBender, scAR and SOLO use the CUDA 12.9 runtime. NVIDIA lists driver 575.51.03 or later for full CUDA 12.9 GA support on Linux. Earlier drivers from 525.60.13 can run compatible CUDA 12 workloads. Check the scVI and scANVI CUDA pins in their `environment.gpu.yml` files. [CUDA 12.9 release notes](https://docs.nvidia.com/cuda/archive/12.9.0/cuda-toolkit-release-notes/index.html#cuda-driver) and [minor version compatibility](https://docs.nvidia.com/deploy/cuda-compatibility/latest/minor-version-compatibility.html).
 - ROCM is currently unsupported
 
 :::

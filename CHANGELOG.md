@@ -9,6 +9,7 @@ Initial release of nf-core/scdownstream, created with the [nf-core](https://nf-c
 
 ### `Changed`
 
+- Sync the patched nf-core modules, use the upstream AnnData Barcodes and Untar releases, and switch the CellBender, scAR and SOLO GPU images to CUDA 12.9, by @nictru and Codex.
 - Upgrade LIANA to 2.0.0 for aggregate and by-sample interaction scoring and Tensor-cell2cell, by @nictru and Codex [[#411](https://github.com/nf-core/scdownstream/issues/411)]. Keep the 10% expression threshold. LIANA changes scores and row order and adds ligand and receptor expression columns.
 - Load AWS full-test samplesheets and analysis plans from a pinned test-datasets commit and use the root Hetzner path for the ISG gene list, by @nictru and Codex.
 - Use Scanpy 1.13's native BBKNN for batch integration, by @nictru and Codex. The neighbour search can produce different graph edges and Leiden clusters. [[#420](https://github.com/nf-core/scdownstream/pull/420)].

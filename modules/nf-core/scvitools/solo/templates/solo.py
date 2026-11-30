@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 
 import os
+import platform
 from pathlib import Path
 
-os.environ["MPLCONFIGDIR"] = "./tmp"
 os.environ.setdefault("TORCHINDUCTOR_CACHE_DIR", os.path.join(os.getcwd(), "torch_cache"))
+os.environ.setdefault("NUMBA_CACHE_DIR", os.path.abspath("numba_cache"))
+os.environ.setdefault("MPLCONFIGDIR", os.path.abspath("mpl_cache"))
 
 import anndata as ad
 import pyarrow
@@ -75,6 +77,7 @@ adata.write_h5ad("${prefix}.h5ad", compression="gzip")
 
 versions = {
     "${task.process}": {
+        "python": platform.python_version(),
         "scvi": scvi.__version__,
         "pyarrow": pyarrow.__version__,
         "torch": str(torch.__version__),

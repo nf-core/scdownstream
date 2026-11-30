@@ -8,7 +8,7 @@ nextflow_process {
     tag "scvitools/scar"
     tag "scvitools"
 
-    test("Should run with default parameters") {
+    test("homo sapiens - h5ad - default layers") {
         when {
             process {
                 """
@@ -25,17 +25,25 @@ nextflow_process {
             }
         }
         then {
+            assert process.success
+            def output = new File(process.out.h5ad[0][1].toString())
+            def metadata = new io.jhdf.HdfFile(output).withCloseable { h5ad ->
+                def matrix = h5ad.getChild('X')
+                def shape = matrix instanceof io.jhdf.api.Group ? matrix.getAttribute('shape').data : matrix.dimensions
+                [layers: h5ad.getChild('layers').children.keySet().toList().sort(), shape: shape.toList()]
+            }
             assertAll(
-                { assert process.success },
                 { assert snapshot(
-                    process.out.versions,
-                    file(process.out.h5ad[0][1]).name
+                    sanitizeOutput(process.out, unstableKeys: ['h5ad']),
+                    metadata.layers,
+                    metadata.shape[0],
+                    metadata.shape[1]
                 ).match() }
             )
         }
     }
 
-        test("Should run from X to X") {
+    test("homo sapiens - h5ad - overwrite X") {
         when {
             process {
                 """
@@ -52,17 +60,25 @@ nextflow_process {
             }
         }
         then {
+            assert process.success
+            def output = new File(process.out.h5ad[0][1].toString())
+            def metadata = new io.jhdf.HdfFile(output).withCloseable { h5ad ->
+                def matrix = h5ad.getChild('X')
+                def shape = matrix instanceof io.jhdf.api.Group ? matrix.getAttribute('shape').data : matrix.dimensions
+                [layers: h5ad.getChild('layers').children.keySet().toList().sort(), shape: shape.toList()]
+            }
             assertAll(
-                { assert process.success },
                 { assert snapshot(
-                    process.out.versions,
-                    file(process.out.h5ad[0][1]).name
+                    sanitizeOutput(process.out, unstableKeys: ['h5ad']),
+                    metadata.layers,
+                    metadata.shape[0],
+                    metadata.shape[1]
                 ).match() }
             )
         }
     }
 
-    test("Should run with custom input and output layers") {
+    test("homo sapiens - h5ad - custom layers") {
         when {
             process {
                 """
@@ -79,17 +95,25 @@ nextflow_process {
             }
         }
         then {
+            assert process.success
+            def output = new File(process.out.h5ad[0][1].toString())
+            def metadata = new io.jhdf.HdfFile(output).withCloseable { h5ad ->
+                def matrix = h5ad.getChild('X')
+                def shape = matrix instanceof io.jhdf.api.Group ? matrix.getAttribute('shape').data : matrix.dimensions
+                [layers: h5ad.getChild('layers').children.keySet().toList().sort(), shape: shape.toList()]
+            }
             assertAll(
-                { assert process.success },
                 { assert snapshot(
-                    process.out.versions,
-                    file(process.out.h5ad[0][1]).name
+                    sanitizeOutput(process.out, unstableKeys: ['h5ad']),
+                    metadata.layers,
+                    metadata.shape[0],
+                    metadata.shape[1]
                 ).match() }
             )
         }
     }
 
-    test("Should fail with invalid input layer") {
+    test("homo sapiens - h5ad - invalid input layer") {
         when {
             process {
                 """
@@ -112,7 +136,7 @@ nextflow_process {
         }
     }
 
-    test("Should run with default parameters - stub") {
+    test("homo sapiens - h5ad - stub") {
         options '-stub'
 
         when {
@@ -131,9 +155,9 @@ nextflow_process {
             }
         }
         then {
+            assert process.success
             assertAll(
-                { assert process.success },
-                { assert snapshot(process.out).match() }
+                { assert snapshot(sanitizeOutput(process.out)).match() }
             )
         }
     }

@@ -1,44 +1,7 @@
 {
-    "Should run with default parameters": {
-        "content": [
-            [
-                "versions.yml:md5,437c398c0b4a145eb2855e444498751e"
-            ],
-            "test.h5ad"
-        ],
-        "timestamp": "2026-11-23T15:49:06.050492967",
-        "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
-        }
-    },
-    "Should run from X to X": {
-        "content": [
-            [
-                "versions.yml:md5,437c398c0b4a145eb2855e444498751e"
-            ],
-            "test.h5ad"
-        ],
-        "timestamp": "2026-11-23T15:51:28.031726191",
-        "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
-        }
-    },
-    "Should run with default parameters - stub": {
+    "homo sapiens - h5ad - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    "versions.yml:md5,150486c7ef22f68cb14875654abd87a9"
-                ],
                 "h5ad": [
                     [
                         {
@@ -48,27 +11,97 @@
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,150486c7ef22f68cb14875654abd87a9"
+                    "versions.yml:md5,bfaa04f160d1d7cf125b568966e6f076"
                 ]
             }
         ],
-        "timestamp": "2026-11-23T15:55:28.259807787",
+        "timestamp": "2026-11-30T14:42:15.755286825",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.0"
         }
     },
-    "Should run with custom input and output layers": {
+    "homo sapiens - h5ad - default layers": {
         "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,c6090c70359dcafc1fb7200571b525ee"
+                ]
+            },
             [
-                "versions.yml:md5,437c398c0b4a145eb2855e444498751e"
+                "counts",
+                "scar"
             ],
-            "test.h5ad"
+            12940,
+            9887
         ],
-        "timestamp": "2026-11-23T15:53:49.476108326",
+        "timestamp": "2026-11-30T15:21:36.442342443",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.0"
+        }
+    },
+    "homo sapiens - h5ad - overwrite X": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,c6090c70359dcafc1fb7200571b525ee"
+                ]
+            },
+            [
+                "counts"
+            ],
+            12940,
+            9887
+        ],
+        "timestamp": "2026-11-30T15:23:14.107599392",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
+        }
+    },
+    "homo sapiens - h5ad - custom layers": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,c6090c70359dcafc1fb7200571b525ee"
+                ]
+            },
+            [
+                "counts",
+                "denoised"
+            ],
+            12940,
+            9887
+        ],
+        "timestamp": "2026-11-30T15:24:59.64595096",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.0"
         }
     }
 }

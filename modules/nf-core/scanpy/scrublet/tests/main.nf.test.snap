@@ -1,5 +1,5 @@
 {
-    "Should run without failures - stub": {
+    "homo sapiens - h5ad - stub": {
         "content": [
             {
                 "h5ad": [
@@ -27,26 +27,17 @@
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,c77534cbd38cc0649435c96aedc63424"
+                    "versions.yml:md5,43d7fc4b0e1ba6d146360bc34bbec470"
                 ]
-            },
-            [
-                {
-                    "SCANPY_SCRUBLET": {
-                        "python": "3.13.12",
-                        "scanpy": "1.13.0",
-                        "pyarrow": "21.0.0"
-                    }
-                }
-            ]
+            }
         ],
-        "timestamp": "2026-11-23T12:07:11.259906421",
+        "timestamp": "2026-11-30T14:50:54.513763999",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.0"
         }
     },
-    "Should run without failures": {
+    "homo sapiens - h5ad - three batches": {
         "content": [
             {
                 "h5ad": [
@@ -74,26 +65,31 @@
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,52eeff30aec6afb93bc1e88736694ef8"
+                    "versions.yml:md5,bd8fd3fd8ea4fdd62e82749a9c30969f"
                 ]
             },
+            {
+                "__index__": "String",
+                "test_scrublet": "Boolean"
+            },
+            {
+                "__index__": "String",
+                "scrublet_score": "Double"
+            },
+            1000,
             [
-                {
-                    "SCANPY_SCRUBLET": {
-                        "pyarrow": "21.0.0",
-                        "python": "3.13.12",
-                        "scanpy": "1.13.0"
-                    }
-                }
+                "1",
+                "2",
+                "3"
             ]
         ],
-        "timestamp": "2026-11-23T12:02:49.300616459",
+        "timestamp": "2026-11-30T15:20:18.279730105",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.0"
         }
     },
-    "Should run with empty string for batch_col": {
+    "homo sapiens - h5ad - unbatched": {
         "content": [
             {
                 "h5ad": [
@@ -121,70 +117,23 @@
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,52eeff30aec6afb93bc1e88736694ef8"
+                    "versions.yml:md5,bd8fd3fd8ea4fdd62e82749a9c30969f"
                 ]
             },
-            [
-                {
-                    "SCANPY_SCRUBLET": {
-                        "pyarrow": "21.0.0",
-                        "python": "3.13.12",
-                        "scanpy": "1.13.0"
-                    }
-                }
-            ]
-        ],
-        "timestamp": "2026-11-23T12:04:11.167334617",
-        "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
-        }
-    },
-    "Should run with empty array for batch_col": {
-        "content": [
             {
-                "h5ad": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_scrublet.h5ad"
-                    ]
-                ],
-                "predictions": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_scrublet.parquet"
-                    ]
-                ],
-                "scores": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_scrublet.scores.parquet"
-                    ]
-                ],
-                "versions": [
-                    "versions.yml:md5,52eeff30aec6afb93bc1e88736694ef8"
-                ]
+                "__index__": "String",
+                "test_scrublet": "Boolean"
             },
-            [
-                {
-                    "SCANPY_SCRUBLET": {
-                        "pyarrow": "21.0.0",
-                        "python": "3.13.12",
-                        "scanpy": "1.13.0"
-                    }
-                }
-            ]
+            {
+                "__index__": "String",
+                "scrublet_score": "Double"
+            },
+            7373
         ],
-        "timestamp": "2026-11-23T12:05:33.127967041",
+        "timestamp": "2026-11-30T15:21:35.942478122",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.0"
         }
     }
 }

@@ -1,3 +1,6 @@
+// Copyright (c) the nf-core community under an open-source MIT license.
+// See https://github.com/nf-core/modules for full license, file patching instructions and upstream contributing.
+
 process SCANPY_SCRUBLET {
     tag "${meta.id}"
     label 'process_medium'
@@ -12,25 +15,31 @@ process SCANPY_SCRUBLET {
     val batch_col
 
     output:
-    tuple val(meta), path("*.h5ad"), emit: h5ad
-    tuple val(meta), path("${prefix}.parquet"), emit: predictions
+    tuple val(meta), path("${prefix}.h5ad")          , emit: h5ad
+    tuple val(meta), path("${prefix}.parquet")       , emit: predictions
     tuple val(meta), path("${prefix}.scores.parquet"), emit: scores
-    path "versions.yml", emit: versions, topic: versions
+    path "versions.yml"                              , emit: versions, topic: versions
 
     when:
     task.ext.when == null || task.ext.when
 
     script:
     prefix = task.ext.prefix ?: "${meta.id}_scrublet"
-    if ("${h5ad}" == "${prefix}.h5ad") {
-        error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
+    if (prefix == '__index__') {
+        error("Output prefix '__index__' is reserved for cell identifiers")
+    }
+    if (h5ad.name == "${prefix}.h5ad") {
+        error("Input and output names are the same, set task.ext.prefix to a different name.")
     }
     template('scrublet.py')
 
     stub:
     prefix = task.ext.prefix ?: "${meta.id}_scrublet"
-    if ("${h5ad}" == "${prefix}.h5ad") {
-        error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
+    if (prefix == '__index__') {
+        error("Output prefix '__index__' is reserved for cell identifiers")
+    }
+    if (h5ad.name == "${prefix}.h5ad") {
+        error("Input and output names are the same, set task.ext.prefix to a different name.")
     }
     """
     # These are needed to prevent errors during import of scanpy
@@ -38,15 +47,18 @@ process SCANPY_SCRUBLET {
     export MPLCONFIGDIR=./tmp/mpl
     export NUMBA_CACHE_DIR=./tmp/numba
 
-    touch ${prefix}.h5ad
-    touch ${prefix}.parquet
-    touch ${prefix}.scores.parquet
+    touch "${prefix}.h5ad"
+    touch "${prefix}.parquet"
+    touch "${prefix}.scores.parquet"
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
         python: \$(python3 -c 'import platform; print(platform.python_version())')
         scanpy: \$(python3 -c 'import scanpy; print(scanpy.__version__)')
         pyarrow: \$(python3 -c 'import pyarrow; print(pyarrow.__version__)')
+        pyyaml: \$(python3 -c 'from importlib.metadata import version; print(version("PyYAML"))')
+        pynndescent: \$(python3 -c 'from importlib.metadata import version; print(version("pynndescent"))')
+        scikit-image: \$(python3 -c 'from importlib.metadata import version; print(version("scikit-image"))')
     END_VERSIONS
     """
 }
