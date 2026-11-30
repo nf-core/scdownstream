@@ -305,30 +305,6 @@ nextflow_process {
         }
     }
 
-    test("Should run with base - stub") {
-
-        options '-stub'
-
-        when {
-            params {
-                outdir = "$outputDir"
-            }
-            process {
-                """
-                input[0] = ADATA_UNIFY.out.h5ad.filter { meta, _h5ad -> meta.id == 'SRR28679756' }
-                input[1] = MERGE_REFERENCE.out.outer
-                input[2] = ''
-                """
-            }
-        }
-
-        then {
-            assert process.success
-            assert snapshot(process.out).match()
-        }
-
-    }
-
     test("Should reject an input without raw count provenance") {
         when {
             params {

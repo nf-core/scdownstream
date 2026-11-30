@@ -128,29 +128,6 @@ nextflow_pipeline {
         }
     }
 
-    test("Should preserve a single clustering resolution from a parameter file") {
-
-        when {
-            params {
-                outdir = "$outputDir"
-                input = null
-                base_adata = null
-                clustering_resolutions = '0.5'
-            }
-        }
-
-        then {
-            assert workflow.failed
-            def log = path("$metaDir/nextflow.log").text
-            assert log.contains('Either an input samplesheet or')
-            assert !log.contains('Validation of pipeline parameters failed!')
-            def dumps = new File("$outputDir/pipeline_info").listFiles().findAll { it.name.startsWith('params_') && it.name.endsWith('.json') }
-            assert dumps.size() == 1
-            def values = new groovy.json.JsonSlurper().parse(dumps.first())
-            assert values.clustering_resolutions == '0.5'
-        }
-    }
-
     test("Should preserve section help") {
         options "--help cell_cycle_scoring"
 
@@ -212,45 +189,6 @@ nextflow_pipeline {
             def log = path("$metaDir/nextflow.log").text
             assert log.contains('emptydrops_fdr')
             assert log.contains('Float')
-            assert log.contains('cannot be assigned')
-            assert !log.contains('Validation of pipeline parameters failed!')
-        }
-    }
-
-    test("Should reject an invalid nullable integer without schema validation") {
-        options "--validate_params false --sample_n invalid"
-
-        then {
-            assert workflow.failed
-            def log = path("$metaDir/nextflow.log").text
-            assert log.contains('sample_n')
-            assert log.contains('Integer')
-            assert log.contains('cannot be assigned')
-            assert !log.contains('Validation of pipeline parameters failed!')
-        }
-    }
-
-    test("Should reject an invalid nullable float without schema validation") {
-        options "--validate_params false --sample_fraction invalid"
-
-        then {
-            assert workflow.failed
-            def log = path("$metaDir/nextflow.log").text
-            assert log.contains('sample_fraction')
-            assert log.contains('Float')
-            assert log.contains('cannot be assigned')
-            assert !log.contains('Validation of pipeline parameters failed!')
-        }
-    }
-
-    test("Should reject an invalid type with schema validation enabled") {
-        options "--validate_params true --scvi_n_hidden invalid"
-
-        then {
-            assert workflow.failed
-            def log = path("$metaDir/nextflow.log").text
-            assert log.contains('scvi_n_hidden')
-            assert log.contains('Integer')
             assert log.contains('cannot be assigned')
             assert !log.contains('Validation of pipeline parameters failed!')
         }

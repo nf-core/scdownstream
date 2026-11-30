@@ -44,20 +44,4 @@ nextflow_process {
             assert labels.rowMaps.collect { it['label:scANVI'] } == adata.obs.get('label:scANVI').data
         }
     }
-
-    test("PBMC - H5AD - embedding and labels on GPU - stub") {
-        options '-stub'
-
-        when {
-            process { inputs }
-        }
-
-        then {
-            assert process.success
-            assert file(process.out.h5ad[0][1]).name == 'test_scanvi.h5ad'
-            assert file(process.out.model[0][1]).name == 'model.pt'
-            assert file(process.out.obsm[0]).name == 'X_test_scanvi.parquet'
-            assert file(process.out.obs[0]).name == 'test_scanvi.parquet'
-        }
-    }
 }

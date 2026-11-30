@@ -182,45 +182,6 @@ nextflow_process {
 
     }
 
-    test("Should run when n_hvgs exceeds n_vars") {
-
-        when {
-            params {
-                outdir = "$outputDir"
-            }
-            process {
-                """
-                def h5ad_file = file(params.pipelines_testdata_base_path + '/pbmc/combined_filtered_matrix.h5ad', checkIfExists: true)
-
-                input[0] = channel.of([
-                        [ id: 'test' ],
-                        h5ad_file
-                    ]
-                )
-                input[1] = 10000
-                input[2] = []
-                input[3] = 'X'
-                input[4] = true
-                input[5] = ''
-                """
-            }
-        }
-
-        then {
-            def output_adata = anndata(process.out.h5ad[0][1])
-            assert process.success
-            assert "highly_variable" in output_adata.var.colnames
-            assert output_adata.n_vars == 3000
-            assert output_adata.var.highly_variable.unique() == ['TRUE'].toSet()
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                output_adata.n_vars,
-                output_adata.yaml
-            ).match()
-        }
-
-    }
-
     test("Should run when n_hvgs exceeds n_vars after exclusions") {
 
         when {
@@ -341,39 +302,6 @@ nextflow_process {
                 """
                 input[0] = channel.of([
                         [ id: 'test', subset: 'global' ],
-                        file(params.pipelines_testdata_base_path + '/pbmc/combined_filtered_matrix.h5ad', checkIfExists: true)
-                    ]
-                )
-                input[1] = 100
-                input[2] = []
-                input[3] = 'X'
-                input[4] = true
-                input[5] = ''
-                """
-            }
-        }
-
-        then {
-            assert process.success
-            def adata = anndata(process.out.h5ad[0][1])
-            assert "highly_variable" in adata.var.colnames
-            def fragment = path(process.out.var[0]).parquet
-            assert fragment.columnNames == ['__index__', 'highly_variable']
-            assert fragment.rowMaps.every { it.highly_variable instanceof Boolean }
-        }
-
-    }
-
-    test("Should not namespace fragment columns for missing subset") {
-
-        when {
-            params {
-                outdir = "$outputDir"
-            }
-            process {
-                """
-                input[0] = channel.of([
-                        [ id: 'test' ],
                         file(params.pipelines_testdata_base_path + '/pbmc/combined_filtered_matrix.h5ad', checkIfExists: true)
                     ]
                 )

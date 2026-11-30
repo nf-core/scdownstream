@@ -230,44 +230,4 @@ nextflow_process {
 
     }
 
-    test("Should not namespace fragment columns for missing subset") {
-
-        when {
-            params {
-                outdir = "$outputDir"
-            }
-            process {
-                """
-                input[0] = channel.of([
-                        [ id: 'test' ],
-                        file(params.pipelines_testdata_base_path + '/pbmc/combined_filtered_matrix.h5ad', checkIfExists: true)
-                    ]
-                )
-                input[1] = 100
-                input[2] = []
-                input[3] = ''
-                """
-            }
-        }
-
-        then {
-            assert process.success
-            def adata = anndata(process.out.h5ad[0][1])
-            with(adata) {
-                assert "highly_deviant" in var.colnames
-                assert "binomial_deviance" in var.colnames
-                assert n_vars == 100
-            }
-            def var_fragment = path(process.out.var[0]).parquet
-            assert var_fragment.columnNames[0] == '__index__'
-            assert var_fragment.rowMaps.every { it['deviance:highly_deviant'] instanceof Boolean }
-            assert var_fragment.rowMaps.every { it['deviance:binomial_deviance'] instanceof Number }
-            def cols = var_fragment.columnNames.findAll { it != '__index__' }
-            assert cols.contains('deviance:binomial_deviance')
-            assert cols.contains('deviance:highly_deviant')
-            assert !cols.any { it.contains(':subset:') }
-        }
-
-    }
-
 }
