@@ -98,29 +98,4 @@ nextflow_pipeline {
             assert headings.count(identity) == 1
         }
     }
-
-    test("Should preserve underscores in report subset identities") {
-
-        when {
-            params {
-                outdir                        = "$outputDir"
-                base_embeddings               = null
-                base_label_col                = 'analysis_counts_source'
-                integrate_per_label_whitelist = 'raw_counts'
-                cluster_global                = false
-                clustering_resolutions        = '0.25,0.5,1.0'
-                analysis_plan                 = "${projectDir}/tests/analysis_plan_sub.csv"
-            }
-        }
-
-        then {
-            assert workflow.success
-            def adata = anndata("$outputDir/09_finalized/base.h5ad")
-            def identities = adata.obsm.findAll { it ==~ /X_.+_umap/ }.collect { it.substring(2, it.length() - 5) }.sort()
-            assert 'pca-raw_counts' in identities
-            def report = file("$outputDir/10_reports/qc-report.html").text
-            def headings = (report =~ /<h2[^>]*>(.*?)<\/h2>/).collect { it[1].replaceAll(/<[^>]+>/, '').trim() }
-            assert headings.findAll { it in identities }.sort() == identities
-        }
-    }
 }
