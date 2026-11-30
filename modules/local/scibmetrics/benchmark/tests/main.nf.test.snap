@@ -26,10 +26,10 @@
         "content": [
             {
                 "benchmark_info": [
-                    "pca_benchmark_info.json:md5,c8d9ab37d7034dfcefe5130c9e64449b"
+                    "pca_benchmark_info.json"
                 ],
                 "metrics": [
-                    "pca_metrics.tsv:md5,de68d73116dc698ec18a00793a280684"
+                    "pca_metrics.tsv"
                 ],
                 "multiqc_files": [
                     "pca_mqc.json"
@@ -37,12 +37,46 @@
                 "versions": [
                     "versions.yml:md5,f5683a155e93ed4a6824f3314886d021"
                 ]
-            }
+            },
+            {
+                "integration_method": "pca",
+                "metric_profile": "fast",
+                "subsampled": false,
+                "n_cells_before": 768,
+                "n_cells_after": 768,
+                "strategy": "none",
+                "seed": 42,
+                "max_cells": 0
+            },
+            [
+                "Embedding",
+                "Silhouette label",
+                "cLISI",
+                "BRAS",
+                "iLISI",
+                "KBET",
+                "Graph connectivity",
+                "Batch correction",
+                "Bio conservation",
+                "Total"
+            ],
+            [
+                "Metric Type",
+                "Bio conservation",
+                "Bio conservation",
+                "Batch correction",
+                "Batch correction",
+                "Batch correction",
+                "Batch correction",
+                "Aggregate score",
+                "Aggregate score",
+                "Aggregate score"
+            ]
         ],
-        "timestamp": "2026-11-30T20:57:53.728837917",
+        "timestamp": "2026-11-30T21:29:28.707619493",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.7"
+            "nextflow": "26.04.6"
         }
     }
 }

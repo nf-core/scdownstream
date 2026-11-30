@@ -28,7 +28,11 @@
                             "id": "test",
                             "integration": "scvi"
                         },
-                        "test_network_scores.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        [
+                            "test_collectri_scores.parquet:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "test_network_scores.parquet:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "test_progeny_scores.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
                     ]
                 ],
                 "2": [
@@ -46,8 +50,12 @@
                     "test_edgepython_decoupler_enrichment.pkl:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "4": [
+                    "test_collectri_activity_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                    "test_edgepython_collectri_enrichment_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
                     "test_edgepython_network_enrichment_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
-                    "test_network_activity_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    "test_edgepython_progeny_enrichment_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                    "test_network_activity_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                    "test_progeny_activity_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "enrichment": [
                     [
@@ -60,8 +68,12 @@
                     ]
                 ],
                 "multiqc_files": [
+                    "test_collectri_activity_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                    "test_edgepython_collectri_enrichment_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
                     "test_edgepython_network_enrichment_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
-                    "test_network_activity_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    "test_edgepython_progeny_enrichment_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                    "test_network_activity_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                    "test_progeny_activity_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "networks": [
                     [
@@ -89,7 +101,11 @@
                             "id": "test",
                             "integration": "scvi"
                         },
-                        "test_network_scores.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        [
+                            "test_collectri_scores.parquet:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "test_network_scores.parquet:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "test_progeny_scores.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
                     ]
                 ],
                 "uns": [
@@ -98,7 +114,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-09-27T17:01:09.835930864",
+        "timestamp": "2026-11-30T21:25:19.738652999",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "26.04.6"

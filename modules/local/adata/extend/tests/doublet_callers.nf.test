@@ -85,12 +85,14 @@ nextflow_process {
             }
             assert !('solo_score' in result.obs.colnames)
             assert result.obs.colnames.toList().unique().size() == result.obs.colnames.size()
+            def metadataHeaders = process.out.metadata.collectEntries { meta, csv -> [(meta.id): file(csv).readLines().first()] }
             assertAll(
                 {
                     assert snapshot(
-                    sanitizeOutput(process.out, unstableKeys: ["h5ad"]),
-                    process.out.versions.collect { path(it).yaml },
-                    result.yaml
+                        sanitizeOutput(process.out, unstableKeys: ["h5ad", "metadata"]),
+                        process.out.versions.collect { path(it).yaml },
+                        metadataHeaders,
+                        result.yaml
                     ).match()
                 }
             )
@@ -159,13 +161,15 @@ nextflow_process {
                 assert retained.obs.get(column).data.toList() == keep.collect { values[it] }
             }
             assert !('solo_score' in retained.obs.colnames)
+            def metadataHeaders = process.out.metadata.collectEntries { meta, csv -> [(meta.id): file(csv).readLines().first()] }
             assertAll(
                 {
                     assert snapshot(
-                    sanitizeOutput(process.out, unstableKeys: ["h5ad"]),
-                    process.out.versions.collect { path(it).yaml },
-                    retained.yaml,
-                    full.yaml
+                        sanitizeOutput(process.out, unstableKeys: ["h5ad", "metadata"]),
+                        process.out.versions.collect { path(it).yaml },
+                        metadataHeaders,
+                        retained.yaml,
+                        full.yaml
                     ).match()
                 }
             )

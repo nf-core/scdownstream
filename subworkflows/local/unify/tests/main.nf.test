@@ -37,7 +37,7 @@ nextflow_workflow {
             assert messages.count('Skipping HUGO-unifier') == 1
             assert messages.contains("--species is 'mouse'")
             assert messages.contains('HUGO-unifier supports only --species human.')
-            def stagedInput = new File(new File(workflow.out.h5ad[0][1].toString()).parentFile, 'symbols_as_index.h5ad')
+            def stagedInput = new File(new File(workflow.out.h5ad[0][1].toString()).parentFile, 'input/symbols_as_index.h5ad')
             def inputData = anndata(stagedInput.toString())
             def expectedGenes = inputData.var.rownames.toList()
             assert expectedGenes.toSet().size() == expectedGenes.size()

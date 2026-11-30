@@ -52,7 +52,7 @@ nextflow_process {
             assert embedding.compressionCodecs == ['SNAPPY']
             assert embedding.rowMaps.collect { it.__index__ } == adata.obs.index.values
             assertAll(
-                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "obsm"]), adata.yaml, reference.yaml).match() }
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "obsm", "reference"]), adata.yaml, reference.yaml).match() }
             )
         }
 

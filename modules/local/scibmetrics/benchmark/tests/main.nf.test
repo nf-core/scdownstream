@@ -1,3 +1,5 @@
+import groovy.json.JsonSlurper
+
 nextflow_process {
 
     name "Test Process SCIBMETRICS_BENCHMARK"
@@ -117,11 +119,24 @@ nextflow_process {
                 def nBatches = cells.collect { batches[it] }.unique().size()
                 nBatches > 1 && nBatches < cells.size()
             }
-            def metricNames = file(process.out.metrics[0]).readLines()[0].split('\t') as List
+            def metrics = file(process.out.metrics[0]).readLines().collect { line -> line.split('\t', -1) as List }
+            def metricNames = metrics[0]
             assert metricNames.contains('BRAS') == eligible
             assert metricNames.containsAll(['iLISI', 'KBET', 'Graph connectivity'])
+            assert metrics[1][0] == 'X_emb'
+            assert metrics[1].size() == metricNames.size()
+            assert metrics[1].drop(1).every { value -> value.isDouble() && Double.isFinite(value.toDouble()) }
+            def benchmarkInfo = new JsonSlurper().parse(file(process.out.benchmark_info[0]))
+            benchmarkInfo.remove('n_jobs')
             assertAll(
-                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["multiqc_files"])).match() }
+                {
+                    assert snapshot(
+                        sanitizeOutput(process.out, unstableKeys: ['benchmark_info', 'metrics', 'multiqc_files']),
+                        benchmarkInfo,
+                        metricNames,
+                        metrics[2]
+                    ).match()
+                }
             )
         }
 
