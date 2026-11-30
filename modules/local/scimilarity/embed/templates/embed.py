@@ -10,6 +10,7 @@ import pandas as pd
 import pyarrow as pa
 import scanpy as sc
 import scimilarity
+import torch
 import yaml
 from scimilarity import CellQuery
 from scimilarity.utils import align_dataset
@@ -49,6 +50,8 @@ versions = {
         "scimilarity": scimilarity.__version__,
         "scanpy": sc.__version__,
         "pyarrow": pa.__version__,
+        "torch": str(torch.__version__),
+        "cuda": torch.version.cuda or "no CUDA available",
     }
 }
 
