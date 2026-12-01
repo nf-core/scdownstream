@@ -1,6 +1,6 @@
 # EXPIMAP default pathway set
 
-`pathways.gmt` contains 674 human Reactome gene sets. The bundled file is byte-for-byte identical to the `reactome.gmt` download used in the scArches expiMap tutorial. [Tutorial](https://docs.scarches.org/en/stable/expimap_surgery_pipeline_basic.html#download-reference-and-do-preprocessing) [GMT download](https://drive.google.com/uc?export=download&id=1136LntaVr92G1MphGeMVcmpE0AqcqM6c)
+The bundled `pathways.gmt` comes from the scArches expiMap tutorial, where it is named `reactome.gmt`. It contains 674 human Reactome gene sets. [Tutorial](https://docs.scarches.org/en/stable/expimap_surgery_pipeline_basic.html#download-reference-and-do-preprocessing) [GMT download](https://drive.google.com/uc?export=download&id=1136LntaVr92G1MphGeMVcmpE0AqcqM6c)
 
 The file matches the MSigDB `C2:CP:REACTOME` gene-symbol exports from versions 6.0, 6.1, and 6.2 after converting CRLF line endings to LF. All three archived exports have identical contents. [MSigDB v6.2 GMT](https://data.broadinstitute.org/gsea-msigdb/msigdb/release/6.2/c2.cp.reactome.v6.2.symbols.gmt)
 
