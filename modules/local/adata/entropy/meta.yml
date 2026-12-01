@@ -11,6 +11,7 @@ tools:
       documentation: "https://scanpy.readthedocs.io"
       tool_dev_url: "https://github.com/scverse/scanpy"
       licence: ["BSD-3-Clause"]
+      identifier: ""
 
 input:
   - - meta:
@@ -41,35 +42,46 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: AnnData with a normalised entropy column in obs
           pattern: "*.h5ad"
           ontologies:
             - edam: "http://edamontology.org/format_3590"
   obs:
-    - "*.parquet":
+    - ${prefix}.parquet:
         type: file
         description: Parquet obs subset containing the entropy column and an explicit __index__ column
         pattern: "*.parquet"
+        ontologies: []
   plots:
-    - "*.png":
+    - ${prefix}.png:
         type: file
         description: Optional UMAP coloured by entropy
         pattern: "*.png"
+        ontologies: []
   multiqc_files:
-    - "*_mqc.json":
+    - ${prefix}_mqc.json:
         type: file
         description: Optional MultiQC custom content JSON for the entropy plot
         pattern: "*_mqc.json"
+        ontologies:
+          - edam: http://edamontology.org/format_3464 # JSON
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: http://edamontology.org/format_3750
-
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

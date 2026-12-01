@@ -8,21 +8,24 @@ process HUGOUNIFIER_APPLY {
         : 'community.wave.seqera.io/library/hugo_unifier:2a5a3fafb4d2834f'}"
 
     input:
-    tuple val(meta), path(h5ad, arity: 1), path(changes, arity: 1)
+    tuple val(meta), path(h5ad, stageAs: 'input/*', arity: 1), path(changes, stageAs: 'changes/*', arity: 1)
 
     output:
     tuple val(meta), path("${prefix}.h5ad"), emit: h5ad
     tuple val("${task.process}"), val('hugo-unifier'), eval('hugo-unifier --version | grep -oP "(?<=version )[\\d.]+"'), emit: versions_hugo_unifier, topic: versions
 
+    when:
+    task.ext.when == null || task.ext.when
+
     script:
     prefix = task.ext.prefix ?: meta.id
     """
-    hugo-unifier apply -i ${h5ad} -c ${changes} -o ${prefix}.h5ad
+    hugo-unifier apply -i "${h5ad}" -c "${changes}" -o "${prefix}.h5ad"
     """
 
     stub:
     prefix = task.ext.prefix ?: meta.id
     """
-    touch ${prefix}.h5ad
+    touch "${prefix}.h5ad"
     """
 }

@@ -12,6 +12,7 @@ tools:
       documentation: "https://scib-metrics.readthedocs.io"
       tool_dev_url: "https://github.com/YosefLab/scib-metrics"
       licence: ["BSD-3-Clause"]
+      identifier: ""
 
 input:
   - - meta:
@@ -40,34 +41,41 @@ input:
 
 output:
   metrics:
-    - "*_metrics.tsv":
+    - ${prefix}_metrics.tsv:
         type: file
         description: Tab-separated table of computed integration metrics
         pattern: "*_metrics.tsv"
         ontologies:
-          - edam: "http://edamontology.org/format_3475"
+          - edam: "http://edamontology.org/format_3475" # TSV
   benchmark_info:
-    - "*_benchmark_info.json":
+    - ${prefix}_benchmark_info.json:
         type: file
         description: JSON metadata describing the benchmark run
         pattern: "*_benchmark_info.json"
         ontologies:
-          - edam: "http://edamontology.org/format_3464"
+          - edam: "http://edamontology.org/format_3464" # JSON
   multiqc_files:
-    - "*_mqc.json":
+    - ${prefix}_mqc.json:
         type: file
         description: MultiQC-compatible JSON with benchmark results
         pattern: "*_mqc.json"
         ontologies:
-          - edam: "http://edamontology.org/format_3464"
+          - edam: "http://edamontology.org/format_3464" # JSON
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: http://edamontology.org/format_3750
-
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

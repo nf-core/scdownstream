@@ -2,28 +2,6 @@
     "Should run without failures - human": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_cellcycle.parquet:md5,f3f6e11260f4bf08054db3d01e90ec25"
-                    ]
-                ],
-                "1": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_cellcycle.h5ad:md5,1b3e2f8965c2b5c7101cfce1c8e3fe4d"
-                    ]
-                ],
-                "2": [
-                    "test_cellcycle_mqc.json:md5,a99b8c184991bbc4d0cb4448a25fa585"
-                ],
-                "3": [
-                    "versions.yml:md5,f6287c9f11acfcb0f03e0a23521f875a"
-                ],
                 "h5ad": [
                     [
                         {
@@ -43,16 +21,12 @@
                         "test_cellcycle.parquet:md5,f3f6e11260f4bf08054db3d01e90ec25"
                     ]
                 ],
+                "plots": [
+                    "test_cellcycle_cell_cycle_scores.png:md5,1e02c19d6f0d162cb653a7d6272cd549"
+                ],
                 "versions": [
                     "versions.yml:md5,f6287c9f11acfcb0f03e0a23521f875a"
                 ]
-            },
-            {
-                "SCANPY_CELLCYCLE": {
-                    "pyarrow": "21.0.0",
-                    "python": "3.13.12",
-                    "scanpy": "1.13.0"
-                }
             },
             {
                 "n_obs": 384,
@@ -101,37 +75,15 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-23T11:37:09.598851974",
+        "timestamp": "2026-11-30T20:51:48.041464276",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_cellcycle.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_cellcycle.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "2": [
-                    "test_cellcycle_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "3": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "h5ad": [
                     [
                         {
@@ -151,15 +103,18 @@
                         "test_cellcycle.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
+                "plots": [
+                    "test_cellcycle_cell_cycle_scores.png:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
                 "versions": [
                     "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ]
             }
         ],
-        "timestamp": "2026-11-15T15:43:18.189271245",
+        "timestamp": "2026-11-30T20:52:23.846532591",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

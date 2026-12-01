@@ -8,7 +8,7 @@ process SCARCHES_EXPIMAP {
         : 'community.wave.seqera.io/library/python_anndata_numpy_pyarrow_pruned:dc0044667af8e722'}"
 
     input:
-    tuple val(meta), path(h5ad, arity: 1)
+    tuple val(meta), path(h5ad, arity: 1, stageAs: 'input/query.h5ad')
     tuple val(meta2), path(reference_model)
     val condition_col
     val counts_layer
@@ -24,9 +24,6 @@ process SCARCHES_EXPIMAP {
     script:
     prefix = task.ext.prefix ?: "${meta.id}"
     args = task.ext.args ?: ''
-    if ("${prefix}.h5ad" == "${h5ad}") {
-        error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
-    }
     template('expimap.py')
 
     stub:

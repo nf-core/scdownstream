@@ -10,6 +10,7 @@ process DECOUPLER_NETWORK {
     input:
     tuple val(meta), path(custom_network, stageAs: 'custom/*')
     val species
+    val top
 
     output:
     tuple val(meta), path("${prefix}.tsv"), emit: network

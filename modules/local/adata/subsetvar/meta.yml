@@ -11,6 +11,7 @@ tools:
       documentation: "https://anndata.readthedocs.io"
       tool_dev_url: "https://github.com/scverse/anndata"
       licence: ["BSD-3-Clause"]
+      identifier: ""
 
 input:
   - - meta:
@@ -35,7 +36,7 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: AnnData subset to selected variables
           pattern: "*.h5ad"
@@ -47,8 +48,15 @@ output:
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: http://edamontology.org/format_3750
-
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

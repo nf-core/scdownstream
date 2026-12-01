@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process ADATA_SPLITCOL"
-    script "modules/local/adata/splitcol/main.nf"
+    script "../main.nf"
     process "ADATA_SPLITCOL"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "adata"
+    tag "adata/splitcol"
 
     test("Should run without failures") {
 
@@ -24,11 +27,9 @@ nextflow_process {
         then {
             def adatas = process.out.h5ad[0][1].collect { anndata(it) }
             assert process.success
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adatas.collect { it.yaml }
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adatas.collect { it.yaml }).match() }
+            )
         }
 
     }
@@ -51,7 +52,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

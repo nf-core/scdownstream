@@ -6,7 +6,7 @@ import anndata as ad
 import yaml
 
 adata = ad.read_h5ad("${h5ad}")
-embeddings = "${embeddings.join(' ')}".split()
+embeddings = r"""${embeddings.join('\n')}""".splitlines()
 
 assert len(embeddings) > 0, "No embeddings to split."
 for embedding in embeddings:

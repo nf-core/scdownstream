@@ -16,8 +16,8 @@ process DECOUPLER_ACTIVITY {
     output:
     tuple val(meta), path("${prefix}_*_scores.parquet"), emit: scores, optional: true
     path "${prefix}_decoupler_activity.pkl", emit: uns
-    path "*_activity.png", emit: plots, optional: true
-    path "*_mqc.json", emit: multiqc_files, optional: true
+    path "${prefix}_*_activity.png", emit: plots, optional: true
+    path "${prefix}_*_activity_mqc.json", emit: multiqc_files, optional: true
     path "versions.yml", emit: versions, topic: versions
 
     when:
@@ -29,11 +29,21 @@ process DECOUPLER_ACTIVITY {
 
     stub:
     prefix = task.ext.prefix ?: "${meta.id}"
+    def resource_outputs = [networks]
+        .flatten()
+        .findAll { network -> network.name.endsWith('.tsv') }
+        .collect { network ->
+            def basename = "${prefix}_${network.baseName}"
+            """
+        touch "${basename}_scores.parquet"
+        touch "${basename}_activity.png"
+        touch "${basename}_activity_mqc.json"
+        """
+        }
+        .join('\n')
     """
-    touch ${prefix}_network_scores.parquet
-    touch ${prefix}_decoupler_activity.pkl
-    touch ${prefix}_network_activity.png
-    touch ${prefix}_network_activity_mqc.json
+    touch "${prefix}_decoupler_activity.pkl"
+    ${resource_outputs}
     touch versions.yml
     """
 }

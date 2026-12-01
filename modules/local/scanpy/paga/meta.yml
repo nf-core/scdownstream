@@ -12,16 +12,24 @@ tools:
       documentation: "https://scanpy.readthedocs.io"
       tool_dev_url: "https://github.com/scverse/scanpy"
       licence: ["BSD-3-Clause"]
+      identifier: ""
 
 input:
   - - meta:
         type: map
-        description: Groovy Map containing sample information including optional obs_key
+        description: Groovy Map containing sample information
     - h5ad:
         type: file
         description: AnnData object in h5ad format with clusters and neighbours
         pattern: "*.{h5ad}"
 
+        ontologies: []
+    - obs_key:
+        type: string
+        description: AnnData observation column containing the grouping labels for PAGA
+    - integration:
+        type: string
+        description: Integration name used to group the plot in MultiQC
 output:
   h5ad:
     - - meta:
@@ -31,32 +39,50 @@ output:
           type: file
           description: Optional AnnData with PAGA results
           pattern: "*.h5ad"
+          ontologies: []
   uns:
     - "*.pkl":
         type: file
         description: Optional pickled uns contents including PAGA
         pattern: "*.pkl"
+        ontologies: []
   obsp:
     - "*.npy":
         type: file
         description: Optional PAGA connectivity matrices
         pattern: "*.npy"
+        ontologies:
+          - edam: http://edamontology.org/format_4003 # NumPy format
   plot:
     - "*.png":
         type: file
         description: Optional PAGA plot
         pattern: "*.png"
+        ontologies: []
   multiqc_files:
     - "*_mqc.json":
         type: file
         description: Optional MultiQC custom content for the PAGA plot
         pattern: "*_mqc.json"
+        ontologies:
+          - edam: http://edamontology.org/format_3464 # JSON
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

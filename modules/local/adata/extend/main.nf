@@ -8,7 +8,7 @@ process ADATA_EXTEND {
         : 'community.wave.seqera.io/library/anndata_pandas_pyarrow_python_pyyaml:59f86c32e1cca7a2'}"
 
     input:
-    tuple val(meta), path(base), path(obs, stageAs: 'obs/'), path(var, stageAs: 'var/'), path(obsm, stageAs: 'obsm/'), path(obsp, stageAs: 'obsp/'), path(uns, stageAs: 'uns/'), path(layers, stageAs: 'layers/')
+    tuple val(meta), path(base, stageAs: 'base/*'), path(obs, stageAs: 'obs/'), path(var, stageAs: 'var/'), path(obsm, stageAs: 'obsm/'), path(obsp, stageAs: 'obsp/'), path(uns, stageAs: 'uns/'), path(layers, stageAs: 'layers/')
 
     output:
     tuple val(meta), path("*.h5ad"), emit: h5ad

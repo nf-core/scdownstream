@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process EDGEPYTHON_DIFFERENTIAL"
-    script "modules/local/edgepython/differential/main.nf"
+    script "../main.nf"
     process "EDGEPYTHON_DIFFERENTIAL"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "edgepython"
+    tag "edgepython/differential"
 
     test("Should run without failures - stub") {
 
@@ -29,7 +32,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

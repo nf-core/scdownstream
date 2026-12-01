@@ -13,8 +13,8 @@ process SCIMILARITY_EMBED {
             : 'community.wave.seqera.io/library/python_anndata_pyarrow_pyyaml_pruned:bb1a128a5af6fc5c')}"
 
     input:
-    tuple val(meta), path(h5ad)
-    tuple val(meta2), path(model)
+    tuple val(meta), path(h5ad, stageAs: 'input/query.h5ad')
+    tuple val(meta2), path(model, stageAs: 'input/model')
 
     output:
     tuple val(meta), path("${prefix}.h5ad"), emit: h5ad

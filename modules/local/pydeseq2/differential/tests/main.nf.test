@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process PYDESEQ2_DIFFERENTIAL"
-    script "modules/local/pydeseq2/differential/main.nf"
+    script "../main.nf"
     process "PYDESEQ2_DIFFERENTIAL"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "pydeseq2"
+    tag "pydeseq2/differential"
 
     test("Should run without failures - stub") {
 
@@ -30,7 +33,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

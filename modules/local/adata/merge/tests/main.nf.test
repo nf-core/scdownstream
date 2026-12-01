@@ -5,11 +5,19 @@ import nictru.nf.anndata.store.AnnDataStore
 nextflow_process {
 
     name "Test Process ADATA_MERGE"
-    script "modules/local/adata/merge/main.nf"
+    script "../main.nf"
     process "ADATA_MERGE"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "adata"
+    tag "adata/merge"
+    tag "adata/unify"
+    tag "scanpy"
+    tag "scanpy/filter"
+    tag "scanpy/log1pnorm"
+    tag "subworkflows/ambient_correction"
 
     setup {
         run("AMBIENT_CORRECTION") {
@@ -48,7 +56,7 @@ nextflow_process {
             }
         }
         run("ADATA_MERGE", alias: "MERGE_REFERENCE") {
-            script "modules/local/adata/merge/main.nf"
+            script "../main.nf"
             process {
                 """
                 input[0] = ADATA_UNIFY.out.h5ad.filter { meta, _h5ad -> meta.id == 'SRR28679759' }
@@ -102,12 +110,9 @@ nextflow_process {
             def samples = adata_outer.obs.get('sample').data
             def methods = adata_outer.obs.get('ambient_correction_method').data
             assert (0..<adata_outer.n_obs).every { i -> methods[i] == (samples[i] == 'SRR28679756' ? 'decontx' : 'none') }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata_outer.yaml,
-                adata_integrate.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata_outer.yaml, adata_integrate.yaml).match() }
+            )
         }
 
     }
@@ -131,7 +136,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }
@@ -166,12 +173,9 @@ nextflow_process {
                 assert "label" in obs.colnames
                 assert obs.get("label").unique().every { it == "Unknown" }
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata_outer.yaml,
-                adata_integrate.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata_outer.yaml, adata_integrate.yaml).match() }
+            )
         }
 
     }
@@ -181,7 +185,7 @@ nextflow_process {
 
         setup {
             run("SCANPY_FILTER", alias: "FILTER_BASE_SAMPLE") {
-                script "modules/local/scanpy/filter/main.nf"
+                script "modules/nf-core/scanpy/filter/main.nf"
                 process {
                     """
                     input[0] = ADATA_UNIFY.out.h5ad
@@ -252,6 +256,9 @@ nextflow_process {
 
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
             def outer = anndata(process.out.outer[0][1])
             def integrate = anndata(process.out.integrate[0][1])
             def shared = outer.var.get('intersection').data.toList()
@@ -290,6 +297,9 @@ nextflow_process {
 
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
             def outer = anndata(process.out.outer[0][1])
             def query = anndata(process.out.integrate[0][1])
             assert query.n_obs > 0
@@ -322,7 +332,7 @@ nextflow_process {
             }
         }
         then {
-            assert !process.success
+            assert process.failed
             assert process.errorReport.contains("has no raw_counts layer.")
         }
     }

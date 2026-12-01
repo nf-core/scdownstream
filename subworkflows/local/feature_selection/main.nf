@@ -1,7 +1,7 @@
 include { SCANPY_HVGS                  } from '../../../modules/local/scanpy/hvgs'
 include { SCANPY_PEARSONRESIDUALS_HVGS } from '../../../modules/local/scanpy/pearsonresidualshvgs'
 include { SCRY_DEVIANCE                  } from '../../../modules/local/scry/deviance'
-include { SCANPY_FILTER                  } from '../../../modules/local/scanpy/filter'
+include { SCANPY_FILTER                  } from '../../../modules/nf-core/scanpy/filter'
 
 workflow FEATURE_SELECTION {
     take:

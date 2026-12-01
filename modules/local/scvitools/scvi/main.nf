@@ -13,7 +13,7 @@ process SCVITOOLS_SCVI {
             : 'community.wave.seqera.io/library/python_scvi-tools_pyarrow_pytorch-cpu:f0c65d8a2e3eacb6')}"
 
     input:
-    tuple val(meta), path(h5ad, arity: 1)
+    tuple val(meta), path(h5ad, arity: 1, stageAs: 'input/query.h5ad')
     tuple val(meta2), path(reference_model, stageAs: 'reference_model/model.pt')
     val batch_col
     val categorical_covariates
@@ -37,10 +37,6 @@ process SCVITOOLS_SCVI {
 
     script:
     prefix = task.ext.prefix ?: "${meta.id}"
-
-    if ("${h5ad}" == "${prefix}.h5ad") {
-        error("Input and output names are the same, set prefix in module configuration to disambiguate!")
-    }
     template('scvi.py')
 
     stub:

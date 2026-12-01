@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process ADATA_UNIFY"
-    script "modules/local/adata/unify/main.nf"
+    script "../main.nf"
     process "ADATA_UNIFY"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "adata"
+    tag "adata/unify"
 
     // ============================================================================
     // 1. COUNTS LAYER VARIATIONS
@@ -49,11 +52,9 @@ nextflow_process {
                 assert obs.get("ambient_correction_method").unique() == ["none"].toSet()
                 assert obs.get("analysis_counts_source").unique() == ["raw_counts"].toSet()
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -92,11 +93,9 @@ nextflow_process {
                 assert "raw_counts" in layers
                 assert layers.size() == 1
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -130,7 +129,9 @@ nextflow_process {
             assert adata.layers.size() == 1
             assert adata.obs.get("ambient_correction_method").unique() == ["none"].toSet()
             assert adata.obs.get("analysis_counts_source").unique() == ["raw_counts"].toSet()
-            assert snapshot(process.out, adata.yaml).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -168,7 +169,9 @@ nextflow_process {
             assert adata.obs.get("analysis_counts_source").unique() == ["raw_counts"].toSet()
             assert adata.n_obs == adata.obs.rownames.size()
             assert adata.n_vars == adata.var.rownames.size()
-            assert snapshot(process.out, adata.yaml).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -204,7 +207,9 @@ nextflow_process {
             assert adata.layers.size() == 2
             assert adata.obs.get("ambient_correction_method").unique() == ["decontx"].toSet()
             assert adata.obs.get("analysis_counts_source").unique() == ["ambient_corrected_decontx"].toSet()
-            assert snapshot(process.out, adata.yaml).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -263,7 +268,9 @@ nextflow_process {
             assert adata.obs.get("ambient_correction_method").unique() == ["scar"].toSet()
             assert adata.obs.get("analysis_counts_source").unique() == ["ambient_corrected_scar"].toSet()
             assert adata.var.rownames.toUnique().size() == adata.var.rownames.size()
-            assert snapshot(process.out, adata.yaml).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -358,11 +365,9 @@ nextflow_process {
         then {
             def adata = anndata(process.out.h5ad[0][1])
             assert process.success
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -397,11 +402,9 @@ nextflow_process {
             with(adata) {
                 assert "original_index" in var.colnames
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -439,11 +442,9 @@ nextflow_process {
             assert process.success
             assert adata.var.rownames.toUnique().size() == adata.var.rownames.size()
             assert adata.n_vars == 120
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -477,11 +478,9 @@ nextflow_process {
             assert process.success
             assert adata.var.rownames.toUnique().size() == adata.var.rownames.size()
             assert adata.n_vars == 120
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -515,11 +514,9 @@ nextflow_process {
             assert process.success
             assert adata.var.rownames.toUnique().size() == adata.var.rownames.size()
             assert adata.n_vars == 120
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -553,11 +550,9 @@ nextflow_process {
             assert process.success
             assert adata.var.rownames.toUnique().size() == adata.var.rownames.size()
             assert adata.n_vars == 128
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -599,11 +594,9 @@ nextflow_process {
                 assert var.rownames.toUnique().size() == var.rownames.size()
                 assert n_vars == 120
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -644,11 +637,9 @@ nextflow_process {
                 assert !("batch_id" in obs.colnames)
                 assert obs.get("batch").unique().every { it.contains("_test") }
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -684,11 +675,9 @@ nextflow_process {
                 assert "batch" in obs.colnames
                 assert obs.get("batch").unique().every { it.contains("_test") }
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -724,11 +713,9 @@ nextflow_process {
                 assert "batch" in obs.colnames
                 assert obs.get("batch").unique().every { it == "test_test" }
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -800,11 +787,9 @@ nextflow_process {
                 assert !("cell_type" in obs.colnames)
                 assert obs.get("label").unique().size() > 0
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -840,11 +825,9 @@ nextflow_process {
                 assert "label" in obs.colnames
                 assert obs.get("label").unique().size() > 0
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -880,11 +863,9 @@ nextflow_process {
                 assert "label" in obs.colnames
                 assert obs.get("label").unique().every { it == "Unknown" }
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -920,11 +901,9 @@ nextflow_process {
                 assert "label" in obs.colnames
                 assert "Unknown" in obs.get("label").unique()
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -960,11 +939,9 @@ nextflow_process {
                 assert "label" in obs.colnames
                 assert "Unknown" in obs.get("label").unique()
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -1001,11 +978,9 @@ nextflow_process {
                 // Labels should be normalized (no spaces, dashes, special chars)
                 assert obs.get("label").unique().every { !it.contains(" ") && !it.contains("-") && !it.contains("+") }
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -1077,11 +1052,9 @@ nextflow_process {
                 assert !("disease_state" in obs.colnames)
                 assert obs.get("condition").unique().size() > 0
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -1117,11 +1090,9 @@ nextflow_process {
                 assert "condition" in obs.colnames
                 assert obs.get("condition").unique().size() > 0
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -1157,11 +1128,9 @@ nextflow_process {
                 assert "condition" in obs.colnames
                 assert obs.get("condition").unique().every { it == "Unknown" }
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -1221,6 +1190,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"])).match() }
+            )
             def adata = anndata(process.out.h5ad[0][1])
             assert adata.obs.get("donor").unique() == ["sample_0", "sample_1"].toSet()
             assert adata.obs.get("batch").unique() == ["sample_0_test", "sample_1_test"].toSet()
@@ -1253,6 +1225,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"])).match() }
+            )
             def adata = anndata(process.out.h5ad[0][1])
             assert adata.obs.get("condition").unique() == ["Healthy", "Disease", "Treated"].toSet()
             assert adata.obs.get("batch").unique() == ["Healthy_test", "Disease_test", "Treated_test"].toSet()
@@ -1285,6 +1260,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"])).match() }
+            )
             def adata = anndata(process.out.h5ad[0][1])
             assert adata.obs.get("condition").unique() == ["Healthy", "Disease", "Treated"].toSet()
             assert adata.obs.get("batch").unique() == ["test_test"].toSet()
@@ -1353,11 +1331,9 @@ nextflow_process {
                 assert "donor" in obs.colnames
                 assert obs.get("donor").unique().every { it == "unknown" }
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -1424,11 +1400,9 @@ nextflow_process {
         then {
             def adata = anndata(process.out.h5ad[0][1])
             assert process.success
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -1460,11 +1434,9 @@ nextflow_process {
         then {
             def adata = anndata(process.out.h5ad[0][1])
             assert process.success
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -1504,11 +1476,9 @@ nextflow_process {
                 // All cell names should be prefixed
                 assert obs.rownames.every { it.startsWith("test_") }
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -1545,11 +1515,9 @@ nextflow_process {
                 assert "sample_original" in obs.colnames
                 assert obs.get("sample").unique().every { it == "test" }
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -1585,11 +1553,9 @@ nextflow_process {
                 assert "sample" in obs.colnames
                 assert obs.get("sample").unique().every { it == "test" }
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -1632,11 +1598,9 @@ nextflow_process {
                 assert "raw_counts" in layers
                 assert layers.size() == 1
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -1682,11 +1646,9 @@ nextflow_process {
                 assert "raw_counts" in layers
                 assert layers.size() == 1
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -1728,11 +1690,9 @@ nextflow_process {
                 assert "raw_counts" in layers
                 assert layers.size() == 1
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
     }
 
@@ -1769,7 +1729,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
     }
 

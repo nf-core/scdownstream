@@ -12,12 +12,14 @@ tools:
       documentation: "https://github.com/theislab/anndata2ri"
       tool_dev_url: "https://github.com/theislab/anndata2ri"
       licence: ["GPL-3.0-or-later"]
+      identifier: ""
   - "seurat":
       description: "R toolkit for single-cell genomics"
       homepage: "https://satijalab.org/seurat/"
       documentation: "https://satijalab.org/seurat/"
       tool_dev_url: "https://github.com/satijalab/seurat"
       licence: ["MIT"]
+      identifier: ""
 
 input:
   - - meta:
@@ -51,8 +53,15 @@ output:
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: http://edamontology.org/format_3750
-
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

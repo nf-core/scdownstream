@@ -12,12 +12,14 @@ tools:
       documentation: "https://scanpy.readthedocs.io"
       tool_dev_url: "https://github.com/scverse/scanpy"
       licence: ["BSD-3-Clause"]
+      identifier: ""
   - "leidenalg":
       description: "Leiden community detection algorithm"
       homepage: "https://github.com/vtraag/leidenalg"
       documentation: "https://leidenalg.readthedocs.io"
       tool_dev_url: "https://github.com/vtraag/leidenalg"
       licence: ["GPL-3.0-or-later"]
+      identifier: ""
 
 input:
   - - meta:
@@ -27,8 +29,9 @@ input:
         type: file
         description: AnnData object in h5ad format with a neighbour graph
         pattern: "*.{h5ad}"
+        ontologies: []
   - resolution:
-      type: number
+      type: float
       description: Leiden clustering resolution
   - key_added:
       type: string
@@ -42,31 +45,47 @@ output:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: AnnData with Leiden cluster labels
           pattern: "*.h5ad"
+          ontologies: []
   obs:
-    - "*.parquet":
+    - ${prefix}.parquet:
         type: file
         description: Parquet obs with Leiden cluster labels and an explicit __index__ column
         pattern: "*.parquet"
+        ontologies: []
   plots:
-    - "*.png":
+    - ${prefix}.png:
         type: file
         description: Optional UMAP plot coloured by clusters
         pattern: "*.png"
+        ontologies: []
   multiqc_files:
-    - "*_mqc.json":
+    - ${prefix}_mqc.json:
         type: file
         description: Optional MultiQC custom content for the UMAP plot
         pattern: "*_mqc.json"
+        ontologies:
+          - edam: http://edamontology.org/format_3464 # JSON
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

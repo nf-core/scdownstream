@@ -1,0 +1,387 @@
+Changes in component 'nf-core/soupx'
+Changes in 'soupx/meta.yml':
+--- modules/nf-core/soupx/meta.yml
++++ modules/nf-core/soupx/meta.yml
+@@ -1,57 +1,47 @@
+ name: "soupx"
+-description: |
+-  Estimation and removal of cell free mRNA contamination in droplet based single cell RNA-seq data.
+-
+-  The filtered counts are preprocessed with Seurat (LogNormalize, PCA, kNN graph, clustering) to
+-  provide cluster assignments to SoupX, which then estimates per-cluster contamination and adjusts
+-  counts. The adjusted counts are written to the output H5AD as an `ambient` layer.
+-
++description: Estimate and remove ambient RNA contamination with SoupX
+ keywords:
++  - ambient-rna
++  - decontamination
+   - single-cell
+-  - transcriptomics
+-  - ambient
++  - scrnaseq
+ tools:
+   - "soupx":
+-      description: "Estimation and removal of cell free mRNA contamination in droplet based single cell RNA-seq data"
+-      documentation: "https://rawcdn.githack.com/constantAmateur/SoupX/204b602418df12e9fdb4b68775a8b486c6504fe4/inst/doc/pbmcTutorial.html"
++      description: "SoupX removes ambient RNA contamination from droplet-based scRNA-seq"
++      homepage: "https://github.com/constantAmateur/SoupX"
++      documentation: "https://cran.r-project.org/web/packages/SoupX/vignettes/SoupX.html"
+       tool_dev_url: "https://github.com/constantAmateur/SoupX"
+-      doi: "10.1093/gigascience/giaa151"
+-      licence: ["MIT"]
+-      identifier: ""
++      licence: ["GPL-2.0"]
++      identifier: biotools:soupx
+ 
+ input:
+   - - meta:
+         type: map
+         description: |
+           Groovy Map containing sample information
+-          e.g. `[ id:'sample1', single_end:false ]`
+-
+-    - h5ad_filtered:
++          e.g. `[ id:'sample1' ]`
++    - h5ad:
+         type: file
+-        description: filtered H5AD file (after CellRanger filtering)
++        description: Filtered AnnData object in h5ad format
+         pattern: "*.h5ad"
+         ontologies:
+-          - edam: "http://edamontology.org/format_3590" # HDF5
+-
+-    - h5ad_raw:
++          - edam: http://edamontology.org/format_3590
++    - raw:
+         type: file
+-        description: raw H5AD file (before CellRanger filtering)
++        description: Raw (unfiltered) AnnData object used to estimate the
++          ambient soup
+         pattern: "*.h5ad"
+         ontologies:
+-          - edam: "http://edamontology.org/format_3590" # HDF5
+-  - npcs:
+-      type: integer
+-      description: |
+-        Number of principal components for Seurat PCA (also controls FindNeighbors dims = 1:npcs).
+-  - cluster_algorithm:
+-      type: integer
+-      description: |
+-        Seurat FindClusters algorithm identifier passed to `FindClusters(algorithm = ...)`.
+-        Valid values:
+-          - 1: louvain
+-          - 2: louvain_multilevel
+-          - 3: slm
+-          - 4: leiden
++          - edam: http://edamontology.org/format_3590
++  - cluster_resolution:
++      type: float
++      description: Clustering resolution used when estimating contamination
++  - input_layer:
++      type: string
++      description: AnnData layer containing raw counts (`X` or a layer name)
++  - output_layer:
++      type: string
++      description: AnnData layer name for corrected counts
+ 
+ output:
+   h5ad:
+@@ -59,33 +49,55 @@
+           type: map
+           description: |
+             Groovy Map containing sample information
+-            e.g. `[ id:'sample1', single_end:false ]`
+-      - "*.h5ad":
++            e.g. `[ id:'sample1' ]`
++      - ${prefix}.h5ad:
+           type: file
+-          description: H5AD anndata object with ambient RNA removed
++          description: AnnData object with SoupX-corrected counts in the
++            output layer
+           pattern: "*.h5ad"
+           ontologies:
+-            - edam: "http://edamontology.org/format_3590" # HDF5
+-
+-  versions_soupx:
++            - edam: http://edamontology.org/format_3590
++  versions:
+     - versions.yml:
+         type: file
+         description: File containing software versions
+-        pattern: "versions.yml"
++        pattern: versions.yml
+         ontologies:
+-          - edam: "http://edamontology.org/format_3750" # YAML
+-
++          - edam: http://edamontology.org/format_3750
+ topics:
+   versions:
+     - versions.yml:
+         type: file
+         description: File containing software versions
+-        pattern: "versions.yml"
++        pattern: versions.yml
+         ontologies:
+-          - edam: "http://edamontology.org/format_3750" # YAML
+-
++          - edam: http://edamontology.org/format_3750
+ authors:
+   - "@LeonHafner"
++  - "@nictru"
+ maintainers:
+-  - "@LeonHafner"
+   - "@nictru"
++containers:
++  docker:
++    linux/amd64:
++      name: community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_r-seurat_r-soupx:d3ea3dd024a891ec
++      build_id: bd-d3ea3dd024a891ec_1
++      scan_id: sc-b12a661487458aeb_1
++    linux/arm64:
++      name: community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_r-seurat_r-soupx:2a8d199044a92000
++      build_id: bd-2a8d199044a92000_1
++      scan_id: sc-2ff53f9f61d4f2be_1
++  singularity:
++    linux/arm64:
++      name: oras://community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_r-seurat_r-soupx:db0390f4ad8517b4
++      build_id: bd-db0390f4ad8517b4_1
++      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/98/9881bb95c3f961896f6b07b8295acd21e646f57806de9b87987d8b93ab8b3a00/data
++    linux/amd64:
++      name: oras://community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_r-seurat_r-soupx:e00aeb417f2d96b2
++      build_id: bd-e00aeb417f2d96b2_1
++      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/0c/0c0b6325579ee627b224b0cef44121927d9fb5535981b1bbfe028472d3527cd0/data
++  conda:
++    linux/amd64:
++      lock_file: modules/nf-core/soupx/.conda-lock/linux_amd64-bd-d3ea3dd024a891ec_1.txt
++    linux/arm64:
++      lock_file: modules/nf-core/soupx/.conda-lock/linux_arm64-bd-2a8d199044a92000_1.txt
+
+Changes in 'soupx/main.nf':
+--- modules/nf-core/soupx/main.nf
++++ modules/nf-core/soupx/main.nf
+@@ -1,49 +1,33 @@
+-// Copyright (c) the nf-core community under an open-source MIT license.
+-// See https://github.com/nf-core/modules for full license, file patching instructions and upstream contributing.
+-
+ process SOUPX {
+-    tag "$meta.id"
++    tag "${meta.id}"
+     label 'process_medium'
+ 
+     conda "${moduleDir}/environment.yml"
+-    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f7/f7934a95be2b2e704032cadba8f19685f32d1cebc8febad71e20b43c4f896a7f/data':
+-        'community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_r-base_r-leidenbase_pruned:4e3c0f41d63a217a' }"
++    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
++        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/0c/0c0b6325579ee627b224b0cef44121927d9fb5535981b1bbfe028472d3527cd0/data'
++        : 'community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-rhdf5_r-seurat_r-soupx:d3ea3dd024a891ec'}"
+ 
+     input:
+-    tuple val(meta), path(h5ad_filtered), path(h5ad_raw)
+-    val(npcs)
+-    val(cluster_algorithm)
++    tuple val(meta), path(h5ad, stageAs: 'filtered/*'), path(raw, stageAs: 'raw/*')
++    val cluster_resolution
++    val input_layer
++    val output_layer
+ 
+     output:
+-    tuple val(meta), path("*.h5ad"), emit: h5ad
+-    path "versions.yml"            , emit: versions_soupx, topic: versions
++    tuple val(meta), path("${prefix}.h5ad"), emit: h5ad
++    path "versions.yml", emit: versions, topic: versions
+ 
+     when:
+     task.ext.when == null || task.ext.when
+ 
+     script:
+-    prefix = task.ext.prefix ?: "${meta.id}_soupx"
+-    if ("${h5ad_filtered}" == "${prefix}.h5ad" || "${h5ad_raw}" == "${prefix}.h5ad") {
+-        error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
+-    }
+-    template 'soupx.R'
++    prefix = task.ext.prefix ?: "${meta.id}"
++    template('soupx.R')
+ 
+     stub:
+-    prefix = task.ext.prefix ?: "${meta.id}_soupx"
+-    if ("${h5ad_filtered}" == "${prefix}.h5ad" || "${h5ad_raw}" == "${prefix}.h5ad") {
+-        error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
+-    }
++    prefix = task.ext.prefix ?: "${meta.id}"
+     """
+-    touch ${prefix}.h5ad
+-
+-    cat <<-END_VERSIONS > versions.yml
+-    "${task.process}":
+-        r-base: \$(Rscript -e "cat(as.character(getRversion()))")
+-        soupx: \$(Rscript -e "suppressMessages(library(SoupX)); cat(as.character(packageVersion('SoupX')))")
+-        anndatar: \$(Rscript -e "suppressMessages(library(anndataR)); cat(as.character(packageVersion('anndataR')))")
+-        seurat: \$(Rscript -e "suppressMessages(library(Seurat)); cat(as.character(packageVersion('Seurat')))")
+-        leidenbase: \$(Rscript -e "suppressMessages(library(leidenbase)); cat(as.character(packageVersion('leidenbase')))")
+-    END_VERSIONS
++    touch "${prefix}.h5ad"
++    touch versions.yml
+     """
+ }
+
+Changes in 'soupx/environment.yml':
+--- modules/nf-core/soupx/environment.yml
++++ modules/nf-core/soupx/environment.yml
+@@ -2,9 +2,7 @@
+   - conda-forge
+   - bioconda
+ dependencies:
+-  - bioconda::bioconductor-anndatar=1.0.2
+-  - bioconda::bioconductor-rhdf5=2.54.1
+-  - conda-forge::r-base=4.5.3
+-  - conda-forge::r-leidenbase=0.1.36
+-  - conda-forge::r-seurat=5.4.0
++  - bioconda::bioconductor-anndatar=1.2.3
++  - bioconda::bioconductor-rhdf5=2.56.1
++  - conda-forge::r-seurat=5.5.1
+   - conda-forge::r-soupx=1.6.2
+
+Changes in 'soupx/templates/soupx.R':
+--- modules/nf-core/soupx/templates/soupx.R
++++ modules/nf-core/soupx/templates/soupx.R
+@@ -1,69 +1,78 @@
+ #!/usr/bin/env Rscript
+ 
+-suppressPackageStartupMessages({
+-    library(anndataR)
+-    library(Seurat)
+-    library(Matrix)
+-    library(SoupX)
+-})
++library(SoupX)
++library(anndataR)
++library(Seurat)
+ 
+-set.seed(0)
++# Read the AnnData objects and convert directly to Seurat
++adata <- read_h5ad("${h5ad}")
++seu <- adata\$as_Seurat(x_mapping = "counts")
+ 
+-# Template-interpolated by main.nf
+-h5ad_filtered <- "${h5ad_filtered}"
+-h5ad_raw      <- "${h5ad_raw}"
+-prefix        <- "${prefix}"
+-npcs              <- as.integer(${npcs})
+-cluster_algorithm <- as.integer(${cluster_algorithm})
+-valid_algorithms  <- c(1L, 2L, 3L, 4L)
+-if (!cluster_algorithm %in% valid_algorithms) {
+-    stop(paste0(
+-        "Invalid cluster_algorithm ", cluster_algorithm,
+-        ". Must be one of: 1 (louvain), 2 (louvain_multilevel), 3 (slm), 4 (leiden)."
+-    ))
++# Read the raw AnnData object
++adata_raw <- read_h5ad("${raw}")
++seu_raw <- adata_raw\$as_Seurat(x_mapping = "counts")
++
++# Get layer to use (default to "X" if not specified)
++use_layer <- "${input_layer}"
++if (use_layer != "X") {
++    if (use_layer %in% names(adata\$layers)) {
++        # Replace counts in the Seurat object with the specified layer
++        counts_matrix <- t(adata\$layers[[use_layer]])
++        rownames(counts_matrix) <- rownames(seu)
++        colnames(counts_matrix) <- colnames(seu)
++        seu[["RNA"]] <- CreateAssayObject(counts = counts_matrix)
++    } else {
++        stop(paste("Layer", use_layer, "not found in AnnData object"))
++    }
+ }
+ 
+-adata     <- read_h5ad(h5ad_filtered)
+-adata_raw <- read_h5ad(h5ad_raw)
++# Preprocessing with Seurat workflow
++seu <- NormalizeData(seu)
++seu <- FindVariableFeatures(seu)
++seu <- ScaleData(seu)
++seu <- RunPCA(seu)
++seu <- FindNeighbors(seu)
++seu <- FindClusters(seu, resolution = ${cluster_resolution})
++soupx_groups <- Idents(seu)
+ 
+-# anndata stores cells x genes; Seurat/SoupX expect genes x cells
+-counts_filt <- t(adata\$X)
+-counts_raw  <- t(adata_raw\$X)
++# Create SoupChannel
++data <- GetAssayData(seu, layer = "counts")
++data_raw <- GetAssayData(seu_raw, layer = "counts")
++sc <- SoupChannel(data_raw, data, calcSoupProfile = FALSE)
+ 
+-if (sum(counts_filt) == 0) stop("Filtered counts matrix is empty - cannot run SoupX.")
++# Set soup profile - following SoupX vignette approach
++soupProf <- data.frame(
++    row.names = rownames(data),
++    est = rowSums(data)/sum(data),
++    counts = rowSums(data)
++)
++sc <- setSoupProfile(sc, soupProf)
+ 
+-srt <- CreateSeuratObject(counts = counts_filt)
+-srt <- NormalizeData(srt, normalization.method = "LogNormalize", verbose = FALSE)
+-srt <- FindVariableFeatures(srt, verbose = FALSE)
+-srt <- ScaleData(srt, verbose = FALSE)
+-srt <- RunPCA(srt, npcs = npcs, verbose = FALSE)
+-srt <- FindNeighbors(srt, dims = 1:npcs, verbose = FALSE)
+-srt <- FindClusters(srt, algorithm = cluster_algorithm, verbose = FALSE)
++# Set clusters and estimate contamination
++sc <- setClusters(sc, soupx_groups)
++sc <- autoEstCont(sc, doPlot = FALSE)
+ 
+-soupx_groups <- setNames(as.character(Idents(srt)), colnames(srt))
+-rm(srt); gc()
+-
+-sc <- SoupChannel(counts_raw, counts_filt, calcSoupProfile = FALSE)
+-soup_prof <- data.frame(
+-    row.names = rownames(counts_filt),
+-    est       = rowSums(counts_filt) / sum(counts_filt),
+-    counts    = rowSums(counts_filt)
+-)
+-sc  <- setSoupProfile(sc, soup_prof)
+-sc  <- setClusters(sc, soupx_groups)
+-sc  <- autoEstCont(sc, doPlot = FALSE)
++# Adjust counts
+ out <- adjustCounts(sc, roundToInt = FALSE)
+ 
+-adata\$layers[["ambient"]] <- t(out)
+-write_h5ad(adata, paste0(prefix, ".h5ad"))
++# Update the original AnnData object with ambient layer
++if ("${output_layer}" == "X") {
++    adata\$X <- t(out)
++} else {
++    adata\$layers[["${output_layer}"]] <- t(out)
++}
+ 
+-# versions.yml
+-versions <- c(
+-    '"${task.process}":',
+-    paste0("    r-base: ",     as.character(getRversion())),
+-    paste0("    soupx: ",      as.character(packageVersion("SoupX"))),
+-    paste0("    anndatar: ",   as.character(packageVersion("anndataR"))),
+-    paste0("    seurat: ",     as.character(packageVersion("Seurat"))),
+-    paste0("    leidenbase: ", as.character(packageVersion("leidenbase")))
++# Save the output
++write_h5ad(adata, "${prefix}.h5ad", compression = "gzip")
++
++# Write version information
++writeLines(
++    c(
++        '"${task.process}":',
++        paste('    r:', paste(R.Version()\$major, R.Version()\$minor, sep = ".")),
++        paste('    anndataR:', as.character(packageVersion('anndataR'))),
++        paste('    SoupX:', as.character(packageVersion('SoupX'))),
++        paste('    Seurat:', as.character(packageVersion('Seurat')))
++    ),
++    'versions.yml'
+ )
+-writeLines(versions, "versions.yml")
+
+'modules/nf-core/soupx/tests/main.nf.test' is unchanged
+'modules/nf-core/soupx/tests/main.nf.test.snap' is unchanged
+'modules/nf-core/soupx/.conda-lock/linux_amd64-bd-d3ea3dd024a891ec_1.txt' was created
+'modules/nf-core/soupx/.conda-lock/linux_arm64-bd-2a8d199044a92000_1.txt' was created
+************************************************************

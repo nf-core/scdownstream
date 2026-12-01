@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test doublet overlap plotting on small inputs"
-    script "modules/local/custom/doubletremoval/main.nf"
+    script "../main.nf"
     process "CUSTOM_DOUBLETREMOVAL"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "custom"
+    tag "custom/doubletremoval"
 
     test("Should report zero positive votes") {
         when {
@@ -26,6 +29,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "obs", "multiqc_files"])).match() }
+            )
             def adata = anndata(process.out.h5ad[0][1])
             assert adata.obs.index.values == (0..<128).collect { String.format('cell_%03d', it) }
             assert path(process.out.multiqc_files[0]).exists()

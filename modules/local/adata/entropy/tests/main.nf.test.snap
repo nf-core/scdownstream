@@ -2,12 +2,26 @@
     "Should compute finite entropy in [0,1] for multi-label case": {
         "content": [
             {
-                "ADATA_ENTROPY": {
-                    "pyarrow": "21.0.0",
-                    "python": "3.13.12",
-                    "scanpy": "1.13.0",
-                    "scipy": "1.18.1"
-                }
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_entropy.h5ad"
+                    ]
+                ],
+                "multiqc_files": [
+                    
+                ],
+                "obs": [
+                    "test_entropy.parquet"
+                ],
+                "plots": [
+                    
+                ],
+                "versions": [
+                    "versions.yml:md5,a1d4112306a106a5cb3ee41ad5dcbf6d"
+                ]
             },
             {
                 "n_obs": 768,
@@ -63,21 +77,35 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-23T11:33:23.044390112",
+        "timestamp": "2026-11-30T20:32:56.535435299",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should compute exactly 0.0 entropy for single observed label": {
         "content": [
             {
-                "ADATA_ENTROPY": {
-                    "pyarrow": "21.0.0",
-                    "python": "3.13.12",
-                    "scanpy": "1.13.0",
-                    "scipy": "1.18.1"
-                }
+                "h5ad": [
+                    [
+                        {
+                            "id": "single"
+                        },
+                        "single_entropy.h5ad"
+                    ]
+                ],
+                "multiqc_files": [
+                    
+                ],
+                "obs": [
+                    "single_entropy.parquet"
+                ],
+                "plots": [
+                    
+                ],
+                "versions": [
+                    "versions.yml:md5,a1d4112306a106a5cb3ee41ad5dcbf6d"
+                ]
             },
             {
                 "n_obs": 384,
@@ -132,35 +160,15 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-23T11:34:20.380897457",
+        "timestamp": "2026-11-30T20:33:50.7323662",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test_entropy.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    "test_entropy.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "2": [
-                    "test_entropy.png:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "3": [
-                    "test_entropy_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "4": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "h5ad": [
                     [
                         {
@@ -170,23 +178,23 @@
                     ]
                 ],
                 "multiqc_files": [
-                    "test_entropy_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    
                 ],
                 "obs": [
                     "test_entropy.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "plots": [
-                    "test_entropy.png:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    
                 ],
                 "versions": [
                     "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ]
             }
         ],
-        "timestamp": "2026-11-15T15:38:28.546350022",
+        "timestamp": "2026-11-30T20:37:43.760599324",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

@@ -12,6 +12,7 @@ tools:
       documentation: "https://decoupler.readthedocs.io/"
       tool_dev_url: "https://github.com/saezlab/decoupler-py"
       licence: ["GPL-3.0"]
+      identifier: ""
 
 input:
   - - meta:
@@ -25,10 +26,13 @@ input:
           and `stratum` columns. The `stat` column is used when present, otherwise the signed
           -log10 p-value.
         pattern: "*.parquet"
+        ontologies: []
   - networks:
       type: file
       description: Networks from DECOUPLER_NETWORK; the file stem names the resource
       pattern: "*.tsv"
+      ontologies:
+        - edam: http://edamontology.org/format_3475 # TSV
   - method:
       type: string
       description: decoupler method name, for example `ulm`, `mlm`, `viper` or `aucell`
@@ -41,33 +45,49 @@ output:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "${prefix}_enrichment.parquet":
+      - ${prefix}_enrichment.parquet:
           type: file
           description: |
-            Long table with `resource`, `source`, `score`, `padj`, `stratum`, `contrast`, `group`
+            Optional long table with `resource`, `source`, `score`, `padj`, `stratum`, `contrast`, `group`
             and `de_method` columns
           pattern: "*_enrichment.parquet"
+          ontologies: []
   uns:
-    - "${prefix}_decoupler_enrichment.pkl":
+    - ${prefix}_decoupler_enrichment.pkl:
         type: file
         description: Pickled dict of enrichment tables keyed by network, stored in `uns`
         pattern: "*_decoupler_enrichment.pkl"
+        ontologies: []
   plots:
-    - "*_enrichment.png":
+    - ${prefix}_*_enrichment.png:
         type: file
-        description: Dot plot of the top sources per stratum and contrast
+        description: Optional dot plot of the top sources per stratum and contrast
         pattern: "*_enrichment.png"
+        ontologies: []
   multiqc_files:
-    - "*_mqc.json":
+    - ${prefix}_*_enrichment_mqc.json:
         type: file
-        description: MultiQC custom content with the embedded dot plot
+        description: Optional multiQC custom content with the embedded dot plot
         pattern: "*_mqc.json"
+        ontologies:
+          - edam: http://edamontology.org/format_3464 # JSON
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

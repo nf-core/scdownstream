@@ -19,8 +19,8 @@ process LIANA_BYSAMPLE {
     val species
 
     output:
-    tuple val(meta), path("*.csv.gz"), emit: results, optional: true
-    tuple val(meta), path("*_contexts.tsv"), emit: contexts, optional: true
+    tuple val(meta), path("${prefix}.csv.gz"), emit: results, optional: true
+    tuple val(meta), path("${prefix}_contexts.tsv"), emit: contexts, optional: true
     path "versions.yml", emit: versions, topic: versions
 
     when:

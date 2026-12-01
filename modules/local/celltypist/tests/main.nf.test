@@ -1,11 +1,13 @@
 nextflow_process {
 
     name "Test Process CELLTYPES_CELLTYPIST"
-    script "modules/local/celltypist/main.nf"
+    script "../main.nf"
     process "CELLTYPES_CELLTYPIST"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "celltypist"
 
     test("Should run without failures") {
 
@@ -50,10 +52,9 @@ nextflow_process {
             assert rows.collect { it.__index__ } == adata.obs.index.values.toList()
             assert rows.collect { it[label] } == adata.obs.get(label).data.toList()
             assert rows.collect { it[confidence] } == adata.obs.get(confidence).data.toList()
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.obs.colnames
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "obs"]), adata.obs.colnames).match() }
+            )
         }
 
     }
@@ -86,10 +87,9 @@ nextflow_process {
                 assert "annotation:celltypist:Adult_COVID19_PBMC:per_cell:confidence" in obs.colnames
             }
             assert path(process.out.obs[0][1]).parquet.rowCount == adata.n_obs
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.obs.colnames
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "obs"]), adata.obs.colnames).match() }
+            )
         }
 
     }
@@ -152,10 +152,9 @@ nextflow_process {
                 'annotation:celltypist:Immune_All_Low:per_cell',
                 'annotation:celltypist:Immune_All_Low:per_cell:confidence'
             ]
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.obs.colnames
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "obs"]), adata.obs.colnames).match() }
+            )
         }
 
     }
@@ -211,7 +210,9 @@ nextflow_process {
         then {
             assert process.success
 
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

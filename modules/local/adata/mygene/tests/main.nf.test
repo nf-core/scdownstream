@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process ADATA_MYGENE"
-    script "modules/local/adata/mygene/main.nf"
+    script "../main.nf"
     process "ADATA_MYGENE"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "adata"
+    tag "adata/mygene"
 
     test("Should run without failures") {
 
@@ -33,11 +36,9 @@ nextflow_process {
                 assert process.success
                 def adata = anndata(process.out.h5ad[0][1])
                 assert "symbols" in adata.var.colnames
-                assert snapshot(
-                    process.out,
-                    path(process.out.versions[0]).yaml,
-                    adata.yaml
-                ).match()
+                assertAll(
+                    { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+                )
             }
         }
 
@@ -67,7 +68,9 @@ nextflow_process {
         then {
             assert process.success
 
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

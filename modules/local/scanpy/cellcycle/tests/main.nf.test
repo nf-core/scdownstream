@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process SCANPY_CELLCYCLE"
-    script "modules/local/scanpy/cellcycle/main.nf"
+    script "../main.nf"
     process "SCANPY_CELLCYCLE"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "scanpy"
+    tag "scanpy/cellcycle"
 
     test("Should run without failures - human") {
 
@@ -46,11 +49,9 @@ nextflow_process {
             ['S_score', 'G2M_score', 'phase'].each { column ->
                 assert rows.collect { it[column] } == adata.obs.get(column).data.toList()
             }
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
 
     }
@@ -80,7 +81,9 @@ nextflow_process {
         then {
             assert process.success
 
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

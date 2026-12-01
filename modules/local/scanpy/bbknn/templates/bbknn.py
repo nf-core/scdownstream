@@ -33,9 +33,12 @@ if log_normalize:
 
 sc.tl.pca(adata, layer=analysis_layer)
 
+batch_sizes = adata.obs.groupby("${batch_col}", observed=True).size()
+neighbors_within_batch = min(25 if adata.n_obs >= 100_000 else 3, int(batch_sizes.min()))
+
 sc.pp.bbknn(
     adata,
-    neighbors_within_batch=25 if adata.n_obs >= 100_000 else 3,
+    neighbors_within_batch=neighbors_within_batch,
     batch=A.obs["${batch_col}"],
     use=A.obsm["X_pca"],
     rng=0,

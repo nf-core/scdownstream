@@ -12,6 +12,7 @@ tools:
       documentation: "https://docs.scvi-tools.org"
       tool_dev_url: "https://github.com/scverse/scvi-tools"
       licence: ["BSD-3-Clause"]
+      identifier: ""
 
 input:
   - - meta:
@@ -34,6 +35,7 @@ input:
         type: file
         description: Optional scVI reference model for query mapping
         pattern: "*.pt"
+        ontologies: []
   - batch_col:
       type: string
       description: obs column containing the batch covariate
@@ -74,7 +76,7 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: AnnData with scVI latent embedding
           pattern: "*.h5ad"
@@ -86,23 +88,32 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*_model/model.pt":
+      - ${prefix}_model/model.pt:
           type: file
           description: Trained scVI model
           pattern: "*_model/model.pt"
+          ontologies: []
   obsm:
-    - "X_*.parquet":
+    - X_${prefix}.parquet:
         type: file
         description: Parquet scVI latent embedding matrix with explicit __index__ cell identifiers
         pattern: "X_*.parquet"
+        ontologies: []
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: http://edamontology.org/format_3750
-
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

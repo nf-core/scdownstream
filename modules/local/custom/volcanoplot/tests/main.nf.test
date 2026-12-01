@@ -1,11 +1,16 @@
 nextflow_process {
 
     name "Test Process CUSTOM_VOLCANOPLOT"
-    script "modules/local/custom/volcanoplot/main.nf"
+    script "../main.nf"
     process "CUSTOM_VOLCANOPLOT"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "custom"
+    tag "custom/volcanoplot"
+    tag "scanpy"
+    tag "scanpy/rankgenesgroups"
 
     test("Should preserve comparison identities and skip missing statistics") {
 
@@ -31,6 +36,9 @@ nextflow_process {
 
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["plots", "multiqc_files"])).match() }
+            )
             assert process.out.versions.size() == 8
             assert process.out.plots.size() == 7
             assert process.out.multiqc_files.size() == 7
@@ -97,9 +105,9 @@ nextflow_process {
             assert process.out.multiqc_files
             assert process.out.plots.flatten().any { file(it).name == "test_characteristic_genes_volcano.png" }
             assert process.out.multiqc_files.flatten().any { file(it).name == "test_characteristic_genes_volcano_mqc.json" }
-            assert snapshot(
-                path(process.out.versions[0]).yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["plots", "multiqc_files"])).match() }
+            )
         }
 
     }
@@ -147,9 +155,9 @@ nextflow_process {
             assert process.out.multiqc_files
             assert process.out.plots.flatten().any { file(it).name == "test_characteristic_genes_volcano.png" }
             assert process.out.multiqc_files.flatten().any { file(it).name == "test_characteristic_genes_volcano_mqc.json" }
-            assert snapshot(
-                path(process.out.versions[0]).yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["plots", "multiqc_files"])).match() }
+            )
         }
 
     }
@@ -194,7 +202,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

@@ -12,6 +12,7 @@ tools:
       documentation: "https://scanpy.readthedocs.io"
       tool_dev_url: "https://github.com/scverse/scanpy"
       licence: ["BSD-3-Clause"]
+      identifier: ""
 
 input:
   - - meta:
@@ -21,6 +22,7 @@ input:
         type: file
         description: AnnData object in h5ad format with per-cell annotations
         pattern: "*.{h5ad}"
+        ontologies: []
   - cluster_col:
       type: string
       description: obs column with cluster labels used for aggregation
@@ -39,29 +41,44 @@ output:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: AnnData with aggregated annotation column added to obs
           pattern: "*.h5ad"
+          ontologies: []
   obs:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*.parquet":
+      - ${prefix}.parquet:
           type: file
           description: Parquet obs table including aggregated annotations and an explicit __index__ column
           pattern: "*.parquet"
+          ontologies: []
   aggregate_per_cell_annotations:
-    - "*_aggregate_per_cell_annotations.csv":
+    - ${prefix}_aggregate_per_cell_annotations.csv:
         type: file
         description: Optional per-cluster aggregation summary table
         pattern: "*_aggregate_per_cell_annotations.csv"
+        ontologies:
+          - edam: http://edamontology.org/format_3752 # CSV
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

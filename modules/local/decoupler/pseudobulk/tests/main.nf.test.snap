@@ -1,24 +1,69 @@
 {
-    "Should aggregate pseudobulk profiles with decoupler": {
+    "Should aggregate fractional SoupX counts without rounding": {
         "content": [
             {
-                "0": [
+                "h5ad": [
                     [
                         {
                             "id": "test"
                         },
-                        "test.h5ad:md5,77822ee49d480f07530293b13bf9dab5"
+                        "test.h5ad"
                     ]
                 ],
-                "1": [
-                    "test_samples.tsv:md5,93be0d8384e6c0086e5c3e03374b1dc2"
+                "multiqc_files": [
+                    "test_mqc.json"
                 ],
-                "2": [
-                    "test_mqc.json:md5,1cc0117bf934457980fbe76a17f0fe5b"
+                "plots": [
+                    "test_pseudobulk_summary.png:md5,98039a923c064e10e1fb5485007f9b84"
                 ],
-                "3": [
+                "samples": [
+                    "test_samples.tsv:md5,7b2dfe2d65e5585b920ec193277e89c2"
+                ],
+                "versions": [
                     "versions.yml:md5,b90eea14cd3f38e478bde2ca3ec5d20d"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:46:03.385252529",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should export shared genes after pseudobulk sample filtering": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad"
+                    ]
                 ],
+                "multiqc_files": [
+                    "test_mqc.json"
+                ],
+                "plots": [
+                    "test_pseudobulk_summary.png:md5,e47c8cb656f8ff0dc0b3b0eeaa44a25e"
+                ],
+                "samples": [
+                    "test_samples.tsv:md5,ff1b2d7543b1623157539d8d179d1108"
+                ],
+                "versions": [
+                    "versions.yml:md5,b90eea14cd3f38e478bde2ca3ec5d20d"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:47:09.919740219",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should aggregate pseudobulk profiles with decoupler": {
+        "content": [
+            {
                 "h5ad": [
                     [
                         {
@@ -30,20 +75,15 @@
                 "multiqc_files": [
                     "test_mqc.json:md5,1cc0117bf934457980fbe76a17f0fe5b"
                 ],
+                "plots": [
+                    "test_pseudobulk_summary.png:md5,febfca8170ce2bf94fdb2f361f79af6a"
+                ],
                 "samples": [
                     "test_samples.tsv:md5,93be0d8384e6c0086e5c3e03374b1dc2"
                 ],
                 "versions": [
                     "versions.yml:md5,b90eea14cd3f38e478bde2ca3ec5d20d"
                 ]
-            },
-            {
-                "DECOUPLER_PSEUDOBULK": {
-                    "anndata": "0.13.4",
-                    "decoupler": "2.3.1",
-                    "pandas": "3.1.1",
-                    "python": "3.12.16"
-                }
             },
             {
                 "n_obs": 15,
@@ -96,46 +136,30 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-23T12:24:15.73247242",
+        "timestamp": "2026-11-30T20:48:26.607268209",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test",
-                            "obs_key": "leiden",
-                            "condition_col": "condition"
-                        },
-                        "test.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    "test_samples.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "2": [
-                    "test_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "3": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "h5ad": [
                     [
                         {
+                            "condition_col": "condition",
                             "id": "test",
-                            "obs_key": "leiden",
-                            "condition_col": "condition"
+                            "obs_key": "leiden"
                         },
                         "test.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "multiqc_files": [
                     "test_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "plots": [
+                    "test_pseudobulk_summary.png:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "samples": [
                     "test_samples.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
@@ -145,10 +169,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-07-11T10:50:07.72506882",
+        "timestamp": "2026-11-30T20:43:01.722237824",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.3"
+            "nextflow": "26.04.7"
         }
     }
 }

@@ -35,14 +35,20 @@ def load_gene_names(path: str) -> list[str]:
         adata.file.close()
 
 
-adata_genes = dict(zip("${names.join(' ')}".split(), [load_gene_names(path) for path in "${h5ads}".split()]))
+names = r"""${names.join('\n')}""".splitlines()
+paths = r"""${[h5ads].flatten().join('\n')}""".splitlines()
+if len(set(names)) != len(names):
+    raise ValueError("Dataset names must be unique")
+adata_genes = {name: load_gene_names(path) for name, path in zip(names, paths, strict=True)}
 
-if len(adata_genes) < 2:
+if len(adata_genes) < 2 or not any(adata_genes.values()):
     exit(0)
 
 plot_data = upsetplot.from_contents(adata_genes)
 
-upsetplot.plot(plot_data, sort_by="cardinality", show_counts=True, min_subset_size=10)
+intersection_sizes = plot_data.groupby(level=list(range(len(adata_genes)))).size()
+minimum_size = 10 if intersection_sizes.max() >= 10 else 1
+upsetplot.plot(plot_data, sort_by="cardinality", show_counts=True, min_subset_size=minimum_size)
 plot_path = f"{prefix}_genes.png"
 plt.savefig(plot_path)
 

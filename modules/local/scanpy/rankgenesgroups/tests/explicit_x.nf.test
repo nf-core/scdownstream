@@ -1,12 +1,15 @@
 nextflow_process {
 
     name "Test Scanpy explicit X expression source"
-    script "modules/local/scanpy/rankgenesgroups/main.nf"
+    script "../main.nf"
     process "SCANPY_RANKGENESGROUPS"
 
     tag "modules"
     tag "modules_local"
     tag "explicit_x"
+    tag "modules_nfcore"
+    tag "scanpy"
+    tag "scanpy/rankgenesgroups"
 
     test("Should ignore conflicting raw in Wilcoxon ranking, filtering and plotting") {
         when {
@@ -27,6 +30,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "uns", "plots", "multiqc_files"])).match() }
+            )
             assert process.out.h5ad.size() == 2
             assert process.out.markers.size() == 2
             assert process.out.plots.flatten().size() == 4
@@ -66,6 +72,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "uns", "plots", "multiqc_files"])).match() }
+            )
             assert process.out.h5ad.size() == 2
             assert process.out.markers.size() == 2
             assert process.out.plots.flatten().size() == 4

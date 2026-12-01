@@ -8,12 +8,15 @@ process SEURAT_INTEGRATION {
         : 'community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-glmgampoi_bioconductor-rhdf5_r-seurat:aee70380bfaeed8a'}"
 
     input:
-    tuple val(meta), path(h5ad)
-    val(batch_col)
+    tuple val(meta), path(h5ad, stageAs: 'input/query.h5ad')
+    val batch_col
 
     output:
     tuple val(meta), path("${prefix}.h5ad"), emit: h5ad
-    path "versions.yml"                    , emit: versions, topic: versions
+    path "versions.yml", emit: versions, topic: versions
+
+    when:
+    task.ext.when == null || task.ext.when
 
     script:
     prefix = task.ext.prefix ?: "${meta.id}"

@@ -16,8 +16,8 @@ process DECOUPLER_ENRICHMENT {
     output:
     tuple val(meta), path("${prefix}_enrichment.parquet"), emit: results, optional: true
     path "${prefix}_decoupler_enrichment.pkl", emit: uns
-    path "*_enrichment.png", emit: plots, optional: true
-    path "*_mqc.json", emit: multiqc_files, optional: true
+    path "${prefix}_*_enrichment.png", emit: plots, optional: true
+    path "${prefix}_*_enrichment_mqc.json", emit: multiqc_files, optional: true
     path "versions.yml", emit: versions, topic: versions
 
     when:
@@ -29,11 +29,23 @@ process DECOUPLER_ENRICHMENT {
 
     stub:
     prefix = task.ext.prefix ?: (meta.de_method ? "${meta.id}_${meta.de_method}" : "${meta.id}")
+    def resource_outputs = [networks]
+        .flatten()
+        .findAll { network -> network.name.endsWith('.tsv') }
+        .collect { network ->
+            def basename = "${prefix}_${network.baseName}"
+            """
+        touch "${basename}_enrichment.png"
+        touch "${basename}_enrichment_mqc.json"
+        """
+        }
+        .join('\n')
     """
-    touch ${prefix}_enrichment.parquet
-    touch ${prefix}_decoupler_enrichment.pkl
-    touch ${prefix}_network_enrichment.png
-    touch ${prefix}_network_enrichment_mqc.json
+    if ${resource_outputs ? 'true' : 'false'}; then
+        touch "${prefix}_enrichment.parquet"
+        ${resource_outputs}
+    fi
+    touch "${prefix}_decoupler_enrichment.pkl"
     touch versions.yml
     """
 }

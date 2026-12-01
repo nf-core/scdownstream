@@ -8,25 +8,23 @@ process SCANPY_CELLCYCLE {
         : 'community.wave.seqera.io/library/leidenalg_pyarrow_python-igraph_python_pruned:8631c4d5e6493952'}"
 
     input:
-    tuple val(meta), path(h5ad)
-    path s_genes
-    path g2m_genes
+    tuple val(meta), path(h5ad, stageAs: 'input/*')
+    path s_genes, stageAs: 'phase_s/*'
+    path g2m_genes, stageAs: 'phase_g2m/*'
     val symbol_col
 
     output:
     tuple val(meta), path("${prefix}.parquet"), emit: obs
     tuple val(meta), path("${prefix}.h5ad"), emit: h5ad
-    path "*_mqc.json", emit: multiqc_files
+    path "${prefix}_mqc.json", emit: multiqc_files, optional: true
     path "versions.yml", emit: versions, topic: versions
+    path "${prefix}_cell_cycle_scores.png", emit: plots, optional: true
 
     when:
     task.ext.when == null || task.ext.when
 
     script:
     prefix = task.ext.prefix ?: "${meta.id}"
-    if ("${prefix}.h5ad" == "${h5ad}") {
-        error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
-    }
     template('cellcycle.py')
 
     stub:
@@ -35,6 +33,7 @@ process SCANPY_CELLCYCLE {
     touch ${prefix}.parquet
     touch ${prefix}.h5ad
     touch ${prefix}_mqc.json
+    touch ${prefix}_cell_cycle_scores.png
     touch versions.yml
     """
 }

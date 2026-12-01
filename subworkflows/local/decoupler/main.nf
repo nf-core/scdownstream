@@ -24,7 +24,7 @@ workflow DECOUPLER {
         .first()
         .flatMap { _item -> network_requests }
 
-    NETWORK(ch_network_requests, species)
+    NETWORK(ch_network_requests, species, 500)
 
     ch_networks = NETWORK.out.network
         .map { _meta, tsv -> tsv }

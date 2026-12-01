@@ -12,6 +12,7 @@ tools:
       documentation: "https://scanpy.readthedocs.io"
       tool_dev_url: "https://github.com/scverse/scanpy"
       licence: ["BSD-3-Clause"]
+      identifier: ""
 
 input:
   - - meta:
@@ -21,30 +22,44 @@ input:
         type: file
         description: AnnData object in h5ad format with a suitable representation
         pattern: "*.{h5ad}"
-  - - representation:
-        type: string
-        description: Key in obsm to use as the input representation for t-SNE (e.g., X_pca, X_scvi)
+        ontologies: []
+  - representation:
+      type: string
+      description: Key in obsm to use as the input representation for t-SNE (e.g., X_pca, X_scvi)
 
 output:
   h5ad:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: AnnData with t-SNE embedding
           pattern: "*.h5ad"
+          ontologies: []
   obsm:
-    - "X_*.parquet":
+    - X_${prefix}.parquet:
         type: file
         description: Parquet t-SNE embedding matrix with explicit __index__ cell identifiers
         pattern: "X_*.parquet"
+        ontologies: []
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

@@ -6,6 +6,11 @@ nextflow_process {
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "scry"
+    tag "scry/deviance"
+    tag "adata"
+    tag "adata/extend"
 
     test("Should preserve names and logical and numeric deviance columns") {
         setup {
@@ -38,6 +43,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"])).match() }
+            )
             def output = path(process.out.h5ad[0][1])
             def adata = anndata(output)
             def fragment = output.parent.resolve('var/deviance_subset_CD4_T_features.parquet').parquet

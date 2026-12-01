@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test reference marker plotting"
-    script "modules/local/scanpy/rankgenesgroups/main.nf"
+    script "../main.nf"
     process "SCANPY_RANKGENESGROUPS"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "scanpy"
+    tag "scanpy/rankgenesgroups"
 
     test("Should plot reference markers with a partially defined HVG mask") {
         when {
@@ -26,6 +29,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "uns", "plots", "multiqc_files"])).match() }
+            )
             assert process.out.results.size() == 1
             assert process.out.h5ad.size() == 1
             assert process.out.markers.size() == 1

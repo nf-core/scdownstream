@@ -1,4 +1,4 @@
-name: "edgepython_sc_differential"
+name: "edgepython_scdifferential"
 description: Run edgePython single-cell mixed model DE for one cell-type stratum
 keywords:
   - differential-expression
@@ -11,6 +11,7 @@ tools:
       documentation: "https://github.com/pachterlab/edgePython"
       tool_dev_url: "https://github.com/pachterlab/edgePython"
       licence: ["GPL-3.0"]
+      identifier: ""
 
 input:
   - - meta:
@@ -20,6 +21,7 @@ input:
         type: file
         description: Single-cell AnnData object in h5ad format
         pattern: "*.{h5ad}"
+        ontologies: []
   - donor_col:
       type: string
       description: obs column with biological replicate identifiers
@@ -41,16 +43,28 @@ output:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*_results.parquet":
+      - ${prefix}_*_results.parquet:
           type: file
           description: Standardised edgePython single-cell DE results in parquet format
           pattern: "*_results.parquet"
+          ontologies: []
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

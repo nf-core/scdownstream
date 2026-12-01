@@ -11,6 +11,7 @@ tools:
       documentation: "https://matplotlib.org/stable/users/index.html"
       tool_dev_url: "https://github.com/matplotlib/matplotlib"
       licence: ["PSF-2.0"]
+      identifier: ""
 
 input:
   - - meta:
@@ -24,28 +25,45 @@ input:
           Standardised DE results parquet with columns gene, log2fc, pvalue, padj,
           group, contrast, and stratum
         pattern: "*.{parquet}"
+        ontologies: []
   - interesting_genes:
       type: file
       description: Optional CSV of gene symbols to highlight on volcano plots
       pattern: "*.{csv,tsv,txt}"
 
+      ontologies:
+        - edam: http://edamontology.org/format_3752 # CSV
 output:
   plots:
     - "*.png":
         type: file
-        description: Volcano plot PNG derived from the parquet stem
+        description: Optional volcano plot PNG derived from the parquet stem
         pattern: "*.png"
+        ontologies: []
   multiqc_files:
     - "*_mqc.json":
         type: file
-        description: MultiQC custom-content JSON embedding the volcano image
+        description: Optional multiQC custom-content JSON embedding the volcano image
         pattern: "*_mqc.json"
+        ontologies:
+          - edam: http://edamontology.org/format_3464 # JSON
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

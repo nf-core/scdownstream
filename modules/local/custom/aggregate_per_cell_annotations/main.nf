@@ -8,7 +8,7 @@ process CUSTOM_AGGREGATE_PER_CELL_ANNOTATIONS {
         : 'community.wave.seqera.io/library/leidenalg_pyarrow_python-igraph_python_pruned:8631c4d5e6493952'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/*')
     val cluster_col
     val annotation_col
     val integration
@@ -32,6 +32,7 @@ process CUSTOM_AGGREGATE_PER_CELL_ANNOTATIONS {
     """
     touch ${prefix}.h5ad
     touch ${prefix}.parquet
+    touch ${prefix}_aggregate_per_cell_annotations.csv
     touch versions.yml
     """
 }

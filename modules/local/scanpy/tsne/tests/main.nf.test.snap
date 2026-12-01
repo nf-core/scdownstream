@@ -1,21 +1,32 @@
 {
-    "Should run without failures - stub": {
+    "Should use nondefault representation X_custom": {
         "content": [
             {
-                "0": [
+                "h5ad": [
                     [
                         {
                             "id": "test"
                         },
-                        "test_tsne.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "test_tsne.h5ad"
                     ]
                 ],
-                "1": [
-                    "X_test_tsne.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
+                "obsm": [
+                    "X_test_tsne.parquet"
                 ],
-                "2": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
+                "versions": [
+                    "versions.yml:md5,d176b2330814acf0bcb9adc78d819c67"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:57:52.401870355",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should run without failures - stub": {
+        "content": [
+            {
                 "h5ad": [
                     [
                         {
@@ -32,21 +43,29 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-15T16:04:49.809224432",
+        "timestamp": "2026-11-30T20:48:06.972296746",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures": {
         "content": [
             {
-                "SCANPY_TSNE": {
-                    "pandas": "3.1.1",
-                    "pyarrow": "21.0.0",
-                    "python": "3.13.12",
-                    "scanpy": "1.13.0"
-                }
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_tsne.h5ad"
+                    ]
+                ],
+                "obsm": [
+                    "X_test_tsne.parquet"
+                ],
+                "versions": [
+                    "versions.yml:md5,d176b2330814acf0bcb9adc78d819c67"
+                ]
             },
             {
                 "n_obs": 384,
@@ -102,10 +121,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-23T12:27:04.159388443",
+        "timestamp": "2026-11-30T20:47:11.950874925",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

@@ -1,11 +1,16 @@
 nextflow_process {
 
     name "Test Process DECOUPLER_ACTIVITY"
-    script "modules/local/decoupler/activity/main.nf"
+    script "../main.nf"
     process "DECOUPLER_ACTIVITY"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "decoupler"
+    tag "decoupler/activity"
+    tag "decoupler/network"
+    tag "decoupler/pseudobulk"
 
     def networkTsv = [
         'source\ttarget\tweight',
@@ -41,7 +46,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }
@@ -75,6 +82,7 @@ nextflow_process {
                         .collectFile(name: 'network.tsv')
                         .map { network -> [[ id: 'custom' ], network] }
                     input[1] = 'human'
+                    input[2] = 500
                     """
                 }
             }
@@ -100,13 +108,17 @@ nextflow_process {
             assert file(process.out.uns[0]).name == 'test_decoupler_activity.pkl'
             assert file(process.out.multiqc_files[0]).name == 'test_custom_activity_mqc.json'
             // Score tables differ in the last float digits across CPUs, so only their names are snapshotted
-            assert snapshot(
-                process.out.scores.collect { meta, parquet -> [meta, file(parquet).name] },
-                process.out.uns.collect { file(it).name },
-                process.out.plots,
-                process.out.multiqc_files,
-                path(process.out.versions[0]).yaml
-            ).match()
+            assertAll(
+                {
+                    assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ["uns"]),
+                    process.out.scores.collect { meta, parquet -> [meta, file(parquet).name] },
+                    process.out.uns.collect { file(it).name },
+                    process.out.plots,
+                    process.out.multiqc_files
+                    ).match()
+                }
+            )
         }
 
     }

@@ -5,7 +5,7 @@ include { SYMPHONY_HARMONYINTEGRATE } from '../../../modules/local/symphony/harm
 include { SYMPHONY_MAPEMBEDDING     } from '../../../modules/local/symphony/mapembedding'
 include { SCANPY_BBKNN              } from '../../../modules/local/scanpy/bbknn'
 include { SCANPY_COMBAT             } from '../../../modules/local/scanpy/combat'
-include { SCANPY_PCA                } from '../../../modules/local/scanpy/pca'
+include { SCANPY_PCA                } from '../../../modules/nf-core/scanpy/pca'
 include { SCANORAMA_INTEGRATE       } from '../../../modules/local/scanorama/integrate'
 include { SCARCHES_EXPIMAP          } from '../../../modules/local/scarches/expimap'
 include { SEURAT_INTEGRATION        } from '../../../modules/local/seurat/integration'

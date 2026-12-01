@@ -1,12 +1,17 @@
 nextflow_process {
 
     name "Test Process SCVITOOLS_SCANVI"
-    script "modules/local/scvitools/scanvi/main.nf"
+    script "../main.nf"
     process "SCVITOOLS_SCANVI"
 
     tag "modules"
     tag "modules_local"
     tag "fragment_embeddings"
+    tag "modules_nfcore"
+    tag "scvitools"
+    tag "scvitools/scanvi"
+    tag "scanpy"
+    tag "scanpy/hvgs"
 
     setup {
         run("SCANPY_HVGS") {
@@ -78,13 +83,17 @@ nextflow_process {
             assert labels.compressionCodecs == ['SNAPPY']
             assert labels.rowMaps.collect { it.__index__ } == adata.obs.index.values
             assert labels.rowMaps.collect { it['label:scANVI'] } == adata.obs.get('label:scANVI').data
-            assert snapshot(
-                file(process.out.h5ad[0][1]).name,
-                file(process.out.model[0][1]).name,
-                file(process.out.obsm[0]).name,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                {
+                    assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ["h5ad", "model", "obs", "obsm"]),
+                    file(process.out.h5ad[0][1]).name,
+                    file(process.out.model[0][1]).name,
+                    file(process.out.obsm[0]).name,
+                    adata.yaml
+                    ).match()
+                }
+            )
         }
 
     }
@@ -120,7 +129,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }
@@ -178,13 +189,17 @@ nextflow_process {
             assert labels.compressionCodecs == ['SNAPPY']
             assert labels.rowMaps.collect { it.__index__ } == adata.obs.index.values
             assert labels.rowMaps.collect { it['label:scANVI'] } == adata.obs.get('label:scANVI').data
-            assert snapshot(
-                file(process.out.h5ad[0][1]).name,
-                file(process.out.model[0][1]).name,
-                file(process.out.obsm[0]).name,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                {
+                    assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ["h5ad", "model", "obs", "obsm"]),
+                    file(process.out.h5ad[0][1]).name,
+                    file(process.out.model[0][1]).name,
+                    file(process.out.obsm[0]).name,
+                    adata.yaml
+                    ).match()
+                }
+            )
         }
 
     }

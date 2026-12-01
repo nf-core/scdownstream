@@ -1,12 +1,19 @@
 nextflow_process {
 
     name "Test Process SCVITOOLS_SCVI"
-    script "modules/local/scvitools/scvi/main.nf"
+    script "../main.nf"
     process "SCVITOOLS_SCVI"
 
     tag "modules"
     tag "modules_local"
     tag "fragment_embeddings"
+    tag "modules_nfcore"
+    tag "scvitools"
+    tag "scvitools/scvi"
+    tag "scanpy"
+    tag "scanpy/log1pnorm"
+    tag "scanpy/sample"
+    tag "subworkflows/feature_selection"
 
     test("Should run without failures") {
 
@@ -50,11 +57,16 @@ nextflow_process {
             assert embedding.schemaDetails.fields.drop(1).every { it.physicalType in ['FLOAT', 'DOUBLE'] }
             assert embedding.compressionCodecs == ['SNAPPY']
             assert embedding.rowMaps.collect { it.__index__ } == adata.obs.index.values
-            assert snapshot(
+            assertAll(
+                {
+                    assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ["h5ad", "model", "obsm"]),
                     // Hashes are not stable due to floating point inaccuracies
-                    path(process.out.versions[0]).yaml,
+                        path(process.out.versions[0]).yaml,
                     adata.yaml
-                ).match()
+                    ).match()
+                }
+            )
         }
 
     }
@@ -121,6 +133,9 @@ nextflow_process {
 
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "model", "obsm"])).match() }
+            )
             def adata = anndata(process.out.h5ad[0][1])
             assert adata.n_obs == 128
             assert 'X_emb' in adata.obsm
@@ -170,7 +185,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

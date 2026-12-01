@@ -1,11 +1,15 @@
 nextflow_process {
 
     name "Test scDblFinder predictions through ADATA_EXTEND"
-    script "modules/local/adata/extend/main.nf"
+    script "../main.nf"
     process "ADATA_EXTEND"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "adata"
+    tag "adata/extend"
+    tag "scdblfinder"
 
     test("Should preserve cell identifiers and logical predictions") {
         setup {
@@ -35,6 +39,9 @@ nextflow_process {
         }
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"])).match() }
+            )
             def output = path(process.out.h5ad[0][1])
             def adata = anndata(output)
             def fragment = output.parent.resolve('obs/test:doublets_scdblfinder.predictions.parquet').parquet

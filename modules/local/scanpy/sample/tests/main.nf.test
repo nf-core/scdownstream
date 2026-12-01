@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process SCANPY_SAMPLE"
-    script "modules/local/scanpy/sample/main.nf"
+    script "../main.nf"
     process "SCANPY_SAMPLE"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "scanpy"
+    tag "scanpy/sample"
 
     test("Should fail when neither n nor fraction is set") {
 
@@ -54,11 +57,9 @@ nextflow_process {
         then {
             def adata = anndata(process.out.h5ad[0][1])
             assert process.success
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
 
     }
@@ -85,11 +86,9 @@ nextflow_process {
         then {
             def adata = anndata(process.out.h5ad[0][1])
             assert process.success
-            assert snapshot(
-                process.out,
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), adata.yaml).match() }
+            )
         }
 
     }
@@ -118,7 +117,9 @@ nextflow_process {
         then {
             assert process.success
 
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

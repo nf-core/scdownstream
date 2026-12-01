@@ -2,6 +2,62 @@
     "Should distinguish named subsets and preserve global annotation names": {
         "content": [
             {
+                "aggregate_per_cell_annotations": [
+                    "global_aggregate_per_cell_annotations.csv:md5,b066e709463e39900c876f691b6924dd",
+                    "named_aggregate_per_cell_annotations.csv:md5,940269ed4518c61cfe633ca67c85615c",
+                    "unsplit_aggregate_per_cell_annotations.csv:md5,b066e709463e39900c876f691b6924dd"
+                ],
+                "h5ad": [
+                    [
+                        {
+                            "id": "global",
+                            "subset": "global"
+                        },
+                        "global.h5ad"
+                    ],
+                    [
+                        {
+                            "id": "named",
+                            "subset": "T_cells"
+                        },
+                        "named.h5ad"
+                    ],
+                    [
+                        {
+                            "id": "unsplit"
+                        },
+                        "unsplit.h5ad"
+                    ]
+                ],
+                "obs": [
+                    [
+                        {
+                            "id": "global",
+                            "subset": "global"
+                        },
+                        "global.parquet"
+                    ],
+                    [
+                        {
+                            "id": "named",
+                            "subset": "T_cells"
+                        },
+                        "named.parquet"
+                    ],
+                    [
+                        {
+                            "id": "unsplit"
+                        },
+                        "unsplit.parquet"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,11eebcebcfc5aee8de59a55659de1eb6",
+                    "versions.yml:md5,11eebcebcfc5aee8de59a55659de1eb6",
+                    "versions.yml:md5,11eebcebcfc5aee8de59a55659de1eb6"
+                ]
+            },
+            {
                 "global": [
                     "annotation:test:aggregated:scvi:0.5"
                 ],
@@ -13,39 +69,17 @@
                 ]
             }
         ],
-        "timestamp": "2026-10-21T15:24:17.870509136",
+        "timestamp": "2026-11-30T20:40:03.286861162",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "2": [
-                    
-                ],
-                "3": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "aggregate_per_cell_annotations": [
-                    
+                    "test_aggregate_per_cell_annotations.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "h5ad": [
                     [
@@ -68,10 +102,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-15T15:42:03.73882713",
+        "timestamp": "2026-11-30T20:41:19.855134082",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

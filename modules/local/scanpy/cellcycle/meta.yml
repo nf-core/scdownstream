@@ -11,6 +11,7 @@ tools:
       documentation: "https://scanpy.readthedocs.io"
       tool_dev_url: "https://github.com/scverse/scanpy"
       licence: ["BSD-3-Clause"]
+      identifier: ""
 
 input:
   - - meta:
@@ -20,14 +21,19 @@ input:
         type: file
         description: AnnData object in h5ad format
         pattern: "*.{h5ad}"
+        ontologies: []
   - s_genes:
       type: file
       description: Text file listing S-phase marker genes
       pattern: "*.{txt,tsv,csv}"
+      ontologies:
+        - edam: http://edamontology.org/format_3475 # TSV
   - g2m_genes:
       type: file
       description: Text file listing G2/M-phase marker genes
       pattern: "*.{txt,tsv,csv}"
+      ontologies:
+        - edam: http://edamontology.org/format_3475 # TSV
   - symbol_col:
       type: string
       description: var column containing gene symbols
@@ -37,29 +43,49 @@ output:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*.parquet":
+      - ${prefix}.parquet:
           type: file
           description: Parquet obs with cell cycle scores and an explicit __index__ column
           pattern: "*.parquet"
+          ontologies: []
   h5ad:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: AnnData with cell cycle annotations
           pattern: "*.h5ad"
+          ontologies: []
   multiqc_files:
-    - "*_mqc.json":
+    - ${prefix}_mqc.json:
         type: file
-        description: MultiQC custom content JSON for cell cycle plots
+        description: Optional MultiQC custom content JSON for cell cycle plots
         pattern: "*_mqc.json"
+        ontologies:
+          - edam: http://edamontology.org/format_3464 # JSON
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+  plots:
+    - ${prefix}_cell_cycle_scores.png:
+        type: file
+        description: Optional violin plots of cell cycle scores by phase
+        pattern: "*_cell_cycle_scores.png"
 
+        ontologies: []
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

@@ -12,6 +12,7 @@ tools:
       documentation: "https://scanpy.readthedocs.io"
       tool_dev_url: "https://github.com/scverse/scanpy"
       licence: ["BSD-3-Clause"]
+      identifier: ""
 
 input:
   - - meta:
@@ -22,6 +23,7 @@ input:
         description: HDF5 matrix or related input readable by Scanpy
         pattern: "*.{h5,hdf5}"
 
+        ontologies: []
 output:
   h5ad:
     - - meta:
@@ -31,12 +33,24 @@ output:
           type: file
           description: AnnData object written in h5ad format
           pattern: "*.h5ad"
+          ontologies: []
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

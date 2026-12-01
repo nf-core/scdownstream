@@ -26,18 +26,19 @@ input:
         pattern: "*.{h5ad}"
         ontologies:
           - edam: "http://edamontology.org/format_3590"
-    - n_genes:
-        type: integer
-        description: |
-          Number of highly deviant genes to retain. If 0, defaults to 4000.
-    - excluded_genes:
-        type: file
-        description: |
-          Optional file with one gene symbol per line to exclude before feature selection.
-    - batch_col:
-        type: string
-        description: |
-          Optional column in obs / colData for batch-aware deviance feature selection.
+  - n_genes:
+      type: integer
+      description: |
+        Number of highly deviant genes to retain. If 0, defaults to 4000.
+  - excluded_genes:
+      type: file
+      description: |
+        Optional file with one gene symbol per line to exclude before feature selection.
+      ontologies: []
+  - batch_col:
+      type: string
+      description: |
+        Optional column in obs / colData for batch-aware deviance feature selection.
 
 output:
   h5ad:
@@ -46,25 +47,34 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: AnnData object subset to highly deviant genes
-          pattern: "*.h5ad"
+          pattern: "${prefix}.h5ad"
           ontologies:
             - edam: "http://edamontology.org/format_3590"
   var:
-    - "*_features.parquet":
+    - ${prefix}_features.parquet:
         type: file
-        description: Snappy-compressed Parquet with explicit __index__ gene identifiers and <prefix>:binomial_deviance and <prefix>:highly_deviant columns, using ext.prefix or meta.id when unset
-        pattern: "*_features.parquet"
+        description: Snappy-compressed Parquet with explicit __index__ gene identifiers and <prefix>:binomial_deviance
+          and <prefix>:highly_deviant columns, using ext.prefix or meta.id when unset
+        pattern: "${prefix}_features.parquet"
+        ontologies: []
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: http://edamontology.org/format_3750
-
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

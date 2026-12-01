@@ -8,13 +8,13 @@ process SCANPY_NEIGHBORS {
         : 'community.wave.seqera.io/library/python-igraph_python_pyyaml_scanpy:1ea7adbfe9ea8cad'}"
 
     input:
-    tuple val(meta), path(h5ad, arity: 1)
-    val(rep)
-    val(n_pcs)
+    tuple val(meta), path(h5ad, stageAs: 'input/*', arity: 1)
+    val rep
+    val n_pcs
 
     output:
     tuple val(meta), path("${prefix}.h5ad"), emit: h5ad
-    path "versions.yml"                    , emit: versions, topic: versions
+    path "versions.yml", emit: versions, topic: versions
 
     when:
     task.ext.when == null || task.ext.when

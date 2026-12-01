@@ -1,29 +1,40 @@
 {
+    "Should train after normalisation and HVG selection": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "counts"
+                        },
+                        "counts.h5ad"
+                    ]
+                ],
+                "model": [
+                    [
+                        {
+                            "id": "counts"
+                        },
+                        "model.pt"
+                    ]
+                ],
+                "obsm": [
+                    "X_counts.parquet"
+                ],
+                "versions": [
+                    "versions.yml:md5,bc1b259f8c2f5c2ed52b1c381a226666"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:56:05.681098049",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
     "Should run without failures - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "test.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    [
-                        {
-                            "id": "test"
-                        },
-                        "model.pt:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "2": [
-                    "X_test.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "3": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "h5ad": [
                     [
                         {
@@ -48,14 +59,38 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-15T15:41:46.898329099",
+        "timestamp": "2026-11-30T20:56:29.436660204",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures": {
         "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad"
+                    ]
+                ],
+                "model": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "model.pt"
+                    ]
+                ],
+                "obsm": [
+                    "X_test.parquet"
+                ],
+                "versions": [
+                    "versions.yml:md5,bc1b259f8c2f5c2ed52b1c381a226666"
+                ]
+            },
             {
                 "SCVITOOLS_SCVI": {
                     "cuda": "no CUDA available",
@@ -113,10 +148,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-23T15:51:56.133639235",
+        "timestamp": "2026-11-30T20:53:29.630324658",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

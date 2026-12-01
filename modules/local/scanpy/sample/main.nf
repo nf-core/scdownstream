@@ -8,7 +8,7 @@ process SCANPY_SAMPLE {
         : 'community.wave.seqera.io/library/python-igraph_python_pyyaml_scanpy:1ea7adbfe9ea8cad'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/*')
     val n
     val fraction
 
@@ -21,9 +21,6 @@ process SCANPY_SAMPLE {
 
     script:
     prefix = task.ext.prefix ?: "${meta.id}_sampled"
-    if ("${prefix}.h5ad" == "${h5ad}") {
-        error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
-    }
     template('sample.py')
 
     stub:

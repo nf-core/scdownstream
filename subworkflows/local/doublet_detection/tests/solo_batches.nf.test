@@ -31,7 +31,7 @@ nextflow_workflow {
             assert workflow.trace.succeeded().any { it.name.contains(':DOUBLETREMOVAL') }
             assert workflow.out.h5ad.size() == 1
             def h5ad = workflow.out.h5ad[0][1]
-            def original = anndata(path(h5ad).parent.resolve('combined_filtered_matrix.h5ad'))
+            def original = anndata(path(h5ad).parent.resolve('input/combined_filtered_matrix.h5ad'))
             def result = anndata(h5ad)
             def batches = original.obs.get('sample').data.toList()
             assert batches.toSet().size() >= 2

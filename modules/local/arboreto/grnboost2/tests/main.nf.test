@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process ARBORETO_GRNBOOST2"
-    script "modules/local/arboreto/grnboost2/main.nf"
+    script "../main.nf"
     process "ARBORETO_GRNBOOST2"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "arboreto"
+    tag "arboreto/grnboost2"
 
     test("Should infer one network per group") {
 
@@ -49,10 +52,9 @@ nextflow_process {
             def table = path(process.out.tsv[0][1]).csv(sep: '\t')
             assert table.columnNames == ['group', 'TF', 'target', 'importance']
             assert table.rowCount == fragment.rowCount
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                rows.collect { it.group }.toSet().sort()
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["uns"]), rows.collect { it.group }.toSet().sort()).match() }
+            )
         }
 
     }
@@ -83,6 +85,9 @@ nextflow_process {
 
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["uns"])).match() }
+            )
             def rows = path(process.out.uns[0]).parquet.rowMaps
             assert rows.size() > 0
             assert rows.collect { it.TF }.toSet().every { it in ['CD74', 'S100A8'] }
@@ -118,7 +123,9 @@ nextflow_process {
         then {
             assert process.success
 
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

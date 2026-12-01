@@ -9,7 +9,7 @@ process ADATA_MERGE {
 
     input:
     tuple val(meta), path(h5ads, stageAs: 'input/sample_?.h5ad')
-    tuple val(meta2), path(base)
+    tuple val(meta2), path(base, stageAs: 'base/*')
     val force_obs_cols
 
     output:

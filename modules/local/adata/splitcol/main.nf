@@ -19,11 +19,12 @@ process ADATA_SPLITCOL {
     task.ext.when == null || task.ext.when
 
     script:
-    prefix = task.ext.prefix ?: "${meta.id}"
     template('split_column.py')
 
     stub:
-    prefix = task.ext.prefix ?: "${meta.id}"
+    if (h5ad.name in ['A.h5ad', 'B.h5ad']) {
+        error("Subset output path already exists: ${h5ad.name}")
+    }
     """
     touch A.h5ad
     touch B.h5ad

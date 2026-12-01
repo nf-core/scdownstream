@@ -8,7 +8,7 @@ process DECOUPLER_PSEUDOBULK {
         : 'community.wave.seqera.io/library/decoupler_activity:374661b94d4383e8'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/*')
     val counts_layer
     val donor_col
     val celltype_col
@@ -19,8 +19,9 @@ process DECOUPLER_PSEUDOBULK {
     output:
     tuple val(meta), path("${prefix}.h5ad"), emit: h5ad
     path "${prefix}_samples.tsv", emit: samples
-    path "*_mqc.json", emit: multiqc_files
+    path "${prefix}_mqc.json", emit: multiqc_files
     path "versions.yml", emit: versions, topic: versions
+    path "${prefix}_pseudobulk_summary.png", emit: plots
 
     when:
     task.ext.when == null || task.ext.when
@@ -35,6 +36,7 @@ process DECOUPLER_PSEUDOBULK {
     touch ${prefix}.h5ad
     touch ${prefix}_samples.tsv
     touch ${prefix}_mqc.json
+    touch ${prefix}_pseudobulk_summary.png
     touch versions.yml
     """
 }

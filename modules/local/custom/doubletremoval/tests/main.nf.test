@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process CUSTOM_DOUBLETREMOVAL"
-    script "modules/local/custom/doubletremoval/main.nf"
+    script "../main.nf"
     process "CUSTOM_DOUBLETREMOVAL"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "custom"
+    tag "custom/doubletremoval"
 
     test("Should remove only cells with two Boolean votes and leave annotations in the fragment") {
         when {
@@ -37,7 +40,9 @@ nextflow_process {
             assert process.out.obs[0][0] == process.out.h5ad[0][0]
             assert path(process.out.obs[0][1]).exists()
             assert path(process.out.multiqc_files[0]).exists()
-            assert snapshot(adata.yaml, path(process.out.versions[0]).yaml).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "obs", "multiqc_files"]), adata.yaml).match() }
+            )
         }
     }
 
@@ -60,14 +65,16 @@ nextflow_process {
         then {
             assert process.success
             def adata = anndata(process.out.h5ad[0][1])
-            def source = anndata(new File(process.out.h5ad[0][1].toString()).parentFile.toPath().resolve('with_layers.h5ad').toString())
+            def source = anndata(new File(process.out.h5ad[0][1].toString()).parentFile.toPath().resolve('input/with_layers.h5ad').toString())
             assert adata.n_obs == source.n_obs
             assert adata.n_vars == source.n_vars
             assert adata.obs.index.values == source.obs.index.values
             assert adata.var.index.values == source.var.index.values
             assert adata.layers == source.layers
             assert adata.obs.colnames == source.obs.colnames
-            assert snapshot(adata.yaml).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "obs", "multiqc_files"]), adata.yaml).match() }
+            )
         }
     }
 
@@ -93,7 +100,9 @@ nextflow_process {
             assert adata.obs.index.values == (0..<128).findAll { it != 1 }.collect { String.format('cell_%03d', it) }
             assert !('solo_class' in adata.obs.colnames)
             assert path(process.out.obs[0][1]).exists()
-            assert snapshot(adata.yaml).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "obs", "multiqc_files"]), adata.yaml).match() }
+            )
         }
     }
 
@@ -115,7 +124,9 @@ nextflow_process {
         }
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
     }
 }

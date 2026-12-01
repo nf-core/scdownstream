@@ -1,11 +1,19 @@
 nextflow_process {
 
     name "Test Process DECOUPLER_ENRICHMENT"
-    script "modules/local/decoupler/enrichment/main.nf"
+    script "../main.nf"
     process "DECOUPLER_ENRICHMENT"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "decoupler"
+    tag "decoupler/enrichment"
+    tag "decoupler/pseudobulk"
+    tag "edgepython"
+    tag "edgepython/differential"
+    tag "pydeseq2"
+    tag "pydeseq2/differential"
 
     def networkTsv = [
         'source\ttarget\tweight',
@@ -67,7 +75,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }
@@ -124,13 +134,17 @@ nextflow_process {
             assert file(process.out.uns[0]).name == 'test_edgepython_decoupler_enrichment.pkl'
             assert file(process.out.multiqc_files[0]).name == 'test_edgepython_network_enrichment_mqc.json'
             // Enrichment tables and the plots drawn from them differ in the last float digits across CPUs, so only their names are snapshotted
-            assert snapshot(
-                process.out.results.collect { meta, parquet -> [meta, file(parquet).name] },
-                process.out.uns.collect { file(it).name },
-                process.out.plots.collect { file(it).name },
-                process.out.multiqc_files.collect { file(it).name },
-                path(process.out.versions[0]).yaml
-            ).match()
+            assertAll(
+                {
+                    assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ["uns", "plots", "multiqc_files"]),
+                    process.out.results.collect { meta, parquet -> [meta, file(parquet).name] },
+                    process.out.uns.collect { file(it).name },
+                    process.out.plots.collect { file(it).name },
+                    process.out.multiqc_files.collect { file(it).name }
+                    ).match()
+                }
+            )
         }
 
     }
@@ -187,11 +201,15 @@ nextflow_process {
             assert file(process.out.results[0][1]).name == 'test_pydeseq2_enrichment.parquet'
             assert file(process.out.uns[0]).name == 'test_pydeseq2_decoupler_enrichment.pkl'
             assert file(process.out.multiqc_files[0]).name == 'test_pydeseq2_network_enrichment_mqc.json'
-            assert snapshot(
-                process.out.results.collect { _meta, parquet -> file(parquet).name },
-                process.out.uns.collect { file(it).name },
-                path(process.out.versions[0]).yaml
-            ).match()
+            assertAll(
+                {
+                    assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ["uns", "plots", "multiqc_files"]),
+                    process.out.results.collect { _meta, parquet -> file(parquet).name },
+                    process.out.uns.collect { file(it).name }
+                    ).match()
+                }
+            )
         }
 
     }

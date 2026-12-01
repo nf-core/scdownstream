@@ -8,7 +8,7 @@ process LIANA_RANKAGGREGATE {
         : 'community.wave.seqera.io/library/liana_pyarrow_pydantic-settings_pyyaml:0a457a37c69d1794'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/query.h5ad')
     val n_perms
     val max_cells
     val subsample_strategy
@@ -17,10 +17,10 @@ process LIANA_RANKAGGREGATE {
     val species
 
     output:
-    tuple val(meta), path("*.h5ad"), emit: h5ad, optional: true
-    path ("*.parquet"), emit: uns, optional: true
-    path ("*.png"), emit: plots, optional: true
-    path ("*_mqc.json"), emit: multiqc_files, optional: true
+    tuple val(meta), path("${prefix}.h5ad"), emit: h5ad, optional: true
+    path ("${prefix}.parquet"), emit: uns, optional: true
+    path ("${prefix}_*.png"), emit: plots, optional: true
+    path ("${prefix}_*_mqc.json"), emit: multiqc_files, optional: true
     path "versions.yml", emit: versions, topic: versions
 
     when:

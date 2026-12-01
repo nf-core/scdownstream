@@ -8,11 +8,11 @@ process ADATA_UPSETGENES {
         : 'community.wave.seqera.io/library/doublet_removal:d3212f3a1d58d039'}"
 
     input:
-    tuple val(meta), val(names), path(h5ads)
+    tuple val(meta), val(names), path(h5ads, stageAs: 'datasets/dataset_?.h5ad')
 
     output:
-    tuple val(meta), path("*.png"), emit: plot, optional: true
-    path ("*_mqc.json"), emit: multiqc_files, optional: true
+    tuple val(meta), path("${prefix}_genes.png"), emit: plot, optional: true
+    path "${prefix}_mqc.json", emit: multiqc_files, optional: true
     path "versions.yml", emit: versions, topic: versions
 
     when:
@@ -25,8 +25,10 @@ process ADATA_UPSETGENES {
     stub:
     prefix = task.ext.prefix ?: "${meta.id}"
     """
-    touch ${prefix}.png
-    touch ${prefix}_mqc.json
+    if ${names.toSet().size() > 1 ? 'true' : 'false'}; then
+        touch "${prefix}_genes.png"
+        touch "${prefix}_mqc.json"
+    fi
     touch versions.yml
     """
 }

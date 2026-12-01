@@ -1,5 +1,5 @@
 process SCANPY_PAGA {
-    tag "$meta.id"
+    tag "${meta.id}"
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
@@ -8,23 +8,22 @@ process SCANPY_PAGA {
         : 'community.wave.seqera.io/library/python-igraph_python_pyyaml_scanpy:1ea7adbfe9ea8cad'}"
 
     input:
-    tuple val(meta), path(h5ad)
+    tuple val(meta), path(h5ad, stageAs: 'input/*'), val(obs_key), val(integration)
 
     output:
     tuple val(meta), path("*.h5ad"), emit: h5ad, optional: true
-    path("*.pkl")                  , emit: uns, optional: true
-    path("*.npy")                  , emit: obsp, optional: true
-    path("*.png")                  , emit: plot, optional: true
-    path("*_mqc.json")             , emit: multiqc_files, optional: true
-    path "versions.yml"            , emit: versions, topic: versions
+    path ("*.pkl"), emit: uns, optional: true
+    path ("*.npy"), emit: obsp, optional: true
+    path ("*.png"), emit: plot, optional: true
+    path ("*_mqc.json"), emit: multiqc_files, optional: true
+    path "versions.yml", emit: versions, topic: versions
 
     when:
     task.ext.when == null || task.ext.when
 
     script:
-    obs_key = meta.obs_key ?: "leiden"
     prefix = task.ext.prefix ?: "${meta.id}"
-    template 'paga.py'
+    template('paga.py')
 
     stub:
     prefix = task.ext.prefix ?: "${meta.id}"

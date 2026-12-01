@@ -26,7 +26,7 @@ threadpool_limits(int("${task.cpus}"))
 prefix = "${prefix}"
 integration = "${integration}"
 context_key = "${context_key}"
-species = "${species}"
+progeny_network = "${progeny_network}"
 rank_raw = "${rank}"
 seed = int("${seed}")
 
@@ -206,16 +206,13 @@ if context_dict and len(set(context_dict.values())) >= 2:
 # PROGENy pathway enrichment dotplot (R vignette enrichment dotplot)
 pathway_png = f"{prefix}_pathway_enrichment_dotplot.png"
 try:
+    if not progeny_network:
+        raise ValueError("No PROGENy pathway network was supplied")
+
     lr_pairs = factors["Ligand-Receptor Pairs"]
     example_lr = str(lr_pairs.index[0])
     lr_sep = "^" if "^" in example_lr else ("_" if "_" in example_lr else "^")
-    organism_key = species.strip().lower()
-    if organism_key in ("homo_sapiens", "hsapiens", "hs", ""):
-        organism_key = "human"
-    elif organism_key in ("mus_musculus", "mmusculus", "mm"):
-        organism_key = "mouse"
-
-    net = dc.op.progeny(organism=organism_key, top=5000)
+    net = pd.read_csv(progeny_network, sep="\t", keep_default_na=False)
     resource = li.rs.select_resource("consensus")
     lr_progeny = li.rs.generate_lr_geneset(resource, net, lr_sep=lr_sep)
     if "interaction" in lr_progeny.columns and "target" not in lr_progeny.columns:

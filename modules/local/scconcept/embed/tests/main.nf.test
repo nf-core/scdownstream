@@ -1,12 +1,14 @@
 nextflow_process {
 
     name "Test Process SCCONCEPT_EMBED"
-    script "modules/local/scconcept/embed/main.nf"
+    script "../main.nf"
     process "SCCONCEPT_EMBED"
 
     tag "modules"
     tag "modules_local"
     tag "scconcept"
+    tag "modules_nfcore"
+    tag "scconcept/embed"
 
     test("human PBMC counts - pretrained embedding") {
         when {
@@ -40,7 +42,16 @@ nextflow_process {
             assert embedding.schemaDetails.fields.drop(1).every { it.physicalType == 'FLOAT' }
             assert file(process.out.obsm[0]).name == 'X_pbmc.parquet'
             def versions = path(process.out.versions[0]).yaml.SCCONCEPT_EMBED
-            assert snapshot(output.n_obs, output.n_vars, versions['sc-concept']).match()
+            assertAll(
+                {
+                    assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ["h5ad", "obsm"]),
+                    output.n_obs,
+                    output.n_vars,
+                    versions['sc-concept']
+                    ).match()
+                }
+            )
         }
     }
 
@@ -62,7 +73,9 @@ nextflow_process {
             assert file(process.out.h5ad[0][1]).name == 'pbmc.h5ad'
             assert file(process.out.obsm[0]).name == 'X_pbmc.parquet'
             assert file(process.out.versions[0]).name == 'versions.yml'
-            assert snapshot(process.out.h5ad[0][0]).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out), process.out.h5ad[0][0]).match() }
+            )
         }
     }
 }

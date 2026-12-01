@@ -23,6 +23,7 @@ input:
         type: file
         description: AnnData object in h5ad format
         pattern: "*.{h5ad}"
+        ontologies: []
   - n_perms:
       type: integer
       description: Number of permutations for specificity testing; 0 disables permutations
@@ -47,31 +48,47 @@ output:
     - - meta:
           type: map
           description: Groovy Map containing sample information
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: Optional AnnData with LIANA results stored in uns
-          pattern: "*.h5ad"
+          pattern: "${prefix}.h5ad"
+          ontologies: []
   uns:
-    - "*.parquet":
+    - ${prefix}.parquet:
         type: file
         description: Optional LIANA results with the numeric index in a physical __index__ column
-        pattern: "*.parquet"
+        pattern: "${prefix}.parquet"
+        ontologies: []
   plots:
-    - "*.png":
+    - ${prefix}_*.png:
         type: file
         description: Optional LIANA summary plots
-        pattern: "*.png"
+        pattern: "${prefix}_*.png"
+        ontologies: []
   multiqc_files:
-    - "*_mqc.json":
+    - ${prefix}_*_mqc.json:
         type: file
         description: Optional MultiQC custom content JSON for LIANA plots
-        pattern: "*_mqc.json"
+        pattern: "${prefix}_*_mqc.json"
+        ontologies:
+          - edam: http://edamontology.org/format_3464 # JSON
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
 
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

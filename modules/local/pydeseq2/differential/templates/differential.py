@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import base64
 import platform
 import re
 from pathlib import Path
@@ -13,6 +14,8 @@ from pydeseq2.ds import DeseqStats
 
 adata = ad.read_h5ad("${h5ad}")
 prefix = "${prefix}"
+requested_design = base64.b64decode("${encoded_design}").decode("utf-8").strip()
+n_cpus = int("${task.cpus}")
 reference_condition = "${reference_condition}"
 if not reference_condition:
     raise ValueError("reference_condition must be set for PyDESeq2 pseudobulk differential expression")
@@ -96,7 +99,7 @@ for col in required_cols:
 written = []
 for celltype, celltype_data in adata.obs.groupby("celltype", observed=True):
     sub = adata[celltype_data.index].copy()
-    metadata = sub.obs[["donor", "condition"]].copy()
+    metadata = sub.obs.copy()
     metadata["donor"] = metadata["donor"].astype(str)
     metadata["condition"] = metadata["condition"].astype(str)
     conditions = sorted(metadata["condition"].unique())
@@ -117,19 +120,19 @@ for celltype, celltype_data in adata.obs.groupby("celltype", observed=True):
         columns=sub.var_names,
     )
 
-    design_factors = ["donor", "condition"] if donors_span_conditions(metadata) else ["condition"]
+    default_design = "~ donor + condition" if donors_span_conditions(metadata) else "~ condition"
 
     dds = DeseqDataSet(
         counts=counts_df,
         metadata=metadata,
-        design_factors=design_factors,
-        ref_level=["condition", reference_condition],
+        design=requested_design or default_design,
+        n_cpus=n_cpus,
     )
     dds.deseq2()
     safe_celltype = safe_name(celltype)
 
     for treatment in treatments:
-        stat_res = DeseqStats(dds, contrast=["condition", str(treatment), reference_condition])
+        stat_res = DeseqStats(dds, contrast=["condition", str(treatment), reference_condition], n_cpus=n_cpus)
         stat_res.summary()
         out_path = f"{prefix}_{safe_celltype}_{safe_name(treatment)}_results.parquet"
         write_standard_de_parquet(

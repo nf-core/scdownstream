@@ -1,5 +1,6 @@
 name: "scvitools_scanvi"
-description: Train an scANVI model or map a query onto an scVI or scANVI reference model, export the latent embedding and predict labels
+description: Train an scANVI model or map a query onto an scVI or scANVI reference model, export the latent embedding
+  and predict labels
 keywords:
   - integration
   - batch-correction
@@ -13,6 +14,7 @@ tools:
       documentation: "https://docs.scvi-tools.org"
       tool_dev_url: "https://github.com/scverse/scvi-tools"
       licence: ["BSD-3-Clause"]
+      identifier: ""
 
 input:
   - - meta:
@@ -35,6 +37,7 @@ input:
         type: file
         description: Optional scVI or scANVI reference model for query mapping
         pattern: "*.pt"
+        ontologies: []
   - reference_model_type:
       type: string
       description: Type of the reference model, either `scvi` or `scanvi`
@@ -84,7 +87,7 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: AnnData with scANVI latent embedding and label predictions
           pattern: "*.h5ad"
@@ -96,28 +99,38 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*_model/model.pt":
+      - ${prefix}_model/model.pt:
           type: file
           description: Trained scANVI model
           pattern: "*_model/model.pt"
+          ontologies: []
   obs:
-    - "*.parquet":
+    - ${prefix}.parquet:
         type: file
         description: Parquet label predictions with explicit __index__ cell identifiers
         pattern: "*.parquet"
+        ontologies: []
   obsm:
-    - "X_*.parquet":
+    - X_${prefix}.parquet:
         type: file
         description: Parquet scANVI latent embedding matrix with explicit __index__ cell identifiers
         pattern: "X_*.parquet"
+        ontologies: []
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: http://edamontology.org/format_3750
-
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

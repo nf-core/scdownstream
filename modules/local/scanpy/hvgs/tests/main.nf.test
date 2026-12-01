@@ -1,11 +1,14 @@
 nextflow_process {
 
     name "Test Process SCANPY_HVGS"
-    script "modules/local/scanpy/hvgs/main.nf"
+    script "../main.nf"
     process "SCANPY_HVGS"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "scanpy"
+    tag "scanpy/hvgs"
 
     test("Should run without a specified number of HVGs") {
 
@@ -33,10 +36,9 @@ nextflow_process {
             def adata = anndata(process.out.h5ad[0][1])
             assert process.success
             assert "highly_variable" in adata.var.colnames
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "var"]), adata.yaml).match() }
+            )
         }
 
     }
@@ -64,7 +66,10 @@ nextflow_process {
 
         then {
             assert process.success
-            def input = anndata(new File(file(process.out.h5ad[0][1]).parent, 'combined_filtered_matrix.h5ad').toString())
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "var"])).match() }
+            )
+            def input = anndata(new File(file(process.out.h5ad[0][1]).parent, 'input/combined_filtered_matrix.h5ad').toString())
             def output = anndata(process.out.h5ad[0][1])
             assert output.obs.rownames == input.obs.rownames
             assert output.var.rownames == input.var.rownames
@@ -100,10 +105,9 @@ nextflow_process {
             def adata = anndata(process.out.h5ad[0][1])
             assert process.success
             assert "highly_variable" in adata.var.colnames
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "var"]), adata.yaml).match() }
+            )
         }
 
     }
@@ -135,10 +139,9 @@ nextflow_process {
             def adata = anndata(process.out.h5ad[0][1])
             assert process.success
             assert "highly_variable" in adata.var.colnames
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "var"]), adata.yaml).match() }
+            )
         }
 
     }
@@ -173,11 +176,9 @@ nextflow_process {
             assert "highly_variable" in output_adata.var.colnames
             assert output_adata.n_vars == 3000
             assert output_adata.var.highly_variable.unique() == ['TRUE'].toSet()
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                output_adata.n_vars,
-                output_adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "var"]), output_adata.n_vars, output_adata.yaml).match() }
+            )
         }
 
     }
@@ -217,11 +218,9 @@ nextflow_process {
             assert output_adata.n_vars == 2995
             assert excluded_absent
             assert output_adata.var.highly_variable.unique() == ['TRUE'].toSet()
-            assert snapshot(
-                path(process.out.versions[0]).yaml,
-                output_adata.n_vars,
-                output_adata.yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "var"]), output_adata.n_vars, output_adata.yaml).match() }
+            )
         }
 
     }
@@ -253,7 +252,9 @@ nextflow_process {
         then {
             assert process.success
 
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }
@@ -282,6 +283,9 @@ nextflow_process {
 
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "var"])).match() }
+            )
             def adata = anndata(process.out.h5ad[0][1])
             assert "highly_variable" in adata.var.colnames
             def fragment = path(process.out.var[0]).parquet
@@ -316,6 +320,9 @@ nextflow_process {
 
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "var"])).match() }
+            )
             def adata = anndata(process.out.h5ad[0][1])
             assert "highly_variable" in adata.var.colnames
             def fragment = path(process.out.var[0]).parquet
@@ -349,6 +356,9 @@ nextflow_process {
 
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "var"])).match() }
+            )
             def adata = anndata(process.out.h5ad[0][1])
             assert adata.n_vars == 3000
             assert "highly_variable" in adata.var.colnames

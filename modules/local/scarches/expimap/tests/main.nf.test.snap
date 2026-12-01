@@ -1,21 +1,32 @@
 {
-    "Should run without failures - stub": {
+    "Should accept MSE reconstruction loss": {
         "content": [
             {
-                "0": [
+                "h5ad": [
                     [
                         {
                             "id": "test"
                         },
-                        "test.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "test.h5ad"
                     ]
                 ],
-                "1": [
-                    "X_test.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
+                "obsm": [
+                    "X_test.parquet"
                 ],
-                "2": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
+                "versions": [
+                    "versions.yml:md5,cb24907b1f32fc6cd0af09a382d01a48"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:55:00.66250244",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should run without failures - stub": {
+        "content": [
+            {
                 "h5ad": [
                     [
                         {
@@ -32,19 +43,29 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-15T16:35:28.523557932",
+        "timestamp": "2026-11-30T20:56:43.87259113",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures": {
         "content": [
             {
-                "SCARCHES_EXPIMAP": {
-                    "pyarrow": "19.0.0",
-                    "scarches": "0.6.1"
-                }
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad"
+                    ]
+                ],
+                "obsm": [
+                    "X_test.parquet"
+                ],
+                "versions": [
+                    "versions.yml:md5,cb24907b1f32fc6cd0af09a382d01a48"
+                ]
             },
             {
                 "n_obs": 768,
@@ -95,10 +116,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-15T16:32:53.14396365",
+        "timestamp": "2026-11-30T20:53:08.321999838",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

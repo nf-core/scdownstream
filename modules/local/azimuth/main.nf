@@ -8,13 +8,13 @@ process CELLTYPES_AZIMUTH {
         : 'community.wave.seqera.io/library/anndata_numpy_pandas_pyarrow_pruned:09e83165233226e4'}"
 
     input:
-    tuple val(meta), path(h5ad), val(symbol_col), val(counts_layer)
+    tuple val(meta), path(h5ad, stageAs: 'input/query.h5ad'), val(symbol_col), val(counts_layer)
 
     output:
     tuple val(meta), path("${prefix}.h5ad"), emit: h5ad
     tuple val(meta), path("${prefix}.parquet"), emit: obs
     tuple val(meta), path("X_azimuth.parquet"), emit: obsm
-    tuple val(meta), path("*_annotation_columns.csv"), emit: annotation_columns
+    tuple val(meta), path("${prefix}_annotation_columns.csv"), emit: annotation_columns
     path "versions.yml", emit: versions, topic: versions
 
     when:

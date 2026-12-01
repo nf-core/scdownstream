@@ -12,14 +12,14 @@ process CELL2CELL_TENSOR {
     val context_key
     val rank
     val seed
-    val species
+    tuple val(meta2), path(progeny_network, stageAs: 'progeny.tsv')
 
     output:
-    tuple val(meta), path("*.png"), emit: plots, optional: true
-    path ("*_loadings_*.csv"), emit: loadings, optional: true
-    path ("*_pathway_enrichment.csv"), emit: enrichment, optional: true
-    path ("*_tensor.pkl"), emit: tensor, optional: true
-    path "*_mqc.json", emit: multiqc_files, optional: true
+    tuple val(meta), path("${prefix}_*.png"), emit: plots, optional: true
+    path ("${prefix}_loadings_*.csv"), emit: loadings, optional: true
+    path ("${prefix}_pathway_enrichment.csv"), emit: enrichment, optional: true
+    path ("${prefix}_tensor.pkl"), emit: tensor, optional: true
+    path "${prefix}_*_mqc.json", emit: multiqc_files, optional: true
     path "versions.yml", emit: versions, topic: versions
 
     when:
@@ -32,12 +32,19 @@ process CELL2CELL_TENSOR {
 
     stub:
     prefix = task.ext.prefix ?: "${meta.id}"
+    def pathway_outputs = progeny_network
+        ? """
+    touch "${prefix}_pathway_enrichment_dotplot.png"
+    touch "${prefix}_pathway_enrichment.csv"
+    echo '{}' > "${prefix}_pathway_enrichment_dotplot_mqc.json"
+    """
+        : ''
     """
     touch "${prefix}_factor_1_loadings_product.png"
     touch "${prefix}_tensor_factors.png"
     touch "${prefix}_loadings_lr_clustermap.png"
     touch "${prefix}_loadings_contexts_clustermap.png"
-    touch "${prefix}_pathway_enrichment_dotplot.png"
+    ${pathway_outputs}
     touch "${prefix}_loadings_contexts.csv"
     touch "${prefix}_loadings_ligand_receptor_pairs.csv"
     touch "${prefix}_loadings_sender_cells.csv"
@@ -47,7 +54,6 @@ process CELL2CELL_TENSOR {
     echo '{}' > "${prefix}_tensor_factors_mqc.json"
     echo '{}' > "${prefix}_loadings_lr_clustermap_mqc.json"
     echo '{}' > "${prefix}_loadings_contexts_clustermap_mqc.json"
-    echo '{}' > "${prefix}_pathway_enrichment_dotplot_mqc.json"
     touch "versions.yml"
     """
 }

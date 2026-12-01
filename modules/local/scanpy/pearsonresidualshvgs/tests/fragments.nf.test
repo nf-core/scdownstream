@@ -6,6 +6,12 @@ nextflow_process {
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "scanpy"
+    tag "scanpy/pearsonresidualshvgs"
+    tag "adata"
+    tag "adata/extend"
+    tag "scanpy/sample"
 
     test("Should retain fragment columns for named, global and missing subsets") {
 
@@ -56,6 +62,9 @@ nextflow_process {
 
         then {
             assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"])).match() }
+            )
             assert process.out.h5ad.collect { it[0].id }.toSet() == ['named', 'global', 'missing'].toSet()
             process.out.h5ad.each { meta, h5ad ->
                 def adata = anndata(h5ad)

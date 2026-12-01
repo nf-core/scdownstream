@@ -9,6 +9,7 @@ Initial release of nf-core/scdownstream, created with the [nf-core](https://nf-c
 
 ### `Changed`
 
+- Use patched upstream Scanpy filter, Scanpy PCA and SoupX modules and align local module metadata, Conda specifications and nf-test assertions with nf-core conventions, by @nictru and Codex.
 - Add compact test profiles for de novo integration, QC only, atlas extension, reference mapping and per-label reintegration, by @nictru and Codex.
 - Remove 42 duplicate or narrowly targeted nf-test cases and keep the stubs that check distinct workflow routing, by @nictru and Codex.
 - Sync the patched nf-core modules, use the upstream AnnData Barcodes and Untar releases, and switch the CellBender, scAR and SOLO GPU images to CUDA 12.9, by @nictru and Codex.
@@ -93,6 +94,8 @@ Initial release of nf-core/scdownstream, created with the [nf-core](https://nf-c
 
 ### `Fixed`
 
+- Prevent module output paths from overwriting staged inputs, align stub outputs with real runs, and stage PROGENy for Cell2Cell tensor enrichment, by @nictru and Codex.
+- Add GPU tests for SCimilarity annotation and embedding, by @nictru and Codex.
 - Fix Conda compatibility for LIANA and EXPIMAP and align CellTypist and QC plotting dependencies with the tested containers, by @nictru and Codex [[#431](https://github.com/nf-core/scdownstream/pull/431)].
 - Update the Parquet test plugin and use its built-in fingerprints for decoded Parquet snapshots, by @nictru and Codex [[#431](https://github.com/nf-core/scdownstream/pull/431)].
 - Restrict pseudobulk exports and downstream analyses to genes shared by the input samples after applying sample filters, by @nictru and Codex.

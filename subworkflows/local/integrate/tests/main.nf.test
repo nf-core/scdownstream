@@ -65,7 +65,7 @@ nextflow_workflow {
             assert workflow.success
             assert workflow.out.integrations.size() == 1
             def workDir = file(workflow.out.integrations[0][1]).parent
-            assert new File(workDir, 'combined_filtered_matrix.h5ad').size() > 0
+            assert new File(workDir, 'input/query.h5ad').size() > 0
         }
 
     }

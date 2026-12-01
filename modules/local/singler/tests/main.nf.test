@@ -1,11 +1,15 @@
 nextflow_process {
 
     name "Test Process CELLTYPES_SINGLER"
-    script "modules/local/singler/main.nf"
+    script "../main.nf"
     process "CELLTYPES_SINGLER"
 
     tag "modules"
     tag "modules_local"
+    tag "modules_nfcore"
+    tag "singler"
+    tag "celldex"
+    tag "celldex/fetchreference"
 
     test("Should run after celldex reference is fetched") {
 
@@ -61,12 +65,16 @@ nextflow_process {
             }
             assert process.out.distribution.size() == 1
             assert process.out.heatmap.size() == 1
-            assert snapshot(
-                [[predictionsMeta, predictions.compactFingerprint]],
-                file(process.out.distribution[0][1]).name,
-                file(process.out.heatmap[0][1]).name,
-                path(process.out.versions[0]).yaml
-            ).match()
+            assertAll(
+                {
+                    assert snapshot(
+                        sanitizeOutput(process.out, unstableKeys: ["obs", "distribution", "heatmap"]),
+                        [[predictionsMeta, predictions.compactFingerprint]],
+                        file(process.out.distribution[0][1]).name,
+                        file(process.out.heatmap[0][1]).name
+                    ).match()
+                }
+            )
         }
 
     }
@@ -116,12 +124,16 @@ nextflow_process {
             }
             assert process.out.distribution.size() == 1
             assert process.out.heatmap.size() == 1
-            assert snapshot(
-                [[predictionsMeta, predictions.compactFingerprint]],
-                file(process.out.distribution[0][1]).name,
-                file(process.out.heatmap[0][1]).name,
-                path(process.out.versions[0]).yaml
-            ).match()
+            assertAll(
+                {
+                    assert snapshot(
+                        sanitizeOutput(process.out, unstableKeys: ["obs", "distribution", "heatmap"]),
+                        [[predictionsMeta, predictions.compactFingerprint]],
+                        file(process.out.distribution[0][1]).name,
+                        file(process.out.heatmap[0][1]).name
+                    ).match()
+                }
+            )
         }
 
     }
@@ -165,12 +177,16 @@ nextflow_process {
             }
             assert process.out.distribution.size() == 1
             assert process.out.heatmap.size() == 1
-            assert snapshot(
-                [[predictionsMeta, predictions.compactFingerprint]],
-                file(process.out.distribution[0][1]).name,
-                file(process.out.heatmap[0][1]).name,
-                path(process.out.versions[0]).yaml
-            ).match()
+            assertAll(
+                {
+                    assert snapshot(
+                        sanitizeOutput(process.out, unstableKeys: ["obs", "distribution", "heatmap"]),
+                        [[predictionsMeta, predictions.compactFingerprint]],
+                        file(process.out.distribution[0][1]).name,
+                        file(process.out.heatmap[0][1]).name
+                    ).match()
+                }
+            )
         }
 
     }
@@ -257,10 +273,9 @@ nextflow_process {
             // one distribution and heatmap pdf per reference
             assert process.out.distribution[0][1].size() == 2
             assert process.out.heatmap[0][1].size() == 2
-            assert snapshot(
-                [[predictionsMeta, predictions.compactFingerprint]],
-                path(process.out.versions[0]).yaml
-            ).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["obs", "distribution", "heatmap"]), [[predictionsMeta, predictions.compactFingerprint]]).match() }
+            )
         }
 
     }
@@ -296,7 +311,9 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out).match()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
         }
 
     }

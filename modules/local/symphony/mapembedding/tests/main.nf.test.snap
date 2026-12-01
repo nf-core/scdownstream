@@ -2,20 +2,6 @@
     "Should run without failures - stub": {
         "content": [
             {
-                "0": [
-                    [
-                        {
-                            "id": "symphony"
-                        },
-                        "symphony.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    "X_symphony.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                "2": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
                 "h5ad": [
                     [
                         {
@@ -32,22 +18,29 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-15T16:01:32.919268959",
+        "timestamp": "2026-11-30T20:56:26.767997304",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     },
     "Should run without failures": {
         "content": [
             {
-                "SYMPHONY_MAPEMBEDDING": {
-                    "pandas": "3.1.1",
-                    "pyarrow": "21.0.0",
-                    "python": "3.13.13",
-                    "scanpy": "1.12.1",
-                    "symphonypy": "0.2.4"
-                }
+                "h5ad": [
+                    [
+                        {
+                            "id": "symphony"
+                        },
+                        "symphony.h5ad"
+                    ]
+                ],
+                "obsm": [
+                    "X_symphony.parquet"
+                ],
+                "versions": [
+                    "versions.yml:md5,2f44eacee969dd72106a85199306c2ff"
+                ]
             },
             {
                 "n_obs": 768,
@@ -99,10 +92,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-15T16:01:11.471792027",
+        "timestamp": "2026-11-30T20:55:34.408817531",
         "meta": {
             "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.7"
         }
     }
 }

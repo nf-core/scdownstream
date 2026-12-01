@@ -1,4 +1,4 @@
-name: "celltypist"
+name: "celltypes_celltypist"
 description: Annotate cell types in an AnnData object using CellTypist models
 keywords:
   - cell-type
@@ -37,6 +37,7 @@ input:
       description: Custom CellTypist model files to use for annotation. The file stem is used as the model name.
       pattern: "*.pkl"
 
+      ontologies: []
 output:
   h5ad:
     - - meta:
@@ -44,10 +45,10 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*.h5ad":
+      - ${prefix}.h5ad:
           type: file
           description: AnnData object with CellTypist annotations
-          pattern: "*.h5ad"
+          pattern: "${prefix}.h5ad"
           ontologies:
             - edam: "http://edamontology.org/format_3590"
   obs:
@@ -56,30 +57,38 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*.parquet":
+      - ${prefix}.parquet:
           type: file
           description: Parquet observation annotations from CellTypist with an explicit __index__ column
-          pattern: "*.parquet"
+          pattern: "${prefix}.parquet"
+          ontologies: []
   annotation_columns:
     - - meta:
           type: map
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1' ]`
-      - "*_annotation_columns.csv":
+      - ${prefix}_annotation_columns.csv:
           type: file
           description: CSV listing annotation columns and whether they are aggregatable
-          pattern: "*_annotation_columns.csv"
+          pattern: "${prefix}_annotation_columns.csv"
           ontologies:
-            - edam: "http://edamontology.org/format_3752"
+            - edam: "http://edamontology.org/format_3752" # CSV
   versions:
     - versions.yml:
         type: file
         description: File containing software versions
         pattern: "versions.yml"
         ontologies:
-          - edam: http://edamontology.org/format_3750
-
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@nictru"
 maintainers:

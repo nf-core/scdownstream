@@ -2,6 +2,7 @@ include { SCANPY_PAGA                       } from '../../../modules/local/scanp
 include { LIANA_RANKAGGREGATE               } from '../../../modules/local/liana/rankaggregate'
 include { LIANA_BYSAMPLE                    } from '../../../modules/local/liana/bysample'
 include { CELL2CELL_TENSOR                  } from '../../../modules/local/cell2cell/tensor'
+include { DECOUPLER_NETWORK as CELL2CELL_PROGENY } from '../../../modules/local/decoupler/network'
 include { DIFFERENTIAL_EXPRESSION           } from '../differential_expression'
 include { CLUSTER_ANNOTATION                } from '../cluster_annotation'
 include { DECOUPLER                         } from '../decoupler'
@@ -55,7 +56,8 @@ workflow PER_GROUP {
     SCANPY_PAGA(
         ch_h5ad_with_neighbors
             .filter { meta, _h5ad -> meta.analyses == null || 'paga' in meta.analyses }
-            .filter { meta, h5ad -> hasMultipleObsGroups(meta, h5ad, 'SCANPY_PAGA') }
+            .map { meta, h5ad -> [meta, h5ad, meta.obs_key ?: 'leiden', meta.integration] }
+            .filter { meta, h5ad, obs_key, _integration -> hasMultipleObsGroups(meta, h5ad, 'SCANPY_PAGA', obs_key) }
     )
     ch_uns           = ch_uns.mix(SCANPY_PAGA.out.uns)
     ch_multiqc_files = ch_multiqc_files.mix(SCANPY_PAGA.out.multiqc_files)
@@ -99,14 +101,19 @@ workflow PER_GROUP {
             species,
         )
 
+        ch_tensor_inputs = LIANA_BYSAMPLE.out.results.join(LIANA_BYSAMPLE.out.contexts)
+        def progeny_request = [[id: 'progeny'], []]
+        CELL2CELL_PROGENY(ch_tensor_inputs.take(1).map { progeny_request }, species, 5000)
+        ch_progeny = CELL2CELL_PROGENY.out.network
+            .ifEmpty(progeny_request)
+            .first()
+
         CELL2CELL_TENSOR(
-            LIANA_BYSAMPLE.out.results
-                .join(LIANA_BYSAMPLE.out.contexts)
-                .map { meta, results, contexts -> [meta, results, contexts] },
+            ch_tensor_inputs,
             LIANA_BYSAMPLE.out.results.map { meta, _results -> meta.donor_col ?: 'donor' },
             cell2cell_rank ?: '',
             cell2cell_seed,
-            species,
+            ch_progeny,
         )
         ch_multiqc_files = ch_multiqc_files.mix(CELL2CELL_TENSOR.out.multiqc_files)
     }
