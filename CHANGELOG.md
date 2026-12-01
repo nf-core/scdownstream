@@ -9,6 +9,7 @@ Initial release of nf-core/scdownstream, created with the [nf-core](https://nf-c
 
 ### `Changed`
 
+- Set the bundled EXPIMAP pathway file as the `expimap_gmt` config default and document its source, by @nictru and Codex [[#430](https://github.com/nf-core/scdownstream/pull/430)].
 - Use patched upstream Scanpy filter, Scanpy PCA and SoupX modules and align local module metadata, Conda specifications and nf-test assertions with nf-core conventions, by @nictru and Codex.
 - Add compact test profiles for de novo integration, QC only, atlas extension, reference mapping and per-label reintegration, by @nictru and Codex.
 - Remove 42 duplicate or narrowly targeted nf-test cases and keep the stubs that check distinct workflow routing, by @nictru and Codex.

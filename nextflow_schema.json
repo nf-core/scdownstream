@@ -273,7 +273,7 @@
                     "description": "Path to pathway database file (GMT format) for EXPIMAP, only relevant if expimap is selected in `integration_methods`. If not provided, the default Reactome pathways will be used.",
                     "help_text": "Other EXPIMAP training options are not pipeline parameters. Set them with `process.withName: SCARCHES_EXPIMAP { ext.args = '...' }` in a custom config (see the module Python template for flags).",
                     "format": "file-path",
-                    "pattern": "^\\S+\\.gmt$",
+                    "pattern": "^.+\\.gmt$",
                     "exists": true
                 }
             }
