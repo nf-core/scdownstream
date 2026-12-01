@@ -2,7 +2,6 @@ nextflow_process {
 
     name "Test Process CELL2CELL_TENSOR"
     script "../main.nf"
-    config "./nextflow.config"
     process "CELL2CELL_TENSOR"
 
     tag "modules"
@@ -24,6 +23,7 @@ nextflow_process {
                     """
                     input[0] = channel.of([[id: 'progeny'], []])
                     input[1] = 'human'
+                    input[2] = 5000
                     """
                 }
             }

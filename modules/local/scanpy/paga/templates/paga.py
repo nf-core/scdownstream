@@ -16,7 +16,7 @@ sc.settings.n_jobs = int("${task.cpus}")
 
 adata = sc.read_h5ad("${h5ad}", backed="r")
 prefix = "${prefix}"
-obs_key = "${meta.obs_key ?: 'leiden'}"
+obs_key = "${obs_key}"
 
 if adata.obs[obs_key].nunique() > 1:
     sc.tl.paga(adata, groups=obs_key)
@@ -41,9 +41,9 @@ if adata.obs[obs_key].nunique() > 1:
 
         custom_json = {
             "id": "${prefix}",
-            "parent_id": "${meta.integration}",
-            "parent_name": "${meta.integration}",
-            "parent_description": "Results of the ${meta.integration} integration.",
+            "parent_id": "${integration}",
+            "parent_name": "${integration}",
+            "parent_description": "Results of the ${integration} integration.",
             "section_name": "${meta.id} PAGA",
             "plot_type": "image",
             "data": image_html,

@@ -1,7 +1,6 @@
 name: "decoupler_network"
 description: |
   Prepare a prior-knowledge network for decoupler from Omnipath resources or a custom file.
-  Use `--top` in `ext.args` to change the maximum number of PROGENy targets per pathway from 500.
 keywords:
   - pathway
   - transcription-factor
@@ -33,6 +32,9 @@ input:
   - species:
       type: string
       description: Organism used for Omnipath resources, for example `human` or `mouse`
+  - top:
+      type: integer
+      description: Maximum number of targets per PROGENy pathway. Used only for PROGENy downloads.
 
 output:
   network:

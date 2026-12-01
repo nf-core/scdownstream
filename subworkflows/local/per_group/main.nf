@@ -56,7 +56,8 @@ workflow PER_GROUP {
     SCANPY_PAGA(
         ch_h5ad_with_neighbors
             .filter { meta, _h5ad -> meta.analyses == null || 'paga' in meta.analyses }
-            .filter { meta, h5ad -> hasMultipleObsGroups(meta, h5ad, 'SCANPY_PAGA') }
+            .map { meta, h5ad -> [meta, h5ad, meta.obs_key ?: 'leiden', meta.integration] }
+            .filter { meta, h5ad, obs_key, _integration -> hasMultipleObsGroups(meta, h5ad, 'SCANPY_PAGA', obs_key) }
     )
     ch_uns           = ch_uns.mix(SCANPY_PAGA.out.uns)
     ch_multiqc_files = ch_multiqc_files.mix(SCANPY_PAGA.out.multiqc_files)
@@ -101,15 +102,8 @@ workflow PER_GROUP {
         )
 
         ch_tensor_inputs = LIANA_BYSAMPLE.out.results.join(LIANA_BYSAMPLE.out.contexts)
-        def organism = (species ?: '').trim().toLowerCase()
-        if (organism in ['', 'homo_sapiens', 'hsapiens', 'hs']) {
-            organism = 'human'
-        }
-        else if (organism in ['mus_musculus', 'mmusculus', 'mm']) {
-            organism = 'mouse'
-        }
         def progeny_request = [[id: 'progeny'], []]
-        CELL2CELL_PROGENY(ch_tensor_inputs.take(1).map { progeny_request }, organism)
+        CELL2CELL_PROGENY(ch_tensor_inputs.take(1).map { progeny_request }, species, 5000)
         ch_progeny = CELL2CELL_PROGENY.out.network
             .ifEmpty(progeny_request)
             .first()

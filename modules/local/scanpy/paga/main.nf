@@ -8,7 +8,7 @@ process SCANPY_PAGA {
         : 'community.wave.seqera.io/library/python-igraph_python_pyyaml_scanpy:1ea7adbfe9ea8cad'}"
 
     input:
-    tuple val(meta), path(h5ad, stageAs: 'input/*')
+    tuple val(meta), path(h5ad, stageAs: 'input/*'), val(obs_key), val(integration)
 
     output:
     tuple val(meta), path("*.h5ad"), emit: h5ad, optional: true

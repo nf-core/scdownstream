@@ -17,13 +17,19 @@ tools:
 input:
   - - meta:
         type: map
-        description: Groovy Map containing sample information including optional obs_key
+        description: Groovy Map containing sample information
     - h5ad:
         type: file
         description: AnnData object in h5ad format with clusters and neighbours
         pattern: "*.{h5ad}"
 
         ontologies: []
+    - obs_key:
+        type: string
+        description: AnnData observation column containing the grouping labels for PAGA
+    - integration:
+        type: string
+        description: Integration name used to group the plot in MultiQC
 output:
   h5ad:
     - - meta:

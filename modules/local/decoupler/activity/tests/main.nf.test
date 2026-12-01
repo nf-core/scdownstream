@@ -82,6 +82,7 @@ nextflow_process {
                         .collectFile(name: 'network.tsv')
                         .map { network -> [[ id: 'custom' ], network] }
                     input[1] = 'human'
+                    input[2] = 500
                     """
                 }
             }
