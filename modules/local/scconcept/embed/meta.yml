@@ -80,18 +80,18 @@ maintainers:
 containers:
   docker:
     linux/arm64:
-      name: community.wave.seqera.io/library/build:e729d83ba1a372cc
-      build_id: bd-e729d83ba1a372cc_1
-      scan_id: sc-048801c253a8efd8_1
+      name: community.wave.seqera.io/library/python_pip_sc-concept_lamin-dataloader_pruned:09a08dd23914783f
+      build_id: bd-09a08dd23914783f_1
+      scan_id: sc-229da0eb2de74614_1
     linux/amd64:
       name: community.wave.seqera.io/library/build:b36ca665b4da8d71
       build_id: bd-b36ca665b4da8d71_1
       scan_id: sc-a93ec5536f59e76e_1
   singularity:
     linux/arm64:
-      name: oras://community.wave.seqera.io/library/build:2ff34214ff1821b5
-      build_id: bd-2ff34214ff1821b5_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/df/df9b7efc3a73c88126236e4a53c8dd805cda2a733db3e813cffeeca5ce55feb7/data
+      name: oras://community.wave.seqera.io/library/python_pip_sc-concept_lamin-dataloader_pruned:009b683716d9a3a9
+      build_id: bd-009b683716d9a3a9_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a6/a6b4d38f2dc91f10c3c9854c4ea2b0a49e7119871356df0a6d5230fe067dd7b8/data
     linux/amd64:
       name: oras://community.wave.seqera.io/library/build:7840f55c29b5b0bc
       build_id: bd-7840f55c29b5b0bc_1
@@ -100,4 +100,4 @@ containers:
     linux/amd64:
       lock_file: modules/local/scconcept/embed/.conda-lock/linux_amd64-bd-b36ca665b4da8d71_1.txt
     linux/arm64:
-      lock_file: modules/local/scconcept/embed/.conda-lock/linux_arm64-bd-e729d83ba1a372cc_1.txt
+      lock_file: modules/local/scconcept/embed/.conda-lock/linux_arm64-bd-09a08dd23914783f_1.txt

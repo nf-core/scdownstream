@@ -228,19 +228,20 @@ Changes in 'soupx/main.nf':
 Changes in 'soupx/environment.yml':
 --- modules/nf-core/soupx/environment.yml
 +++ modules/nf-core/soupx/environment.yml
-@@ -2,9 +2,7 @@
+@@ -2,9 +2,8 @@
    - conda-forge
    - bioconda
  dependencies:
 -  - bioconda::bioconductor-anndatar=1.0.2
 -  - bioconda::bioconductor-rhdf5=2.54.1
--  - conda-forge::r-base=4.5.3
--  - conda-forge::r-leidenbase=0.1.36
--  - conda-forge::r-seurat=5.4.0
 +  - bioconda::bioconductor-anndatar=1.2.3
 +  - bioconda::bioconductor-rhdf5=2.56.1
 +  - conda-forge::r-seurat=5.5.1
-   - conda-forge::r-soupx=1.6.2
++  - conda-forge::r-soupx=1.6.2
+   - conda-forge::r-base=4.5.3
+-  - conda-forge::r-leidenbase=0.1.36
+-  - conda-forge::r-seurat=5.4.0
+-  - conda-forge::r-soupx=1.6.2
 
 Changes in 'soupx/templates/soupx.R':
 --- modules/nf-core/soupx/templates/soupx.R
