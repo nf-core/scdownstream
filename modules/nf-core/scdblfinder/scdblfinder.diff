@@ -151,7 +151,7 @@ Changes in 'scdblfinder/main.nf':
 Changes in 'scdblfinder/environment.yml':
 --- modules/nf-core/scdblfinder/environment.yml
 +++ modules/nf-core/scdblfinder/environment.yml
-@@ -4,8 +4,11 @@
+@@ -4,8 +4,12 @@
    - conda-forge
    - bioconda
  dependencies:
@@ -165,6 +165,7 @@ Changes in 'scdblfinder/environment.yml':
 +  - conda-forge::r-arrow=21.0.0
 +  - conda-forge::r-tidyverse=2.0.0
 +  - conda-forge::r-xgboost=3.4.2
++  - conda-forge::r-base=4.5.3
 
 Changes in 'scdblfinder/templates/scdblfinder.R':
 --- modules/nf-core/scdblfinder/templates/scdblfinder.R

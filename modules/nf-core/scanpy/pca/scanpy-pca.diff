@@ -239,7 +239,7 @@ Changes in 'scanpy/pca/main.nf':
 Changes in 'scanpy/pca/environment.yml':
 --- modules/nf-core/scanpy/pca/environment.yml
 +++ modules/nf-core/scanpy/pca/environment.yml
-@@ -4,7 +4,9 @@
+@@ -4,7 +4,10 @@
    - conda-forge
    - bioconda
  dependencies:
@@ -248,6 +248,7 @@ Changes in 'scanpy/pca/environment.yml':
 -  - conda-forge::pyyaml=6.0.2
 -  - conda-forge::scanpy=1.11.4
 +  - conda-forge::leidenalg=0.12.0
++  - conda-forge::pandas=3.1.1
 +  - conda-forge::pyarrow=21.0.0
 +  - conda-forge::python-igraph=1.0.0
 +  - conda-forge::python=3.13.12

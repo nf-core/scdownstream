@@ -2,7 +2,7 @@ process SCCONCEPT_EMBED {
     tag "${meta.id}"
     label 'process_medium'
 
-    conda "${moduleDir}/environment.yml"
+    conda "${moduleDir}/${(task.architecture?.dockerArch ?: System.getProperty('os.arch')) in ['linux/arm64', 'arm64', 'aarch64'] ? 'environment.arm64.yml' : 'environment.yml'}"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
         ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a4/a4f94db23f6a201f102b984db66975479051c43f493086cb2ad29bc487a335eb/data'
         : 'community.wave.seqera.io/library/build:b36ca665b4da8d71'}"
