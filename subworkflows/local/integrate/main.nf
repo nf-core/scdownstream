@@ -231,9 +231,7 @@ workflow INTEGRATE {
             ch_h5ad_hvg.map { meta, h5ad ->
                 [meta + [integration: 'expimap'], h5ad]
             },
-            expimap_gmt
-            ? channel.value([[id: 'expimap'], file(expimap_gmt, checkIfExists: true)])
-            : channel.value([[id: 'expimap'], file("${projectDir}/assets/databases/expimap/pathways.gmt", checkIfExists: true)]),
+            channel.value([[id: 'expimap'], file(expimap_gmt, checkIfExists: true)]),
             condition_col,
             "X"
         )
