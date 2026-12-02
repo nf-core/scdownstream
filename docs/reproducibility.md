@@ -2,9 +2,7 @@
 
 Classification of all local modules and subworkflows by output reproducibility.
 
-**Paired docs:** Strategy labels in the **Test strategy (this branch)** column are the same vocabulary as [`.cursor/rules/nf-test-assertions.mdc`](../.cursor/rules/nf-test-assertions.mdc).
-This file is the **catalog** (every component + the exact snapshot story per row).
-That rule is the **how-to** (assertion order, stubs, `versions` channel, passthrough H5AD, common mistakes).
+The [module test strategies](#module-tests) and [subworkflow test strategies](#subworkflow-tests) describe the snapshot assertions used in this guide.
 
 ## Legend
 
@@ -14,14 +12,14 @@ That rule is the **how-to** (assertion order, stubs, `versions` channel, passthr
 | **Seeded / quasi-deterministic** | A fixed random seed is set, but floating-point results (PCA coordinates, embeddings) can differ slightly across hardware, LAPACK/BLAS backends, or library versions. File hashes may differ between platforms even when logic is correct. |
 | **Non-deterministic**            | Output varies between runs or platforms even with identical inputs, either due to unseeded stochasticity, iterative ML training, or live external API/download calls.                                                                     |
 
-The **Test strategy (this branch)** column describes what the tests on this branch actually assert. Default `snapshot(...)` contents for each strategy label are in [`.cursor/rules/nf-test-assertions.mdc`](../.cursor/rules/nf-test-assertions.mdc) under **Module strategies: default snapshot contents** (and **Subworkflow tests** there for shared patterns).
+The **Test strategy (this branch)** column lists the assertions for each component.
 
 ### Module tests
 
 | Strategy                   | What is checked                                                                                                                                                                                                                                                                                                  |
 | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `hash`                     | Module **emits H5AD**: `process.out`, `path(process.out.versions[0]).yaml`, and `adata.yaml` (AnnData read from the staged output file). Field checks run before the snapshot. Only appropriate when outputs are **deterministic** (or you accept the risk on quasi-deterministic rows such as `scanpy/sample`). |
-| `hash (no H5AD output)`    | Module **does not emit H5AD** (e.g. RDS, PNG, MultiQC JSON, TSV). Tests snapshot **`process.out` + `path(process.out.versions[0]).yaml` only**; no `adata.yaml` (nothing to parse as AnnData). Same row in nf-test-assertions **Module strategies: default snapshot contents**.                                  |
+| `hash (no H5AD output)`    | For modules with outputs such as RDS, PNG, MultiQC JSON, or TSV, tests snapshot `process.out` and `path(process.out.versions[0]).yaml`.                                                                                                                                                                          |
 | `structural`               | `path(process.out.versions[0]).yaml` and `adata.yaml`; **`process.out` file hashes omitted** so matrix floats and unstable binaries do not break CI.                                                                                                                                                             |
 | `hash + structural`        | Same snapshot shape as **`hash`** (outputs + versions YAML + `adata.yaml`); the label is kept for modules that also emphasize schema checks in the test name or have multiple scenarios (e.g. `scanpy/filter`).                                                                                                  |
 | `column names`             | `versions.yml` as YAML plus **obs column names** (or similar); **no** `process.out` file MD5s. Used where cell-level values are intentionally excluded from the snapshot (e.g. annotation scores) or may drift across R/package stacks.                                                                          |
@@ -56,12 +54,12 @@ The LIANA aggregate environment includes `pydantic-settings` for MuData imports.
 
 DoubletDetection uses stochastic PhenoGraph clustering. Its tests snapshot the AnnData structure and software versions, then check that Parquet predictions match the H5AD doublet calls. Compressed H5AD byte sizes vary with the scores and are not snapshotted.
 
-| Strategy     | What is checked                                                                                                                                                                                                                                                                                                                                                                                    |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `structural` | Typically `workflow.out.versions.collect { path(it).yaml }` and optionally `adata.yaml`, **`workflow.out` omitted** for unstable integration outputs.                                                                                                                                                                                                                                              |
-| `hash`       | **Deterministic** workflows: often `snapshot(workflow.out)` **or** a deliberate subset (e.g. `workflow.out.h5ad`) **plus** collected versions as YAML and **`adata.yaml`** when the merged H5AD is read from the work directory. **Exact `snapshot(...)` arguments differ per subworkflow**; the **Subworkflows** table below is authoritative; nf-test-assertions links subworkflow authors here. |
+| Strategy     | What is checked                                                                                                                                                                                                                                                          |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `structural` | Typically `workflow.out.versions.collect { path(it).yaml }` and optionally `adata.yaml`, **`workflow.out` omitted** for unstable integration outputs.                                                                                                                    |
+| `hash`       | Tests snapshot `workflow.out` or selected outputs, such as `workflow.out.h5ad`, with versions as YAML. They include `adata.yaml` when they read a merged H5AD from the work directory. The [subworkflow table](#subworkflows) lists the assertions for each subworkflow. |
 
-**Passthrough outputs:** when workflow outputs still point at **unstaged** test-dataset paths, tests use `snapshot(workflow.out)` only and do **not** call `anndata(...).yaml` on those paths (see **Known nft-anndata limitation: passthrough h5ad files** in [`.cursor/rules/nf-test-assertions.mdc`](../.cursor/rules/nf-test-assertions.mdc)).
+For passthrough outputs that point to unstaged test-dataset files, tests snapshot `workflow.out` only. AnnData assertions require a staged H5AD file.
 
 ---
 
