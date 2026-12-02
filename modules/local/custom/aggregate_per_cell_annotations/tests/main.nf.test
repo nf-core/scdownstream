@@ -22,7 +22,7 @@ nextflow_process {
                     input[0] = channel.of([
                             [id: 'annotations'],
                             file(params.pipelines_testdata_base_path + '/intermediates/fragments/merged_outer.h5ad', checkIfExists: true),
-                            [file(params.pipelines_testdata_base_path + '/intermediates/fragments/regressions/annotations.parquet', checkIfExists: true)],
+                            [file(params.pipelines_testdata_base_path + '/intermediates/fragments/edge_cases/annotations.parquet', checkIfExists: true)],
                             [], [], [], [], []
                         ])
                     """

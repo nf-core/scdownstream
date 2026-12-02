@@ -19,7 +19,7 @@ nextflow_process {
                 input[0] = [
                     [id: 'large_integer'],
                     file(fragments + 'merged_outer.h5ad', checkIfExists: true),
-                    [file(fragments + 'regressions/large_integer.parquet', checkIfExists: true)],
+                    [file(fragments + 'edge_cases/large_integer.parquet', checkIfExists: true)],
                     [], [], [], [], []
                 ]
                 """
@@ -45,8 +45,8 @@ nextflow_process {
                 input[0] = [
                     [id: 'categories'],
                     file(fragments + 'merged_outer.h5ad', checkIfExists: true),
-                    [file(fragments + 'regressions/categorical_obs.parquet', checkIfExists: true)],
-                    [file(fragments + 'regressions/categorical_var.parquet', checkIfExists: true)],
+                    [file(fragments + 'edge_cases/categorical_obs.parquet', checkIfExists: true)],
+                    [file(fragments + 'edge_cases/categorical_var.parquet', checkIfExists: true)],
                     [], [], [], []
                 ]
                 """

@@ -18,7 +18,7 @@ nextflow_process {
             }
             process {
                 """
-                def fixtures = params.pipelines_testdata_base_path + '/intermediates/fragments/regressions/'
+                def fixtures = params.pipelines_testdata_base_path + '/intermediates/fragments/edge_cases/'
                 input[0] = [
                     [id: 'compatible'],
                     file(params.pipelines_testdata_base_path + '/intermediates/fragments/merged_outer.h5ad', checkIfExists: true),
@@ -62,7 +62,7 @@ nextflow_process {
             params { outdir = "$outputDir" }
             process {
                 """
-                def fixtures = params.pipelines_testdata_base_path + '/intermediates/fragments/regressions/'
+                def fixtures = params.pipelines_testdata_base_path + '/intermediates/fragments/edge_cases/'
                 input[0] = [
                     [id: 'conflict'],
                     file(params.pipelines_testdata_base_path + '/intermediates/fragments/merged_outer.h5ad', checkIfExists: true),
@@ -187,7 +187,7 @@ nextflow_process {
                     [id: 'tabular_uns'],
                     file(params.pipelines_testdata_base_path + '/intermediates/fragments/merged_outer.h5ad', checkIfExists: true),
                     [], [], [], [],
-                    [file(params.pipelines_testdata_base_path + '/intermediates/fragments/regressions/uns_table.parquet', checkIfExists: true)], []
+                    [file(params.pipelines_testdata_base_path + '/intermediates/fragments/edge_cases/uns_table.parquet', checkIfExists: true)], []
                 ]
                 """
             }

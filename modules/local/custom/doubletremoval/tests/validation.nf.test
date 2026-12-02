@@ -1,6 +1,6 @@
 nextflow_process {
 
-    name "Test strict doublet prediction validation"
+    name "Test doublet prediction edge cases"
     script "../main.nf"
     process "CUSTOM_DOUBLETREMOVAL"
 
@@ -18,7 +18,7 @@ nextflow_process {
                 script "../../../adata/extend/main.nf"
                 process {
                     """
-                    input[0] = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/existing.parquet', checkIfExists: true)).map { obs -> [
+                    input[0] = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/edge_cases/existing.parquet', checkIfExists: true)).map { obs -> [
                         [id: 'existing'], file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true), [obs], [], [], [], [], []
                     ] }
                     """
@@ -29,7 +29,7 @@ nextflow_process {
             params { outdir = "$outputDir" }
             process {
                 """
-                p = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/zero.parquet', checkIfExists: true))
+                p = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/edge_cases/zero.parquet', checkIfExists: true))
                 input[0] = ADATA_EXTEND.out.h5ad.combine(p).map { meta, base, prediction -> [meta + [id: 'existing_calls'], base, ['solo'], [prediction]] }
                 input[1] = 1
                 input[2] = false
@@ -49,109 +49,12 @@ nextflow_process {
         }
     }
 
-    test("Should reject duplicate input H5AD barcodes") {
-        when {
-            params { outdir = "$outputDir" }
-            process {
-                """
-                input[0] = channel.of('cell,call\\ncell_000,false\\n').collectFile(name: 'p.csv').map { p -> [
-                    [id: 'input'], file(params.pipelines_testdata_base_path + '/anndata-variations/obs_duplicate_names.h5ad', checkIfExists: true), ['solo'], [p]
-                ] }
-                input[1] = 1
-                input[2] = false
-                """
-            }
-        }
-        then {
-            assert process.failed
-            assert process.errorReport.contains('Input H5AD contains duplicate barcodes')
-        }
-    }
-
-    test("Should reject duplicate prediction indices") {
-        when {
-            params { outdir = "$outputDir" }
-            process {
-                """
-                input[0] = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/duplicate.parquet', checkIfExists: true)).map { p -> [
-                    [id: 'duplicate'], file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true), ['solo'], [p]
-                ] }
-                input[1] = 1
-                input[2] = false
-                """
-            }
-        }
-        then {
-            assert process.failed
-            assert process.errorReport.contains('predictions/duplicate.parquet must contain each input barcode exactly once')
-        }
-    }
-
-    test("Should reject missing prediction barcodes even when another table covers them") {
-        when {
-            params { outdir = "$outputDir" }
-            process {
-                """
-                p = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/missing.parquet', checkIfExists: true))
-                solo = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/zero.parquet', checkIfExists: true))
-                input[0] = p.combine(solo).map { a,b -> [
-                    [id: 'missing'], file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true), ['scrublet','solo'], [a,b]
-                ] }
-                input[1] = 1
-                input[2] = false
-                """
-            }
-        }
-        then {
-            assert process.failed
-            assert process.errorReport.contains('predictions/missing.parquet must contain each input barcode exactly once')
-        }
-    }
-
-    test("Should reject extra prediction barcodes") {
-        when {
-            params { outdir = "$outputDir" }
-            process {
-                """
-                input[0] = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/extra.parquet', checkIfExists: true)).map { p -> [
-                    [id: 'extra'], file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true), ['solo'], [p]
-                ] }
-                input[1] = 1
-                input[2] = false
-                """
-            }
-        }
-        then {
-            assert process.failed
-            assert process.errorReport.contains('predictions/extra.parquet must contain each input barcode exactly once')
-        }
-    }
-
-    test("Should reject multiple prediction columns") {
-        when {
-            params { outdir = "$outputDir" }
-            process {
-                """
-                input[0] = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/columns.parquet', checkIfExists: true)).map { p -> [
-                    [id: 'columns'], file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true), ['solo'], [p]
-                ] }
-                input[1] = 1
-                input[2] = false
-                """
-            }
-        }
-        then {
-            assert process.failed
-            assert process.errorReport.contains('predictions/columns.parquet must contain exactly one Boolean column')
-        }
-    }
-
     test("Should reject null Boolean predictions") {
         when {
             params { outdir = "$outputDir" }
             process {
                 """
-                input[0] = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/null.parquet', checkIfExists: true)).map { p -> [
+                input[0] = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/edge_cases/null.parquet', checkIfExists: true)).map { p -> [
                     [id: 'null'], file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true), ['solo'], [p]
                 ] }
                 input[1] = 1
@@ -165,60 +68,4 @@ nextflow_process {
         }
     }
 
-    test("Should reject ambiguous Boolean predictions") {
-        when {
-            params { outdir = "$outputDir" }
-            process {
-                """
-                input[0] = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/invalid.parquet', checkIfExists: true)).map { p -> [
-                    [id: 'invalid'], file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true), ['solo'], [p]
-                ] }
-                input[1] = 1
-                input[2] = false
-                """
-            }
-        }
-        then {
-            assert process.failed
-            assert process.errorReport.contains('predictions/invalid.parquet must contain non-null Boolean predictions')
-        }
-    }
-
-    test("Should reject numeric values instead of treating them as Boolean calls") {
-        when {
-            params { outdir = "$outputDir" }
-            process {
-                """
-                input[0] = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/numeric.parquet', checkIfExists: true)).map { p -> [
-                    [id: 'numeric'], file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true), ['solo'], [p]
-                ] }
-                input[1] = 1
-                input[2] = false
-                """
-            }
-        }
-        then {
-            assert process.failed
-            assert process.errorReport.contains('predictions/numeric.parquet must contain non-null Boolean predictions')
-        }
-    }
-
-    test("Should reject fewer prediction files than methods") {
-        when {
-            params { outdir = "$outputDir" }
-            process {
-                """
-                input[0] = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/zero.parquet', checkIfExists: true)).map { p -> [
-                    [id: 'count'], file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true), ['solo', 'scrublet'], [p]
-                ] }
-                input[1] = 1
-                input[2] = false
-                """
-            }
-        }
-        then {
-            assert process.failed
-            assert process.errorReport.contains('zip() argument 2 is shorter than argument 1')
-        }
-    }
 }

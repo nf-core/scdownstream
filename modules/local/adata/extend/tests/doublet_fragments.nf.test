@@ -23,7 +23,7 @@ nextflow_process {
                         file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true),
                         ['doubletdetection','scdblfinder','scrublet','solo'],
                         ['doubletdetection','scdblfinder','scrublet','solo'].collect { method ->
-                            file(params.pipelines_testdata_base_path + "/intermediates/doublet_detection/regressions/\${method}.parquet", checkIfExists: true)
+                            file(params.pipelines_testdata_base_path + "/intermediates/doublet_detection/edge_cases/\${method}.parquet", checkIfExists: true)
                         }
                     ])
                     input[1] = 2
@@ -36,9 +36,9 @@ nextflow_process {
             params { outdir = "$outputDir" }
             process {
                 """
-                sdd = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/doubletdetection_scores.parquet', checkIfExists: true))
-                ssc = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/scdblfinder_scores.parquet', checkIfExists: true))
-                sscr = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/scrublet_scores.parquet', checkIfExists: true))
+                sdd = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/edge_cases/doubletdetection_scores.parquet', checkIfExists: true))
+                ssc = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/edge_cases/scdblfinder_scores.parquet', checkIfExists: true))
+                sscr = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/edge_cases/scrublet_scores.parquet', checkIfExists: true))
                 input[0] = CUSTOM_DOUBLETREMOVAL.out.h5ad.join(CUSTOM_DOUBLETREMOVAL.out.obs)
                     .combine(sdd).combine(ssc).combine(sscr)
                     .map { meta, base, obs, dd, sc, scr -> [meta + [id: meta.id + '_finalized'], base, [obs, dd, sc, scr], [], [], [], [], []] }
@@ -79,7 +79,7 @@ nextflow_process {
                 script "../../../custom/doubletremoval/main.nf"
                 process {
                     """
-                    p = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/scrublet.parquet', checkIfExists: true))
+                    p = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/edge_cases/scrublet.parquet', checkIfExists: true))
                     input[0] = p.map { a -> [
                         [id: 'retained'],
                         file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true),
@@ -95,7 +95,7 @@ nextflow_process {
             params { outdir = "$outputDir" }
             process {
                 """
-                scores = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/scrublet_scores.parquet', checkIfExists: true))
+                scores = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/edge_cases/scrublet_scores.parquet', checkIfExists: true))
                 input[0] = CUSTOM_DOUBLETREMOVAL.out.h5ad.join(CUSTOM_DOUBLETREMOVAL.out.obs).combine(scores).flatMap { meta, base, obs, score -> [
                     [meta + [id: 'retained_finalized'], base, [obs, score], [], [], [], [], []],
                     [meta + [id: 'full_fragment'], file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true), [obs, score], [], [], [], [], []]
