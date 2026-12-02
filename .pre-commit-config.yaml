@@ -46,7 +46,7 @@ repos:
               modules/(?!local/).*|
               subworkflows/(?!local/).*
           )$
-        args: [--fix, --exit-non-zero-on-fix, "--select", "I,E1,E4,E7,E9,F,UP,N"]
+        args: [--fix, --exit-non-zero-on-fix]
       - id: ruff-format
         files: \.py$
         exclude: |

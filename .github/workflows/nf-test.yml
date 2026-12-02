@@ -1,16 +1,5 @@
 name: Run nf-test
 on:
-  push:
-    branches:
-      - dev
-      - master
-      - main
-    paths-ignore:
-      - "docs/**"
-      - "**/meta.yml"
-      - "**/*.md"
-      - "**/*.png"
-      - "**/*.svg"
   pull_request:
     paths-ignore:
       - "docs/**"
@@ -60,8 +49,6 @@ jobs:
       - name: get number of shards for module tests
         id: set-modules-shards
         uses: ./.github/actions/get-shards
-        env:
-          NFT_VER: ${{ env.NFT_VER }}
         with:
           max_shards: 20
           tags: modules_local
@@ -69,18 +56,13 @@ jobs:
       - name: get number of shards for subworkflow tests
         id: set-subworkflows-shards
         uses: ./.github/actions/get-shards
-        env:
-          NFT_VER: ${{ env.NFT_VER }}
         with:
           max_shards: 12
           tags: subworkflows_local
 
-      # max_shards exceeds the number of pipeline tests, so each test gets its own runner
       - name: get number of shards for pipeline tests
         id: set-pipeline-shards
         uses: ./.github/actions/get-shards
-        env:
-          NFT_VER: ${{ env.NFT_VER }}
         with:
           max_shards: 10
           tags: pipeline
