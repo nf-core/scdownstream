@@ -18,7 +18,7 @@ nextflow_process {
                 """
                 input[0] = channel.of([
                     [id: 'dense_consensus', obs_key: 'group'],
-                    file('https://raw.githubusercontent.com/nictru/test-datasets/82aad9ec0d09391d30e8718629c285cc1e577d9a/anndata-variations/liana_dense_consensus.h5ad', checkIfExists: true)
+                    file(params.pipelines_testdata_base_path + 'anndata-variations/liana_dense_consensus.h5ad', checkIfExists: true)
                 ])
                 input[1] = 5
                 input[2] = 0
@@ -73,7 +73,7 @@ nextflow_process {
                     """
                     input[0] = channel.of([
                         [id: 'logged_input', obs_key: 'group'],
-                        file('https://raw.githubusercontent.com/nictru/test-datasets/82aad9ec0d09391d30e8718629c285cc1e577d9a/anndata-variations/liana_dense_consensus.h5ad', checkIfExists: true)
+                        file(params.pipelines_testdata_base_path + 'anndata-variations/liana_dense_consensus.h5ad', checkIfExists: true)
                     ])
                     input[1] = 5
                     input[2] = 0

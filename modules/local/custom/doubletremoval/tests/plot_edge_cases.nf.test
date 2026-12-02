@@ -16,7 +16,7 @@ nextflow_process {
             process {
                 """
                 p = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/zero.parquet', checkIfExists: true))
-                solo = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/zero_solo.parquet', checkIfExists: true))
+                solo = p.collectFile(name: 'zero_solo.parquet')
                 input[0] = p.combine(solo).map { a,b -> [
                     [id: 'zero'],
                     file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true),

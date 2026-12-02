@@ -18,7 +18,7 @@ nextflow_process {
                 """
                 input[0] = channel.of('absent', 'conflicting').map { variant -> [
                     [id: 'raw_' + variant, integration: 'none'],
-                    file('https://raw.githubusercontent.com/nictru/test-datasets/55565654bd8b77673cc6d8ebab39a16aea1e6822/anndata-variations/de_raw_' + variant + '.h5ad', checkIfExists: true)
+                    file(params.pipelines_testdata_base_path + 'anndata-variations/de_raw_' + variant + '.h5ad', checkIfExists: true)
                 ] }
                 input[1] = 'group'
                 input[2] = [[], []]
@@ -60,7 +60,7 @@ nextflow_process {
                 """
                 input[0] = channel.of('absent', 'conflicting').map { variant -> [
                     [id: 'raw_' + variant, integration: 'none'],
-                    file('https://raw.githubusercontent.com/nictru/test-datasets/55565654bd8b77673cc6d8ebab39a16aea1e6822/anndata-variations/de_raw_' + variant + '.h5ad', checkIfExists: true)
+                    file(params.pipelines_testdata_base_path + 'anndata-variations/de_raw_' + variant + '.h5ad', checkIfExists: true)
                 ] }
                 input[1] = 'group'
                 input[2] = [[], []]

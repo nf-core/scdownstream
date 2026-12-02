@@ -95,7 +95,7 @@ nextflow_process {
             params { outdir = "$outputDir" }
             process {
                 """
-                scores = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/scrublet_scores_full.parquet', checkIfExists: true))
+                scores = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/scrublet_scores.parquet', checkIfExists: true))
                 input[0] = CUSTOM_DOUBLETREMOVAL.out.h5ad.join(CUSTOM_DOUBLETREMOVAL.out.obs).combine(scores).flatMap { meta, base, obs, score -> [
                     [meta + [id: 'retained_finalized'], base, [obs, score], [], [], [], [], []],
                     [meta + [id: 'full_fragment'], file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true), [obs, score], [], [], [], [], []]
@@ -109,11 +109,15 @@ nextflow_process {
             def full = anndata(process.out.h5ad.find { it[0].id == 'full_fragment' }[1])
             def retained = (0..<128).findAll { !(it in [0,3]) }
             assert adata.obs.index.values == retained.collect { String.format('cell_%03d', it) }
-            assert adata.obs.get('scrublet_score').data == retained.collect { 3000+it }
+            def expectedScores = (0..<128).collect { it == 2 ? null : 3000 + it }
+            def scores = { result -> result.obs.get('scrublet_score').data.collect { value ->
+                value?.toString()?.equalsIgnoreCase('nan') ? null : value
+            } }
+            assert scores(adata) == retained.collect { expectedScores[it] }
             assert adata.obs.get('scrublet_class').data.every { it == 'singlet' }
             assert adata.obs.get('scrublet_predicted_doublet').data.every { it.toString().equalsIgnoreCase('false') }
             assert full.obs.index.values == (0..<128).collect { String.format('cell_%03d', it) }
-            assert full.obs.get('scrublet_score').data == (0..<128).collect { 3000+it }
+            assert scores(full) == expectedScores
             assert full.obs.get('scrublet_class').data == (0..<128).collect { it in [0,3] ? 'doublet' : 'singlet' }
             assertAll(
                 { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"]), adata.yaml, full.yaml).match() }
