@@ -1,0 +1,908 @@
+Changes in component 'nf-core/cellbender/removebackground'
+Changes in 'cellbender/removebackground/meta.yml':
+--- modules/nf-core/cellbender/removebackground/meta.yml
++++ modules/nf-core/cellbender/removebackground/meta.yml
+@@ -1,15 +1,12 @@
+ name: cellbender_removebackground
+-description: Module to use CellBender to estimate ambient RNA from single-cell
+-  RNA-seq data
++description: Module to use CellBender to estimate ambient RNA from single-cell RNA-seq data
+ keywords:
+   - single-cell
+   - scRNA-seq
+   - ambient RNA removal
+ tools:
+   - cellbender:
+-      description: CellBender is a software package for eliminating technical
+-        artifacts from high-throughput single-cell RNA sequencing (scRNA-seq)
+-        data.
++      description: CellBender is a software package for eliminating technical artifacts from high-throughput single-cell RNA sequencing (scRNA-seq) data.
+       documentation: https://cellbender.readthedocs.io/en/latest/
+       tool_dev_url: https://github.com/broadinstitute/CellBender
+       licence:
+@@ -33,8 +30,7 @@
+           description: Groovy Map containing sample information
+       - ${prefix}.h5:
+           type: file
+-          description: Full count matrix as an h5 file, with background RNA
+-            removed. This file contains all the original droplet barcodes.
++          description: Full count matrix as an h5 file, with background RNA removed. This file contains all the original droplet barcodes.
+           pattern: "*.h5"
+           ontologies: []
+   filtered_h5:
+@@ -69,7 +65,7 @@
+             but is included as a separate output for convenient use in certain downstream applications.
+           pattern: "*.csv"
+           ontologies:
+-            - edam: http://edamontology.org/format_3752 #CSV
++            - edam: http://edamontology.org/format_3752 # CSV
+   metrics:
+     - - meta:
+           type: map
+@@ -81,7 +77,7 @@
+             when using CellBender as part of a large-scale automated pipeline.
+           pattern: "*.csv"
+           ontologies:
+-            - edam: http://edamontology.org/format_3752 #CSV
++            - edam: http://edamontology.org/format_3752 # CSV
+   report:
+     - - meta:
+           type: map
+@@ -98,8 +94,7 @@
+           description: Groovy Map containing sample information
+       - ${prefix}.pdf:
+           type: file
+-          description: PDF file that provides a standard graphical summary of the
+-            inference procedure.
++          description: PDF file that provides a standard graphical summary of the inference procedure.
+           pattern: "*.pdf"
+           ontologies: []
+   log:
+@@ -117,10 +112,10 @@
+           description: Groovy Map containing sample information
+       - ckpt.tar.gz:
+           type: file
+-          description: Checkpoint file which contains the trained model and the
+-            full posterior.
+-          pattern: "*.ckpt"
+-          ontologies: []
++          description: Checkpoint file which contains the trained model and the full posterior.
++          pattern: "ckpt.tar.gz"
++          ontologies:
++            - edam: http://edamontology.org/format_3989 # GZIP format
+   versions_cellbender:
+     - - ${task.process}:
+           type: string
+@@ -128,9 +123,53 @@
+       - cellbender:
+           type: string
+           description: The name of the tool
+-      - cellbender --version:
+-          type: eval
+-          description: The expression to obtain the version of the tool
++      - python3 -c 'from importlib.metadata import version; from pathlib import Path; import sys; print(next((record.stem.split("-")[1] for record in Path(sys.prefix, "conda-meta").glob("cellbender-*.json")), version("cellbender")))':
++          type: eval
++          description: The expression to obtain the version of the tool
++  versions_python:
++    - - ${task.process}:
++          type: string
++          description: The name of the process
++      - python:
++          type: string
++          description: The name of the tool
++      - python3 -c 'import platform; print(platform.python_version())':
++          type: eval
++          description: The expression to obtain the version of the tool
++
++  versions_pytorch:
++    - - ${task.process}:
++          type: string
++          description: The name of the process
++      - pytorch:
++          type: string
++          description: The name of the tool
++      - python3 -c 'from importlib.metadata import version; print(version("torch"))':
++          type: eval
++          description: The expression to obtain the version of the tool
++
++  versions_webcolors:
++    - - ${task.process}:
++          type: string
++          description: The name of the process
++      - webcolors:
++          type: string
++          description: The name of the tool
++      - python3 -c 'from importlib.metadata import version; print(version("webcolors"))':
++          type: eval
++          description: The expression to obtain the version of the tool
++
++  versions_cuda:
++    - - ${task.process}:
++          type: string
++          description: The name of the process
++      - cuda:
++          type: string
++          description: The name of the tool
++      - python3 -c 'import torch; print(torch.version.cuda or "no CUDA available")':
++          type: eval
++          description: The expression to obtain the version of the tool
++
+ topics:
+   versions:
+     - - ${task.process}:
+@@ -139,10 +178,74 @@
+       - cellbender:
+           type: string
+           description: The name of the tool
+-      - cellbender --version:
+-          type: eval
+-          description: The expression to obtain the version of the tool
++      - python3 -c 'from importlib.metadata import version; from pathlib import Path; import sys; print(next((record.stem.split("-")[1] for record in Path(sys.prefix, "conda-meta").glob("cellbender-*.json")), version("cellbender")))':
++          type: eval
++          description: The expression to obtain the version of the tool
++    - - ${task.process}:
++          type: string
++          description: The name of the process
++      - python:
++          type: string
++          description: The name of the tool
++      - python3 -c 'import platform; print(platform.python_version())':
++          type: eval
++          description: The expression to obtain the version of the tool
++
++    - - ${task.process}:
++          type: string
++          description: The name of the process
++      - pytorch:
++          type: string
++          description: The name of the tool
++      - python3 -c 'from importlib.metadata import version; print(version("torch"))':
++          type: eval
++          description: The expression to obtain the version of the tool
++
++    - - ${task.process}:
++          type: string
++          description: The name of the process
++      - webcolors:
++          type: string
++          description: The name of the tool
++      - python3 -c 'from importlib.metadata import version; print(version("webcolors"))':
++          type: eval
++          description: The expression to obtain the version of the tool
++
++    - - ${task.process}:
++          type: string
++          description: The name of the process
++      - cuda:
++          type: string
++          description: The name of the tool
++      - python3 -c 'import torch; print(torch.version.cuda or "no CUDA available")':
++          type: eval
++          description: The expression to obtain the version of the tool
++
+ authors:
+   - "@nictru"
+ maintainers:
+   - "@nictru"
++containers:
++  docker:
++    linux/amd64:
++      name: community.wave.seqera.io/library/cellbender_python_pytorch_webcolors:4643692df2dc7df0
++      build_id: bd-4643692df2dc7df0_1
++      scan_id: sc-18d25e047c371bf1_1
++    linux/arm64:
++      name: community.wave.seqera.io/library/cellbender_python_pytorch_webcolors:5deeb4359a7d0ebb
++      build_id: bd-5deeb4359a7d0ebb_1
++      scan_id: sc-29ed3d233f6c4405_1
++  singularity:
++    linux/amd64:
++      name: oras://community.wave.seqera.io/library/cellbender_python_pytorch_webcolors:e54158f56360c8af
++      build_id: bd-e54158f56360c8af_1
++      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/5b/5b5c128de14d5f9ae914eeab43aea7aee2a0994f3a57fd98e1a1b6656df34d34/data
++    linux/arm64:
++      name: oras://community.wave.seqera.io/library/cellbender_python_pytorch_webcolors:e2ad308548bb6bce
++      build_id: bd-e2ad308548bb6bce_1
++      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c0/c058b992dbeba3074048cf8c94bbdcdb51ada93cb9fe3eade2cba3846a46b47f/data
++  conda:
++    linux/amd64:
++      lock_file: modules/nf-core/cellbender/removebackground/.conda-lock/linux_amd64-bd-4643692df2dc7df0_1.txt
++    linux/arm64:
++      lock_file: modules/nf-core/cellbender/removebackground/.conda-lock/linux_arm64-bd-5deeb4359a7d0ebb_1.txt
+
+Changes in 'cellbender/removebackground/main.nf':
+--- modules/nf-core/cellbender/removebackground/main.nf
++++ modules/nf-core/cellbender/removebackground/main.nf
+@@ -2,16 +2,19 @@
+ // See https://github.com/nf-core/modules for full license, file patching instructions and upstream contributing.
+ 
+ process CELLBENDER_REMOVEBACKGROUND {
+-    tag "$meta.id"
++    tag "${meta.id}"
+     label 'process_medium'
+     label 'process_long'
+     label 'process_gpu'
+ 
+-    conda "${moduleDir}/environment.yml"
+-    container "${ task.accelerator ? 'us.gcr.io/broad-dsde-methods/cellbender:0.3.2' :
+-        workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
+-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/eb/ebcf140f995f79fcad5c17783622e000550ff6f171771f9fc4233484ee6f63cf/data':
+-        'community.wave.seqera.io/library/cellbender_webcolors:156d413fdfc16cdb' }"
++    conda "${moduleDir}/${task.accelerator ? 'environment.gpu.yml' : 'environment.yml'}"
++    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
++        ? (task.accelerator
++            ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/da/da5f7e4133cfc4f1b7044c2aaec7723444656284a4701eb78a033ef5a58161d3/data'
++            : 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/5b/5b5c128de14d5f9ae914eeab43aea7aee2a0994f3a57fd98e1a1b6656df34d34/data')
++        : (task.accelerator
++            ? 'community.wave.seqera.io/library/cellbender_python_pytorch-gpu_cuda-version_webcolors@sha256:b08383a15b85a16287e384e71d39a36a962f2d4477c0ce65918670d473c1de94'
++            : 'community.wave.seqera.io/library/cellbender_python_pytorch_webcolors:4643692df2dc7df0')}"
+ 
+     input:
+     tuple val(meta), path(h5ad)
+@@ -26,26 +29,39 @@
+     tuple val(meta), path("${prefix}.pdf")              , emit: pdf
+     tuple val(meta), path("${prefix}.log")              , emit: log
+     tuple val(meta), path("ckpt.tar.gz")                , emit: checkpoint
+-    tuple val("${task.process}"), val('cellbender'), eval('cellbender --version'), emit: versions_cellbender, topic: versions
++    // The Bioconda 0.4.0 build retains the 0.3.2 Python distribution metadata.
++    tuple val("${task.process}"), val('cellbender'), eval('python3 -c \'from importlib.metadata import version; from pathlib import Path; import sys; print(next((record.stem.split("-")[1] for record in Path(sys.prefix, "conda-meta").glob("cellbender-*.json")), version("cellbender")))\''), emit: versions_cellbender, topic: versions
++
++    tuple val("${task.process}"), val('python'), eval('python3 -c \'import platform; print(platform.python_version())\'')                     , emit: versions_python   , topic: versions
++    tuple val("${task.process}"), val('pytorch'), eval('python3 -c \'from importlib.metadata import version; print(version("torch"))\'')      , emit: versions_pytorch  , topic: versions
++    tuple val("${task.process}"), val('webcolors'), eval('python3 -c \'from importlib.metadata import version; print(version("webcolors"))\''), emit: versions_webcolors, topic: versions
++    tuple val("${task.process}"), val('cuda'), eval('python3 -c \'import torch; print(torch.version.cuda or "no CUDA available")\'')          , emit: versions_cuda     , topic: versions
+ 
+     when:
+-        task.ext.when == null || task.ext.when
++    task.ext.when == null || task.ext.when
++
+     script:
+-        prefix = task.ext.prefix ?: "${meta.id}"
+-        args = task.ext.args ?: ""
+-        use_gpu = task.accelerator ? "--cuda" : ""
+-        """
++    prefix = task.ext.prefix ?: "${meta.id}"
++    if ("${prefix}.h5" == h5ad.name) {
++        error("Output name matches an input file. Set task.ext.prefix to a different name.")
++    }
++    args    = task.ext.args ?: ""
++    use_gpu = task.accelerator ? "--cuda" : ""
++    """
+         TMPDIR=. cellbender remove-background \
+             ${args} \
+             --cpu-threads ${task.cpus} \
+             ${use_gpu} \
+-            --input ${h5ad} \
+-            --output ${prefix}.h5
++            --input "${h5ad}" \
++            --output "${prefix}.h5"
+         """
+ 
+     stub:
+-        prefix = task.ext.prefix ?: "${meta.id}"
+-        """
++    prefix = task.ext.prefix ?: "${meta.id}"
++    if ("${prefix}.h5" == h5ad.name) {
++        error("Output name matches an input file. Set task.ext.prefix to a different name.")
++    }
++    """
+         touch "${prefix}.h5"
+         touch "${prefix}_filtered.h5"
+         touch "${prefix}_posterior.h5"
+@@ -54,6 +70,12 @@
+         touch "${prefix}_report.html"
+         touch "${prefix}.pdf"
+         touch "${prefix}.log"
++        # The GPU image omits the gzip command.
++        if ! command -v gzip > /dev/null; then
++            gzip() {
++                python3 -c 'import gzip, sys; sys.stdout.buffer.write(gzip.compress(sys.stdin.buffer.read(), compresslevel=6, mtime=0))'
++            }
++        fi
+         echo "" | gzip > ckpt.tar.gz
+         """
+ }
+
+'modules/nf-core/cellbender/removebackground/environment.gpu.yml' was created
+Changes in 'cellbender/removebackground/environment.yml':
+--- modules/nf-core/cellbender/removebackground/environment.yml
++++ modules/nf-core/cellbender/removebackground/environment.yml
+@@ -4,5 +4,7 @@
+   - conda-forge
+   - bioconda
+ dependencies:
+-  - bioconda::cellbender=0.3.2
++  - bioconda::cellbender=0.4.0
++  - conda-forge::python=3.12
++  - conda-forge::pytorch=2.10.0=cpu*
+   - conda-forge::webcolors=1.13
+
+Changes in 'cellbender/removebackground/tests/main.nf.test':
+--- modules/nf-core/cellbender/removebackground/tests/main.nf.test
++++ modules/nf-core/cellbender/removebackground/tests/main.nf.test
+@@ -2,15 +2,18 @@
+     name 'Test Process CELLBENDER_REMOVEBACKGROUND'
+     script '../main.nf'
+     process 'CELLBENDER_REMOVEBACKGROUND'
++    config './nextflow.config'
+ 
+     tag "modules"
+     tag "modules_nfcore"
+     tag "cellbender/removebackground"
+     tag "cellbender"
+ 
+-    test("test_cellbender_removebackground") {
+-        config './epochs.config'
++    test("homo sapiens - h5ad - background removal") {
+         when {
++            params {
++                module_args = '--epochs 5'
++            }
+             process {
+                 """
+                 input[0] = [
+@@ -22,24 +25,41 @@
+         }
+         then {
+             assert process.success
++            def hdfGroups = ['h5', 'filtered_h5', 'posterior_h5'].collectEntries { channelName ->
++                def file = new File(process.out[channelName][0][1].toString())
++                def groups = new io.jhdf.HdfFile(file).withCloseable { h5 ->
++                    h5.children.keySet().toList().sort()
++                }
++                [(channelName): groups]
++            }
++            def listing = ['tar', '-tzf', process.out.checkpoint[0][1].toString()].execute()
++            def checkpointEntries = listing.text.readLines().collect { entry -> entry.replaceFirst(/^[0-9a-f]+_/, '') }.sort()
++            assert listing.waitFor() == 0
++            def barcodes = path(process.out.barcodes[0][1]).readLines()
++            def metricNames = path(process.out.metrics[0][1]).readLines().collect { line -> line.split(',', 2)[0] }
++            def reportTitle = path(process.out.report[0][1]).readLines().find { line -> line.contains('<title>') }?.trim()
++            def pdfSignature = new File(process.out.pdf[0][1].toString()).withInputStream { stream ->
++                new String(stream.readNBytes(5), java.nio.charset.StandardCharsets.US_ASCII)
++            }
++            def completed = path(process.out.log[0][1]).readLines().any { line -> line.endsWith('Completed remove-background.') }
+             assertAll(
+-                {assert snapshot(
+-                        process.out.findAll { key, val -> key.startsWith('versions') },
+-                        process.out.h5.collect{file(it[1]).name},
+-                        process.out.filtered_h5.collect{file(it[1]).name},
+-                        process.out.posterior_h5.collect{file(it[1]).name},
+-                        process.out.barcodes.collect{file(it[1]).name},
+-                        process.out.metrics.collect{file(it[1]).name},
+-                        process.out.report.collect{file(it[1]).name},
+-                        process.out.pdf.collect{file(it[1]).name},
+-                        process.out.log.collect{file(it[1]).name}
+-                    ).match()
+-                }
++                { assert snapshot(
++                    sanitizeOutput(process.out, unstableKeys: [
++                        'h5', 'filtered_h5', 'posterior_h5', 'barcodes', 'metrics', 'report', 'pdf', 'log', 'checkpoint'
++                    ]),
++                    hdfGroups,
++                    checkpointEntries,
++                    barcodes && barcodes.every { barcode -> barcode },
++                    metricNames,
++                    reportTitle,
++                    pdfSignature,
++                    completed
++                ).match() }
+             )
+         }
+     }
+ 
+-    test("test_cellbender_removebackground - stub") {
++    test("homo sapiens - h5ad - stub") {
+         options '-stub'
+         when {
+             process {
+@@ -54,7 +74,7 @@
+         then {
+             assert process.success
+             assertAll(
+-                {assert snapshot(process.out).match()}
++                { assert snapshot(sanitizeOutput(process.out)).match() }
+             )
+         }
+     }
+
+'modules/nf-core/cellbender/removebackground/tests/nextflow.config' was created
+'modules/nf-core/cellbender/removebackground/tests/nextflow.gpu.config' was created
+'modules/nf-core/cellbender/removebackground/tests/main.gpu.nf.test' was created
+'modules/nf-core/cellbender/removebackground/tests/main.gpu.nf.test.snap' was created
+Changes in 'cellbender/removebackground/tests/main.nf.test.snap':
+--- modules/nf-core/cellbender/removebackground/tests/main.nf.test.snap
++++ modules/nf-core/cellbender/removebackground/tests/main.nf.test.snap
+@@ -1,212 +1,292 @@
+ {
+-    "test_cellbender_removebackground": {
++    "homo sapiens - h5ad - stub": {
+         "content": [
+             {
++                "barcodes": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test_cell_barcodes.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "checkpoint": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "ckpt.tar.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
++                    ]
++                ],
++                "filtered_h5": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test_filtered.h5:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "h5": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test.h5:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "log": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test.log:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "metrics": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test_metrics.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "pdf": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test.pdf:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "posterior_h5": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test_posterior.h5:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "report": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test_report.html:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
+                 "versions_cellbender": [
+                     [
+                         "CELLBENDER_REMOVEBACKGROUND",
+                         "cellbender",
+-                        "0.3.2"
+-                    ]
++                        "0.4.0"
++                    ]
++                ],
++                "versions_cuda": [
++                    [
++                        "CELLBENDER_REMOVEBACKGROUND",
++                        "cuda",
++                        "no CUDA available"
++                    ]
++                ],
++                "versions_python": [
++                    [
++                        "CELLBENDER_REMOVEBACKGROUND",
++                        "python",
++                        "3.12.16"
++                    ]
++                ],
++                "versions_pytorch": [
++                    [
++                        "CELLBENDER_REMOVEBACKGROUND",
++                        "pytorch",
++                        "2.10.0"
++                    ]
++                ],
++                "versions_webcolors": [
++                    [
++                        "CELLBENDER_REMOVEBACKGROUND",
++                        "webcolors",
++                        "1.13"
++                    ]
++                ]
++            }
++        ],
++        "timestamp": "2026-11-30T14:44:30.359349007",
++        "meta": {
++            "nf-test": "0.9.4",
++            "nextflow": "26.04.0"
++        }
++    },
++    "homo sapiens - h5ad - background removal": {
++        "content": [
++            {
++                "barcodes": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test_cell_barcodes.csv"
++                    ]
++                ],
++                "checkpoint": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "ckpt.tar.gz"
++                    ]
++                ],
++                "filtered_h5": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test_filtered.h5"
++                    ]
++                ],
++                "h5": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test.h5"
++                    ]
++                ],
++                "log": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test.log"
++                    ]
++                ],
++                "metrics": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test_metrics.csv"
++                    ]
++                ],
++                "pdf": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test.pdf"
++                    ]
++                ],
++                "posterior_h5": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test_posterior.h5"
++                    ]
++                ],
++                "report": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test_report.html"
++                    ]
++                ],
++                "versions_cellbender": [
++                    [
++                        "CELLBENDER_REMOVEBACKGROUND",
++                        "cellbender",
++                        "0.4.0"
++                    ]
++                ],
++                "versions_cuda": [
++                    [
++                        "CELLBENDER_REMOVEBACKGROUND",
++                        "cuda",
++                        "no CUDA available"
++                    ]
++                ],
++                "versions_python": [
++                    [
++                        "CELLBENDER_REMOVEBACKGROUND",
++                        "python",
++                        "3.12.16"
++                    ]
++                ],
++                "versions_pytorch": [
++                    [
++                        "CELLBENDER_REMOVEBACKGROUND",
++                        "pytorch",
++                        "2.10.0"
++                    ]
++                ],
++                "versions_webcolors": [
++                    [
++                        "CELLBENDER_REMOVEBACKGROUND",
++                        "webcolors",
++                        "1.13"
++                    ]
++                ]
++            },
++            {
++                "h5": [
++                    "droplet_latents",
++                    "global_latents",
++                    "matrix",
++                    "metadata"
++                ],
++                "filtered_h5": [
++                    "droplet_latents",
++                    "global_latents",
++                    "matrix",
++                    "metadata"
++                ],
++                "posterior_h5": [
++                    "droplet_latents_map",
++                    "kwargs",
++                    "kwargs_regularized",
++                    "metadata",
++                    "posterior_noise_log_prob"
+                 ]
+             },
+             [
+-                "test.h5"
++                "args.npy",
++                "model.torch",
++                "optim.pyro",
++                "optim.torch",
++                "params.pyro",
++                "posterior.h5",
++                "random.pyro",
++                "test.loaderstate",
++                "train.loaderstate"
+             ],
++            true,
+             [
+-                "test_filtered.h5"
++                "total_raw_counts",
++                "total_output_counts",
++                "total_counts_removed",
++                "fraction_counts_removed",
++                "total_raw_counts_in_cells",
++                "total_counts_removed_from_cells",
++                "fraction_counts_removed_from_cells",
++                "average_counts_removed_per_cell",
++                "target_fpr",
++                "expected_cells",
++                "found_cells",
++                "output_average_counts_per_cell",
++                "ratio_of_found_cells_to_expected_cells",
++                "found_empties",
++                "fraction_of_analyzed_droplets_that_are_nonempty",
++                "convergence_indicator",
++                "overall_change_in_train_elbo"
+             ],
+-            [
+-                "test_posterior.h5"
+-            ],
+-            [
+-                "test_cell_barcodes.csv"
+-            ],
+-            [
+-                "test_metrics.csv"
+-            ],
+-            [
+-                "test_report.html"
+-            ],
+-            [
+-                "test.pdf"
+-            ],
+-            [
+-                "test.log"
+-            ]
++            "<title>CellBender: test</title><script src=\"https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js\"></script>",
++            "%PDF-",
++            true
+         ],
+-        "timestamp": "2026-03-13T15:30:56.645899744",
++        "timestamp": "2026-11-30T15:25:54.105428876",
+         "meta": {
+             "nf-test": "0.9.4",
+-            "nextflow": "25.10.4"
+-        }
+-    },
+-    "test_cellbender_removebackground - stub": {
+-        "content": [
+-            {
+-                "0": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test.h5:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "1": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test_filtered.h5:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "2": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test_posterior.h5:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "3": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test_cell_barcodes.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "4": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test_metrics.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "5": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test_report.html:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "6": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test.pdf:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "7": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test.log:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "8": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "ckpt.tar.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+-                    ]
+-                ],
+-                "9": [
+-                    [
+-                        "CELLBENDER_REMOVEBACKGROUND",
+-                        "cellbender",
+-                        "0.3.2"
+-                    ]
+-                ],
+-                "barcodes": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test_cell_barcodes.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "checkpoint": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "ckpt.tar.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+-                    ]
+-                ],
+-                "filtered_h5": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test_filtered.h5:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "h5": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test.h5:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "log": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test.log:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "metrics": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test_metrics.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "pdf": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test.pdf:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "posterior_h5": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test_posterior.h5:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "report": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test_report.html:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "versions_cellbender": [
+-                    [
+-                        "CELLBENDER_REMOVEBACKGROUND",
+-                        "cellbender",
+-                        "0.3.2"
+-                    ]
+-                ]
+-            }
+-        ],
+-        "timestamp": "2026-03-12T14:56:46.093356987",
+-        "meta": {
+-            "nf-test": "0.9.4",
+-            "nextflow": "25.10.4"
++            "nextflow": "26.04.0"
+         }
+     }
+'modules/nf-core/cellbender/removebackground/.conda-lock/linux_arm64-bd-5deeb4359a7d0ebb_1.txt' was created
+'modules/nf-core/cellbender/removebackground/.conda-lock/linux_amd64-bd-70a98e6b97a5af45_1.txt' was created
+'modules/nf-core/cellbender/removebackground/.conda-lock/linux_amd64-bd-4643692df2dc7df0_1.txt' was created
+'modules/nf-core/cellbender/removebackground/tests/gpu.nf.test.snap' was removed
+'modules/nf-core/cellbender/removebackground/tests/gpu.nf.test' was removed
+'modules/nf-core/cellbender/removebackground/tests/epochs.config' was removed
+************************************************************

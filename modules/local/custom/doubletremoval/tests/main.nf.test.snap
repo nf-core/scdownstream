@@ -1,0 +1,259 @@
+{
+    "Should emit the base and fragment in stub mode": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "stub"
+                        },
+                        "stub.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "multiqc_files": [
+                    
+                ],
+                "obs": [
+                    [
+                        {
+                            "id": "stub"
+                        },
+                        "stub.obs.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "plots": [
+                    
+                ],
+                "versions": [
+                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:38:59.801644522",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should remove only cells with two Boolean votes and leave annotations in the fragment": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "counts_layer": "X",
+                            "id": "votes"
+                        },
+                        "votes.h5ad"
+                    ]
+                ],
+                "multiqc_files": [
+                    "votes_mqc.json"
+                ],
+                "obs": [
+                    [
+                        {
+                            "counts_layer": "X",
+                            "id": "votes"
+                        },
+                        "votes.obs.parquet"
+                    ]
+                ],
+                "plots": [
+                    "votes_predictions_mqc.png:md5,428b7af0028d62832af56a0317e8b600"
+                ],
+                "versions": [
+                    "versions.yml:md5,94036d11434ded4f415477f8dcfa55c5"
+                ]
+            },
+            {
+                "n_obs": 125,
+                "n_vars": 128,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "gene_id"
+                    ]
+                },
+                "layers": [
+                    "counts",
+                    "spliced",
+                    "unspliced"
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:36:44.0449617",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should accept SOLO alone without score inputs": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "solo"
+                        },
+                        "solo.h5ad"
+                    ]
+                ],
+                "multiqc_files": [
+                    
+                ],
+                "obs": [
+                    [
+                        {
+                            "id": "solo"
+                        },
+                        "solo.obs.parquet"
+                    ]
+                ],
+                "plots": [
+                    
+                ],
+                "versions": [
+                    "versions.yml:md5,94036d11434ded4f415477f8dcfa55c5"
+                ]
+            },
+            {
+                "n_obs": 127,
+                "n_vars": 128,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "gene_id"
+                    ]
+                },
+                "layers": [
+                    "counts",
+                    "spliced",
+                    "unspliced"
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:38:37.046983473",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should retain all cells and layers with removal disabled": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "annotate"
+                        },
+                        "annotate.h5ad"
+                    ]
+                ],
+                "multiqc_files": [
+                    
+                ],
+                "obs": [
+                    [
+                        {
+                            "id": "annotate"
+                        },
+                        "annotate.obs.parquet"
+                    ]
+                ],
+                "plots": [
+                    
+                ],
+                "versions": [
+                    "versions.yml:md5,94036d11434ded4f415477f8dcfa55c5"
+                ]
+            },
+            {
+                "n_obs": 128,
+                "n_vars": 128,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "gene_id"
+                    ]
+                },
+                "layers": [
+                    "counts",
+                    "spliced",
+                    "unspliced"
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:43:44.672842828",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    }
+}

@@ -1,0 +1,483 @@
+Changes in component 'nf-core/scvitools/scar'
+Changes in 'scvitools/scar/meta.yml':
+--- modules/nf-core/scvitools/scar/meta.yml
++++ modules/nf-core/scvitools/scar/meta.yml
+@@ -28,13 +28,13 @@
+     - filtered:
+         type: file
+         description: AnnData file containing filtered data (without empty droplets)
+-        pattern: "*.h5ad"
++        pattern: "${prefix}.h5ad"
+         ontologies:
+           - edam: "http://edamontology.org/format_3590" # HDF5 format
+     - unfiltered:
+         type: file
+         description: AnnData file containing unfiltered data (with empty droplets)
+-        pattern: "*.h5ad"
++        pattern: "${prefix}.h5ad"
+         ontologies:
+           - edam: "http://edamontology.org/format_3590" # HDF5 format
+   - input_layer:
+@@ -56,10 +56,10 @@
+           description: |
+             Groovy Map containing sample information
+             e.g. [ id:'test' ]
+-      - "*.h5ad":
++      - "${prefix}.h5ad":
+           type: file
+           description: AnnData file containing decontaminated counts as `adata.X`
+-          pattern: "*.h5ad"
++          pattern: "${prefix}.h5ad"
+           ontologies:
+             - edam: "http://edamontology.org/format_3590" # HDF5 format
+   versions:
+@@ -78,3 +78,27 @@
+   - "@nictru"
+ maintainers:
+   - "@nictru"
++containers:
++  docker:
++    linux/arm64:
++      name: community.wave.seqera.io/library/python_scvi-tools_pyarrow_pytorch-cpu:7d9dc066507a13b9
++      build_id: bd-7d9dc066507a13b9_1
++      scan_id: sc-70cd01ed290b3ef6_1
++    linux/amd64:
++      name: community.wave.seqera.io/library/python_scvi-tools_pyarrow_pytorch-cpu:f0c65d8a2e3eacb6
++      build_id: bd-f0c65d8a2e3eacb6_1
++      scan_id: sc-334695d2957138bf_1
++  singularity:
++    linux/arm64:
++      name: oras://community.wave.seqera.io/library/python_scvi-tools_pyarrow_pytorch-cpu:64763eddaba78159
++      build_id: bd-64763eddaba78159_1
++      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a9/a9c3d959a39e8340f3131712a900bc77a78e3a3b777e5887b8fe7f835f19136a/data
++    linux/amd64:
++      name: oras://community.wave.seqera.io/library/python_scvi-tools_pyarrow_pytorch-cpu:970bedcb57d41349
++      build_id: bd-970bedcb57d41349_1
++      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/48/4867a52f4a6f4a5216a3c21e2aead3f7eee65495b517c7b332e3bdf8cea13b30/data
++  conda:
++    linux/amd64:
++      lock_file: modules/nf-core/scvitools/scar/.conda-lock/linux_amd64-bd-f0c65d8a2e3eacb6_1.txt
++    linux/arm64:
++      lock_file: modules/nf-core/scvitools/scar/.conda-lock/linux_arm64-bd-7d9dc066507a13b9_1.txt
+
+Changes in 'scvitools/scar/main.nf':
+--- modules/nf-core/scvitools/scar/main.nf
++++ modules/nf-core/scvitools/scar/main.nf
+@@ -2,42 +2,55 @@
+ // See https://github.com/nf-core/modules for full license, file patching instructions and upstream contributing.
+ 
+ process SCVITOOLS_SCAR {
+-    tag "$meta.id"
++    tag "${meta.id}"
+     label 'process_medium'
++    label 'process_gpu'
+ 
+-    conda "${moduleDir}/environment.yml"
+-    container "${ task.accelerator ? 'ghcr.io/scverse/scvi-tools:py3.13-cu12-1.4.3-' :
+-        workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
+-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/df/dfb4b54fd5cb5c5624d947914f5ab8ac86eeaa5f762ebc52c034fbd36cf30250/data':
+-        'community.wave.seqera.io/library/scvi-tools:1.4.3--cce8c95b58ececa6' }"
++    conda "${moduleDir}/${task.accelerator ? 'environment.gpu.yml' : 'environment.yml'}"
++    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
++        ? (task.accelerator
++            ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/99/99136f70c3058461a5cf9ea2d4563ea5f675c289cb350218d43346177bf3ee70/data'
++            : 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/48/4867a52f4a6f4a5216a3c21e2aead3f7eee65495b517c7b332e3bdf8cea13b30/data')
++        : (task.accelerator
++            ? 'community.wave.seqera.io/library/python_scvi-tools_pyarrow_pytorch-gpu_cuda-version@sha256:3c8294638566e13674f1c34567562d92ef4979f7e2dcc103337a891adeba5437'
++            : 'community.wave.seqera.io/library/python_scvi-tools_pyarrow_pytorch-cpu:f0c65d8a2e3eacb6')}"
+ 
+     input:
+     tuple val(meta), path(filtered), path(unfiltered)
+-    val(input_layer)
+-    val(output_layer)
+-    val(max_epochs)
+-    val(n_batch)
++    val input_layer
++    val output_layer
++    val max_epochs
++    val n_batch
+ 
+     output:
+-    tuple val(meta), path("*.h5ad"), emit: h5ad
+-    path "versions.yml"            , emit: versions, topic: versions
++    tuple val(meta), path("${prefix}.h5ad"), emit: h5ad
++    path "versions.yml"                    , emit: versions, topic: versions
+ 
+     when:
+     task.ext.when == null || task.ext.when
+ 
+     script:
+     prefix = task.ext.prefix ?: "${meta.id}"
+-    template 'scar.py'
++    if ("${prefix}.h5ad" in [filtered.name, unfiltered.name]) {
++        error("Output name matches an input file. Set task.ext.prefix to a different name.")
++    }
++    template('scar.py')
+ 
+     stub:
+     prefix = task.ext.prefix ?: "${meta.id}"
++    if ("${prefix}.h5ad" in [filtered.name, unfiltered.name]) {
++        error("Output name matches an input file. Set task.ext.prefix to a different name.")
++    }
+     """
+     touch "${prefix}.h5ad"
+ 
+     cat <<-END_VERSIONS > versions.yml
+     ${task.process}:
+-        python: \$(python --version)
+-        scvi: \$(python -c "import scvi; print(scvi.__version__)")
++        python: \$(python3 -c 'import platform; print(platform.python_version())')
++        scvi: \$(python3 -c 'from importlib.metadata import version; print(version("scvi-tools"))')
++        pyarrow: \$(python3 -c 'from importlib.metadata import version; print(version("pyarrow"))')
++        torch: \$(python3 -c 'import torch; print(torch.__version__)')
++        cuda: \$(python3 -c 'import torch; print(torch.version.cuda or "no CUDA available")')
+     END_VERSIONS
+     """
+ }
+
+'modules/nf-core/scvitools/scar/environment.gpu.yml' was created
+Changes in 'scvitools/scar/environment.yml':
+--- modules/nf-core/scvitools/scar/environment.yml
++++ modules/nf-core/scvitools/scar/environment.yml
+@@ -4,5 +4,7 @@
+   - conda-forge
+   - bioconda
+ dependencies:
+-  - conda-forge::python=3.14.4
+-  - conda-forge::scvi-tools=1.4.3
++  - conda-forge::pyarrow=21.0.0
++  - conda-forge::python=3.12.16
++  - conda-forge::pytorch-cpu=2.14.1
++  - conda-forge::scvi-tools=1.5.2
+
+Changes in 'scvitools/scar/templates/scar.py':
+--- modules/nf-core/scvitools/scar/templates/scar.py
++++ modules/nf-core/scvitools/scar/templates/scar.py
+@@ -1,11 +1,16 @@
+ #!/usr/bin/env python3
+ 
+ import os
++import platform
+ 
+ os.environ.setdefault("TORCHINDUCTOR_CACHE_DIR", os.path.join(os.getcwd(), "torch_cache"))
++os.environ.setdefault("NUMBA_CACHE_DIR", os.path.abspath("numba_cache"))
++os.environ.setdefault("MPLCONFIGDIR", os.path.abspath("mpl_cache"))
+ 
+ import anndata as ad
++import pyarrow
+ import scvi
++import torch
+ import yaml
+ from scipy.sparse import csr_matrix
+ from scvi.external import SCAR
+@@ -45,10 +50,18 @@
+ 
+ del adata.uns["_scvi_uuid"], adata.uns["_scvi_manager_uuid"]
+ 
+-adata.write_h5ad("${prefix}.h5ad")
++adata.write_h5ad("${prefix}.h5ad", compression="gzip")
+ 
+ # Versions
+-versions = {"${task.process}": {"scvi": scvi.__version__}}
++versions = {
++    "${task.process}": {
++        "python": platform.python_version(),
++        "scvi": scvi.__version__,
++        "pyarrow": pyarrow.__version__,
++        "torch": str(torch.__version__),
++        "cuda": torch.version.cuda or "no CUDA available",
++    }
++}
+ 
+ with open("versions.yml", "w") as f:
+     f.write(yaml.dump(versions))
+
+Changes in 'scvitools/scar/tests/main.nf.test':
+--- modules/nf-core/scvitools/scar/tests/main.nf.test
++++ modules/nf-core/scvitools/scar/tests/main.nf.test
+@@ -8,7 +8,7 @@
+     tag "scvitools/scar"
+     tag "scvitools"
+ 
+-    test("Should run with default parameters") {
++    test("homo sapiens - h5ad - default layers") {
+         when {
+             process {
+                 """
+@@ -25,17 +25,25 @@
+             }
+         }
+         then {
++            assert process.success
++            def output = new File(process.out.h5ad[0][1].toString())
++            def metadata = new io.jhdf.HdfFile(output).withCloseable { h5ad ->
++                def matrix = h5ad.getChild('X')
++                def shape = matrix instanceof io.jhdf.api.Group ? matrix.getAttribute('shape').data : matrix.dimensions
++                [layers: h5ad.getChild('layers').children.keySet().toList().sort(), shape: shape.toList()]
++            }
+             assertAll(
+-                { assert process.success },
+                 { assert snapshot(
+-                    process.out.versions,
+-                    file(process.out.h5ad[0][1]).name
++                    sanitizeOutput(process.out, unstableKeys: ['h5ad']),
++                    metadata.layers,
++                    metadata.shape[0],
++                    metadata.shape[1]
+                 ).match() }
+             )
+         }
+     }
+ 
+-        test("Should run from X to X") {
++    test("homo sapiens - h5ad - overwrite X") {
+         when {
+             process {
+                 """
+@@ -52,17 +60,25 @@
+             }
+         }
+         then {
++            assert process.success
++            def output = new File(process.out.h5ad[0][1].toString())
++            def metadata = new io.jhdf.HdfFile(output).withCloseable { h5ad ->
++                def matrix = h5ad.getChild('X')
++                def shape = matrix instanceof io.jhdf.api.Group ? matrix.getAttribute('shape').data : matrix.dimensions
++                [layers: h5ad.getChild('layers').children.keySet().toList().sort(), shape: shape.toList()]
++            }
+             assertAll(
+-                { assert process.success },
+                 { assert snapshot(
+-                    process.out.versions,
+-                    file(process.out.h5ad[0][1]).name
++                    sanitizeOutput(process.out, unstableKeys: ['h5ad']),
++                    metadata.layers,
++                    metadata.shape[0],
++                    metadata.shape[1]
+                 ).match() }
+             )
+         }
+     }
+ 
+-    test("Should run with custom input and output layers") {
++    test("homo sapiens - h5ad - custom layers") {
+         when {
+             process {
+                 """
+@@ -79,17 +95,25 @@
+             }
+         }
+         then {
++            assert process.success
++            def output = new File(process.out.h5ad[0][1].toString())
++            def metadata = new io.jhdf.HdfFile(output).withCloseable { h5ad ->
++                def matrix = h5ad.getChild('X')
++                def shape = matrix instanceof io.jhdf.api.Group ? matrix.getAttribute('shape').data : matrix.dimensions
++                [layers: h5ad.getChild('layers').children.keySet().toList().sort(), shape: shape.toList()]
++            }
+             assertAll(
+-                { assert process.success },
+                 { assert snapshot(
+-                    process.out.versions,
+-                    file(process.out.h5ad[0][1]).name
++                    sanitizeOutput(process.out, unstableKeys: ['h5ad']),
++                    metadata.layers,
++                    metadata.shape[0],
++                    metadata.shape[1]
+                 ).match() }
+             )
+         }
+     }
+ 
+-    test("Should fail with invalid input layer") {
++    test("homo sapiens - h5ad - invalid input layer") {
+         when {
+             process {
+                 """
+@@ -112,7 +136,7 @@
+         }
+     }
+ 
+-    test("Should run with default parameters - stub") {
++    test("homo sapiens - h5ad - stub") {
+         options '-stub'
+ 
+         when {
+@@ -131,9 +155,9 @@
+             }
+         }
+         then {
++            assert process.success
+             assertAll(
+-                { assert process.success },
+-                { assert snapshot(process.out).match() }
++                { assert snapshot(sanitizeOutput(process.out)).match() }
+             )
+         }
+     }
+
+'modules/nf-core/scvitools/scar/tests/nextflow.gpu.config' was created
+'modules/nf-core/scvitools/scar/tests/main.gpu.nf.test' was created
+'modules/nf-core/scvitools/scar/tests/main.gpu.nf.test.snap' was created
+Changes in 'scvitools/scar/tests/main.nf.test.snap':
+--- modules/nf-core/scvitools/scar/tests/main.nf.test.snap
++++ modules/nf-core/scvitools/scar/tests/main.nf.test.snap
+@@ -1,44 +1,7 @@
+ {
+-    "Should run with default parameters": {
+-        "content": [
+-            [
+-                "versions.yml:md5,b495dbf7249184fe0484e98f0e1d46b4"
+-            ],
+-            "test.h5ad"
+-        ],
+-        "meta": {
+-            "nf-test": "0.9.2",
+-            "nextflow": "25.04.3"
+-        },
+-        "timestamp": "2025-08-03T23:03:33.598077877"
+-    },
+-    "Should run from X to X": {
+-        "content": [
+-            [
+-                "versions.yml:md5,b495dbf7249184fe0484e98f0e1d46b4"
+-            ],
+-            "test.h5ad"
+-        ],
+-        "meta": {
+-            "nf-test": "0.9.2",
+-            "nextflow": "25.04.3"
+-        },
+-        "timestamp": "2025-08-03T23:04:44.19715466"
+-    },
+-    "Should run with default parameters - stub": {
++    "homo sapiens - h5ad - stub": {
+         "content": [
+             {
+-                "0": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "1": [
+-                    "versions.yml:md5,f906fc3c61697a5598dbdf6d62572fe4"
+-                ],
+                 "h5ad": [
+                     [
+                         {
+@@ -48,26 +11,96 @@
+                     ]
+                 ],
+                 "versions": [
+-                    "versions.yml:md5,f906fc3c61697a5598dbdf6d62572fe4"
++                    "versions.yml:md5,bfaa04f160d1d7cf125b568966e6f076"
+                 ]
+             }
+         ],
++        "timestamp": "2026-11-30T14:42:15.755286825",
+         "meta": {
+-            "nf-test": "0.9.2",
+-            "nextflow": "25.04.3"
+-        },
+-        "timestamp": "2025-08-03T18:46:00.064617892"
++            "nf-test": "0.9.4",
++            "nextflow": "26.04.0"
++        }
+     },
+-    "Should run with custom input and output layers": {
++    "homo sapiens - h5ad - default layers": {
+         "content": [
++            {
++                "h5ad": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test.h5ad"
++                    ]
++                ],
++                "versions": [
++                    "versions.yml:md5,c6090c70359dcafc1fb7200571b525ee"
++                ]
++            },
+             [
+-                "versions.yml:md5,b495dbf7249184fe0484e98f0e1d46b4"
++                "counts",
++                "scar"
+             ],
+-            "test.h5ad"
++            12940,
++            9887
+         ],
++        "timestamp": "2026-11-30T15:21:36.442342443",
+         "meta": {
+-            "nf-test": "0.9.2",
+-            "nextflow": "25.04.3"
+-        },
+-        "timestamp": "2025-08-03T23:05:52.352559392"
++            "nf-test": "0.9.4",
++            "nextflow": "26.04.0"
++        }
++    },
++    "homo sapiens - h5ad - overwrite X": {
++        "content": [
++            {
++                "h5ad": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test.h5ad"
++                    ]
++                ],
++                "versions": [
++                    "versions.yml:md5,c6090c70359dcafc1fb7200571b525ee"
++                ]
++            },
++            [
++                "counts"
++            ],
++            12940,
++            9887
++        ],
++        "timestamp": "2026-11-30T15:23:14.107599392",
++        "meta": {
++            "nf-test": "0.9.4",
++            "nextflow": "26.04.0"
++        }
++    },
++    "homo sapiens - h5ad - custom layers": {
++        "content": [
++            {
++                "h5ad": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test.h5ad"
++                    ]
++                ],
++                "versions": [
++                    "versions.yml:md5,c6090c70359dcafc1fb7200571b525ee"
++                ]
++            },
++            [
++                "counts",
++                "denoised"
++            ],
++            12940,
++            9887
++        ],
++        "timestamp": "2026-11-30T15:24:59.64595096",
++        "meta": {
++            "nf-test": "0.9.4",
++            "nextflow": "26.04.0"
++        }
+     }
+'modules/nf-core/scvitools/scar/.conda-lock/linux_amd64-bd-f0a8da58c996976a_1.txt' was created
+'modules/nf-core/scvitools/scar/.conda-lock/linux_arm64-bd-7d9dc066507a13b9_1.txt' was created
+'modules/nf-core/scvitools/scar/.conda-lock/linux_amd64-bd-f0c65d8a2e3eacb6_1.txt' was created
+************************************************************

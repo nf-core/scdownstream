@@ -1,0 +1,78 @@
+nextflow_pipeline {
+
+    name "Test Workflow main.nf"
+    script "main.nf"
+    tag "pipeline"
+    profile "test_extend"
+
+    test("Should perform scvi and symphony reference extension") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+        }
+
+        then {
+            assert workflow.success
+            def adata = anndata("$outputDir/09_finalized/merged.h5ad")
+            assert adata.n_obs > 0
+            assert adata.n_vars > 0
+            assert 'gene_presence' in adata.varm
+            assert adata.layers.containsAll(['raw_counts', 'ambient_corrected_decontx', 'scran'])
+            assert adata.obs.get('sample').unique().toSet() == ['SRR28679756', 'SRR28679757', 'SRR28679758', 'SRR28679759'].toSet()
+            assert adata.obs.get('ambient_correction_method').unique() == ['decontx'].toSet()
+            assert adata.obs.get('analysis_counts_source').unique().toSet() == ['raw_counts'].toSet()
+            assert file("$outputDir/10_reports/qc-report.html").text.contains("Each integration method run by the pipeline")
+            // stable_name: All files + folders in ${params.outdir}/ with a stable name
+            def stable_name = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}', '06_per_group/**', '11_multiqc/**'])
+            // stable_path: All files in ${params.outdir}/ with stable content
+            def stable_path = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+            assert snapshot(
+                removeNextflowVersion("$outputDir/pipeline_info/nf_core_scdownstream_software_mqc_versions.yml"),
+                stable_name,
+                stable_path
+            ).match()
+        }
+    }
+
+    test("Should reject a legacy extension base without raw counts") {
+
+        when {
+            params {
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/nf-core/test-datasets/3fb96a45c77cf70436f84a7cdb6083a9568733f5/'
+                base_adata                   = params.pipelines_testdata_base_path + 'anndata-variations/counts_in_X.h5ad'
+                integration_methods          = 'scvi'
+                doublet_detection            = 'solo,scrublet,scdblfinder'
+                scvi_model                   = params.pipelines_testdata_base_path + 'extension_base/model.pt'
+                symphony_reference           = null
+                outdir                       = "$outputDir"
+            }
+        }
+
+        then {
+            assert workflow.failed
+            assert path("$metaDir/nextflow.log").text.contains('base_adata must contain a raw_counts layer with genuine pre-correction counts')
+        }
+    }
+
+    test("Should reject an extension base without per-sample gene presence") {
+
+        when {
+            params {
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/nf-core/test-datasets/3fb96a45c77cf70436f84a7cdb6083a9568733f5/'
+                base_adata                   = params.pipelines_testdata_base_path + 'extension_base/merged.h5ad'
+                integration_methods          = 'scvi'
+                doublet_detection            = 'solo,scrublet,scdblfinder'
+                scvi_model                   = params.pipelines_testdata_base_path + 'extension_base/model.pt'
+                symphony_reference           = null
+                outdir                       = "$outputDir"
+            }
+        }
+
+        then {
+            assert workflow.failed
+            assert path("$metaDir/nextflow.log").text.contains("Atlas extension requires base_adata with varm['gene_presence']")
+        }
+    }
+}

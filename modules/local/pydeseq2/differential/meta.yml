@@ -1,0 +1,86 @@
+name: "pydeseq2_differential"
+description: Run PyDESeq2 on pseudobulk counts per cell-type stratum
+keywords:
+  - differential-expression
+  - pseudobulk
+  - pydeseq2
+tools:
+  - "pydeseq2":
+      description: "A Python implementation of the DESeq2 pipeline for bulk RNA-seq DE analysis"
+      homepage: "https://github.com/owkin/PyDESeq2"
+      documentation: "https://pydeseq2.readthedocs.io/"
+      tool_dev_url: "https://github.com/owkin/PyDESeq2"
+      licence: ["MIT"]
+      identifier: ""
+
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing sample information
+    - h5ad:
+        type: file
+        description: Pseudobulk AnnData object in h5ad format
+        pattern: "*.{h5ad}"
+        ontologies: []
+  - design_formula:
+      type: string
+      description: Optional design formula. Defaults to condition, with a donor term when donors span conditions.
+  - reference_condition:
+      type: string
+      description: Reference condition level for contrasts
+
+output:
+  results:
+    - - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - ${prefix}_*_results.parquet:
+          type: file
+          description: Standardised PyDESeq2 results per cell-type stratum in parquet format
+          pattern: "*_results.parquet"
+          ontologies: []
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+authors:
+  - "@nictru"
+maintainers:
+  - "@nictru"
+containers:
+  docker:
+    linux/arm64:
+      name: community.wave.seqera.io/library/pydeseq2_differential:116b2e131c5abc44
+      build_id: bd-116b2e131c5abc44_1
+      scan_id: sc-af32721194f1f562_1
+    linux/amd64:
+      name: community.wave.seqera.io/library/pydeseq2_differential:4ee9b5d6f95f3dfe
+      build_id: bd-4ee9b5d6f95f3dfe_1
+      scan_id: sc-7fd3310704ef40e5_1
+  singularity:
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/pydeseq2_differential:92da6a2a88139e71
+      build_id: bd-92da6a2a88139e71_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f1/f103326ea96c6d5b49b14556e9dc969b99f93322c84f15931f88b25554a25017/data
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/pydeseq2_differential:0ecd0d7d956dda77
+      build_id: bd-0ecd0d7d956dda77_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/23/231835869da478e27dfcf4682f96898d5eb05a3de5fe6f619d7aeb47b3453aff/data
+  conda:
+    linux/amd64:
+      lock_file: modules/local/pydeseq2/differential/.conda-lock/linux_amd64-bd-4ee9b5d6f95f3dfe_1.txt
+    linux/arm64:
+      lock_file: modules/local/pydeseq2/differential/.conda-lock/linux_arm64-bd-116b2e131c5abc44_1.txt

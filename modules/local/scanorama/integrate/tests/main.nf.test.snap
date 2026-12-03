@@ -1,0 +1,85 @@
+{
+    "Should run without failures - stub": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "obsm": [
+                    "X_test.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "versions": [
+                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:51:32.99508527",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should run without failures": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad"
+                    ]
+                ],
+                "obsm": [
+                    "X_test.parquet"
+                ],
+                "versions": [
+                    "versions.yml:md5,23837a2834bb37a87b03365651980b58"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:49:49.450205948",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should preserve cell order with interleaved and contiguous batches": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "contiguous_integrated"
+                        },
+                        "contiguous_integrated.h5ad"
+                    ],
+                    [
+                        {
+                            "id": "interleaved_integrated"
+                        },
+                        "interleaved_integrated.h5ad"
+                    ]
+                ],
+                "obsm": [
+                    "X_contiguous_integrated.parquet",
+                    "X_interleaved_integrated.parquet"
+                ],
+                "versions": [
+                    "versions.yml:md5,23837a2834bb37a87b03365651980b58",
+                    "versions.yml:md5,23837a2834bb37a87b03365651980b58"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:51:08.173220396",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    }
+}

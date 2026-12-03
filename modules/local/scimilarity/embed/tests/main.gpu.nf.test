@@ -1,0 +1,72 @@
+nextflow_process {
+
+    name "Test Process SCIMILARITY_EMBED on GPU"
+    script "../main.nf"
+    process "SCIMILARITY_EMBED"
+    config "./nextflow.gpu.config"
+
+    tag "gpu"
+    tag "modules"
+    tag "modules_nfcore"
+    tag "scimilarity"
+    tag "scimilarity/embed"
+
+    test("Synthetic cells - H5AD - obsm on GPU") {
+        setup {
+            run("SCIMILARITY_TEST_FIXTURE") {
+                script "./model_fixture.nf"
+            }
+        }
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = SCIMILARITY_TEST_FIXTURE.out.query.map { h5ad -> [[id: 'query'], h5ad] }
+                input[1] = SCIMILARITY_TEST_FIXTURE.out.model.map { model -> [[id: 'model'], model] }
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def output = path(process.out.obsm[0]).parquet
+            def adata = anndata(process.out.h5ad[0][1])
+            def values = output.rowMaps.collect { row -> [row.__index__, row['0'], row['1']] }
+            assert values.collect { row -> row[0] } == adata.obs.index.values
+            assert output.columnNames == ['__index__', '0', '1']
+            assert values == [['cell_a', 1.0, 0.0], ['cell_b', 0.0, 1.0]]
+            assert 'X_emb' in adata.obsm
+            assert path(process.out.versions[0]).yaml.SCIMILARITY_EMBED.cuda.toString() == '12.9'
+
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['h5ad', 'obsm']), values).match() }
+            )
+        }
+    }
+
+    test("Synthetic cells - H5AD - obsm on GPU - stub") {
+        options '-stub'
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of('stub').collectFile(name: 'query.h5ad').map { h5ad -> [[id: 'query'], h5ad] }
+                input[1] = [[id: 'model'], []]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+    }
+}

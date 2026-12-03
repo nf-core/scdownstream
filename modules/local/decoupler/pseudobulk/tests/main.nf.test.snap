@@ -1,0 +1,178 @@
+{
+    "Should aggregate fractional SoupX counts without rounding": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad"
+                    ]
+                ],
+                "multiqc_files": [
+                    "test_mqc.json"
+                ],
+                "plots": [
+                    "test_pseudobulk_summary.png:md5,98039a923c064e10e1fb5485007f9b84"
+                ],
+                "samples": [
+                    "test_samples.tsv:md5,7b2dfe2d65e5585b920ec193277e89c2"
+                ],
+                "versions": [
+                    "versions.yml:md5,b90eea14cd3f38e478bde2ca3ec5d20d"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:46:03.385252529",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should export shared genes after pseudobulk sample filtering": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad"
+                    ]
+                ],
+                "multiqc_files": [
+                    "test_mqc.json"
+                ],
+                "plots": [
+                    "test_pseudobulk_summary.png:md5,e47c8cb656f8ff0dc0b3b0eeaa44a25e"
+                ],
+                "samples": [
+                    "test_samples.tsv:md5,ff1b2d7543b1623157539d8d179d1108"
+                ],
+                "versions": [
+                    "versions.yml:md5,b90eea14cd3f38e478bde2ca3ec5d20d"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:47:09.919740219",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should aggregate pseudobulk profiles with decoupler": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad:md5,77822ee49d480f07530293b13bf9dab5"
+                    ]
+                ],
+                "multiqc_files": [
+                    "test_mqc.json:md5,1cc0117bf934457980fbe76a17f0fe5b"
+                ],
+                "plots": [
+                    "test_pseudobulk_summary.png:md5,febfca8170ce2bf94fdb2f361f79af6a"
+                ],
+                "samples": [
+                    "test_samples.tsv:md5,93be0d8384e6c0086e5c3e03374b1dc2"
+                ],
+                "versions": [
+                    "versions.yml:md5,b90eea14cd3f38e478bde2ca3ec5d20d"
+                ]
+            },
+            {
+                "n_obs": 15,
+                "n_vars": 3000,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample",
+                        "leiden_condition",
+                        "source_sample",
+                        "is_selected_filtered_cell",
+                        "source_role",
+                        "synthetic_condition",
+                        "batch",
+                        "condition",
+                        "leiden",
+                        "psbulk_cells",
+                        "psbulk_counts",
+                        "donor",
+                        "celltype",
+                        "n_cells",
+                        "total_counts",
+                        "sample_id"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "highly_variable"
+                    ]
+                },
+                "layers": [
+                    
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:48:26.607268209",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should run without failures - stub": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "condition_col": "condition",
+                            "id": "test",
+                            "obs_key": "leiden"
+                        },
+                        "test.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "multiqc_files": [
+                    "test_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "plots": [
+                    "test_pseudobulk_summary.png:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "samples": [
+                    "test_samples.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "versions": [
+                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:43:01.722237824",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    }
+}

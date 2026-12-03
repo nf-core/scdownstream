@@ -1,0 +1,76 @@
+nextflow_process {
+    name "Test Process SCVITOOLS_SCANVI on GPU"
+    script "../main.nf"
+    process "SCVITOOLS_SCANVI"
+    config "./nextflow.gpu.config"
+
+    tag "gpu"
+    tag "modules"
+    tag "modules_nfcore"
+    tag "scvitools"
+    tag "scvitools/scanvi"
+
+    def inputs = """
+        input[0] = channel.of([
+            [id: 'test'],
+            file(params.pipelines_testdata_base_path + '/pbmc/combined_filtered_pca.h5ad', checkIfExists: true)
+        ])
+        input[1] = [[], []]
+        input[2] = ''
+        input[3] = ['label', 'Unknown']
+        input[4] = 'sample'
+        input[5] = ''
+        input[6] = ''
+        input[7] = 16
+        input[8] = 1
+        input[9] = 5
+        input[10] = 'gene'
+        input[11] = 'nb'
+        input[12] = 1
+        input[13] = true
+    """
+
+    test("PBMC - H5AD - embedding and labels on GPU") {
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process { inputs }
+        }
+
+        then {
+            assert process.success
+            assert path(process.out.versions[0]).yaml.SCVITOOLS_SCANVI.cuda.toString() == '12.9'
+            def adata = anndata(process.out.h5ad[0][1])
+            assert 'X_emb' in adata.obsm
+            def embedding = path(process.out.obsm[0]).parquet
+            def labels = path(process.out.obs[0]).parquet
+            assert embedding.columnNames == ['__index__', '0', '1', '2', '3', '4']
+            assert embedding.rowMaps.collect { it.__index__ } == adata.obs.index.values
+            assert labels.columnNames == ['__index__', 'label:scANVI']
+            assert labels.rowMaps.collect { it['label:scANVI'] } == adata.obs.get('label:scANVI').data
+
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['h5ad', 'model', 'obsm', 'obs']), embedding.columnNames, embedding.rowMaps.size(), labels.columnNames).match() }
+            )
+        }
+    }
+
+    test("PBMC - H5AD - embedding and labels on GPU - stub") {
+        options '-stub'
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process { inputs }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+    }
+}

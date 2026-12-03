@@ -1,0 +1,211 @@
+nextflow_process {
+
+    name "Test Process CUSTOM_VOLCANOPLOT"
+    script "../main.nf"
+    process "CUSTOM_VOLCANOPLOT"
+
+    tag "modules"
+    tag "modules_local"
+    tag "modules_nfcore"
+    tag "custom"
+    tag "custom/volcanoplot"
+    tag "scanpy"
+    tag "scanpy/rankgenesgroups"
+
+    test("Should preserve comparison identities and skip missing statistics") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.fromList([
+                    'two_groups_one_panel', 'three_groups', 'sparse_groups',
+                    'missing_pvalues', 'raw_pvalues', 'condition:leiden:11:wilcoxon'
+                ]).map { name ->
+                    [
+                        [id: name, integration: 'scvi', de_method: 'wilcoxon'],
+                        file(params.pipelines_testdata_base_path + "volcanoplot/\${name}_results.parquet", checkIfExists: true)
+                    ]
+                }
+                input[1] = []
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["plots", "multiqc_files"])).match() }
+            )
+            assert process.out.versions.size() == 6
+            assert process.out.plots.size() == 5
+            assert process.out.multiqc_files.size() == 5
+            def reports = process.out.multiqc_files.collectEntries { report ->
+                [(file(report).name): path(report).json]
+            }
+            assert reports.keySet() == [
+                'two_groups_one_panel_volcano_mqc.json', 'three_groups_volcano_mqc.json',
+                'sparse_groups_volcano_mqc.json',
+                'raw_pvalues_volcano_mqc.json', 'condition:leiden:11:wilcoxon_volcano_mqc.json'
+            ] as Set
+            assert reports.values().every { it.parent_name == 'scvi: Scanpy wilcoxon' }
+            assert reports.values().every { it.data.contains('data:image/png;base64,') }
+            assert reports['condition:leiden:11:wilcoxon_volcano_mqc.json'].section_name == 'Scanpy wilcoxon volcano: A vs B (within condition=Healthy)'
+            assert reports['two_groups_one_panel_volcano_mqc.json'].section_name == 'Scanpy wilcoxon volcano: B vs rest (within condition=Healthy)'
+            assert ['three_groups', 'sparse_groups'].every { name ->
+                reports[name + '_volcano_mqc.json'].section_name == 'Scanpy wilcoxon volcanoes: vs rest (within condition=Healthy)'
+            }
+            assert reports['raw_pvalues_volcano_mqc.json'].section_name == 'Scanpy wilcoxon volcano: A vs rest (within condition=Healthy)'
+        }
+
+    }
+
+    test("Should run without failures") {
+
+        setup {
+            run("SCANPY_RANKGENESGROUPS") {
+                script "modules/local/scanpy/rankgenesgroups/main.nf"
+                process {
+                    """
+                    input[0] = channel.of([
+                            [ id: 'test' ],
+                            file(params.pipelines_testdata_base_path + 'pbmc/combined_filtered_pca.h5ad', checkIfExists: true)
+                        ]
+                    )
+                    input[1] = "label"
+                    input[2] = [[], []]
+                    input[3] = "wilcoxon"
+                    input[4] = "rank_genes_groups"
+                    input[5] = true
+                    """
+                }
+            }
+        }
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = SCANPY_RANKGENESGROUPS.out.results.map { meta, parquet ->
+                    [meta + [integration: 'scvi', de_method: 'wilcoxon'], parquet]
+                }
+                input[1] = []
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert process.out.plots
+            assert process.out.multiqc_files
+            assert process.out.plots.flatten().any { file(it).name == "test_characteristic_genes_volcano.png" }
+            assert process.out.multiqc_files.flatten().any { file(it).name == "test_characteristic_genes_volcano_mqc.json" }
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["plots", "multiqc_files"])).match() }
+            )
+        }
+
+    }
+
+    test("Should run with interesting genes") {
+
+        setup {
+            run("SCANPY_RANKGENESGROUPS") {
+                script "modules/local/scanpy/rankgenesgroups/main.nf"
+                process {
+                    """
+                    input[0] = channel.of([
+                            [ id: 'test' ],
+                            file(params.pipelines_testdata_base_path + 'pbmc/combined_filtered_pca.h5ad', checkIfExists: true)
+                        ]
+                    )
+                    input[1] = "label"
+                    input[2] = [[], []]
+                    input[3] = "wilcoxon"
+                    input[4] = "rank_genes_groups"
+                    input[5] = true
+                    """
+                }
+            }
+        }
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = SCANPY_RANKGENESGROUPS.out.results.map { meta, parquet ->
+                    [meta + [integration: 'scvi', de_method: 'wilcoxon'], parquet]
+                }
+                input[1] = channel.of('gene\\nCD3D\\nMS4A1\\nGAPDH\\n')
+                    .collectFile(name: 'interesting_genes.csv')
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert process.out.plots
+            assert process.out.multiqc_files
+            assert process.out.plots.flatten().any { file(it).name == "test_characteristic_genes_volcano.png" }
+            assert process.out.multiqc_files.flatten().any { file(it).name == "test_characteristic_genes_volcano_mqc.json" }
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["plots", "multiqc_files"])).match() }
+            )
+        }
+
+    }
+
+    test("Should run without failures - stub") {
+
+        options '-stub'
+
+        setup {
+            run("SCANPY_RANKGENESGROUPS") {
+                script "modules/local/scanpy/rankgenesgroups/main.nf"
+                process {
+                    """
+                    input[0] = channel.of([
+                            [ id: 'test' ],
+                            file(params.pipelines_testdata_base_path + 'pbmc/combined_filtered_pca.h5ad', checkIfExists: true)
+                        ]
+                    )
+                    input[1] = "label"
+                    input[2] = [[], []]
+                    input[3] = "wilcoxon"
+                    input[4] = "rank_genes_groups"
+                    input[5] = true
+                    """
+                }
+            }
+        }
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = SCANPY_RANKGENESGROUPS.out.results.map { meta, parquet ->
+                    [meta + [integration: 'scvi', de_method: 'wilcoxon'], parquet]
+                }
+                input[1] = []
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+
+    }
+
+}

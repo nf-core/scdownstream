@@ -1,0 +1,85 @@
+name: "scran_normalization"
+description: Compute scran size-factor normalisation and store log-normalised counts in an AnnData layer
+keywords:
+  - normalization
+  - single-cell
+  - scrnaseq
+  - scran
+tools:
+  - "scran":
+      description: "Methods for single-cell RNA-seq data analysis"
+      homepage: "https://bioconductor.org/packages/scran/"
+      documentation: "https://bioconductor.org/packages/release/bioc/html/scran.html"
+      tool_dev_url: "https://github.com/libscran/scran"
+      licence: ["GPL-3.0-or-later"]
+      identifier: biotools:scran
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'sample1' ]`
+    - h5ad:
+        type: file
+        description: AnnData object in h5ad format with selected analysis counts in `X`
+        pattern: "*.{h5ad}"
+        ontologies:
+          - edam: "http://edamontology.org/format_3590"
+
+output:
+  h5ad:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1' ]`
+      - ${prefix}.h5ad:
+          type: file
+          description: AnnData object with a `scran` layer
+          pattern: "*.h5ad"
+          ontologies:
+            - edam: "http://edamontology.org/format_3590"
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+authors:
+  - "@nictru"
+maintainers:
+  - "@nictru"
+containers:
+  docker:
+    linux/arm64:
+      name: community.wave.seqera.io/library/bioconductor-scran_bioconductor-scuttle_bioconductor-scater_bioconductor-anndatar_pruned:1d0790bf10749903
+      build_id: bd-1d0790bf10749903_1
+      scan_id: sc-f5ef76a3fc94aa47_1
+    linux/amd64:
+      name: community.wave.seqera.io/library/bioconductor-scran_bioconductor-scuttle_bioconductor-scater_bioconductor-anndatar_pruned:3f12b5aeb80aefa2
+      build_id: bd-3f12b5aeb80aefa2_1
+      scan_id: sc-f5255ab07abfb26e_1
+  singularity:
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/bioconductor-scran_bioconductor-scuttle_bioconductor-scater_bioconductor-anndatar_pruned:b1f447ec5c5a182a
+      build_id: bd-b1f447ec5c5a182a_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/35/35a2fc4f66a59b589acc6781c0fdf33227d83ee1b44aa4f983d0b5a8482acd27/data
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/bioconductor-scran_bioconductor-scuttle_bioconductor-scater_bioconductor-anndatar_pruned:96974fd00e796ad6
+      build_id: bd-96974fd00e796ad6_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/13/135d908b041e8b29199e3ffd4bb2ccdfc302e074f31b3b23c7f8d02b65e12352/data
+  conda:
+    linux/amd64:
+      lock_file: modules/local/scran/normalization/.conda-lock/linux_amd64-bd-3f12b5aeb80aefa2_1.txt
+    linux/arm64:
+      lock_file: modules/local/scran/normalization/.conda-lock/linux_arm64-bd-1d0790bf10749903_1.txt
