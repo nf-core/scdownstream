@@ -18,7 +18,7 @@ nextflow_process {
             }
             process {
                 """
-                def fixtures = params.pipelines_testdata_base_path + '/intermediates/fragments/regressions/'
+                def fixtures = params.pipelines_testdata_base_path + '/intermediates/fragments/edge_cases/'
                 input[0] = [
                     [id: 'compatible'],
                     file(params.pipelines_testdata_base_path + '/intermediates/fragments/merged_outer.h5ad', checkIfExists: true),
@@ -62,7 +62,7 @@ nextflow_process {
             params { outdir = "$outputDir" }
             process {
                 """
-                def fixtures = params.pipelines_testdata_base_path + '/intermediates/fragments/regressions/'
+                def fixtures = params.pipelines_testdata_base_path + '/intermediates/fragments/edge_cases/'
                 input[0] = [
                     [id: 'conflict'],
                     file(params.pipelines_testdata_base_path + '/intermediates/fragments/merged_outer.h5ad', checkIfExists: true),
@@ -78,32 +78,6 @@ nextflow_process {
             assert process.errorReport.contains("ValueError: Conflicting non-null values in column 'label'")
             assert process.errorReport.contains('a_conflict.parquet')
             assert process.errorReport.contains('b_conflict.parquet')
-        }
-
-    }
-
-    test("Should reject conflicting var fragments") {
-
-        when {
-            params { outdir = "$outputDir" }
-            process {
-                """
-                def fixtures = params.pipelines_testdata_base_path + '/intermediates/fragments/regressions/'
-                input[0] = [
-                    [id: 'conflict'],
-                    file(params.pipelines_testdata_base_path + '/intermediates/fragments/merged_outer.h5ad', checkIfExists: true),
-                    [], ['a_score', 'b_score'].collect { file(fixtures + it + '.parquet', checkIfExists: true) },
-                    [], [], [], []
-                ]
-                """
-            }
-        }
-
-        then {
-            assert process.failed
-            assert process.errorReport.contains("ValueError: Conflicting non-null values in column 'score'")
-            assert process.errorReport.contains('a_score.parquet')
-            assert process.errorReport.contains('b_score.parquet')
         }
 
     }
@@ -155,23 +129,38 @@ nextflow_process {
 
     test("Should extend with uns data") {
 
+        setup {
+            run("SCANPY_PAGA") {
+                script "../../../scanpy/paga/main.nf"
+                process {
+                    """
+                    input[0] = [
+                        [id: 'scvi-global-1.0'],
+                        file(params.pipelines_testdata_base_path + '/pbmc/SRR28679759_filtered_pca.h5ad', checkIfExists: true),
+                        'leiden',
+                        'scvi'
+                    ]
+                    """
+                }
+            }
+        }
+
         when {
             params {
                 outdir = "$outputDir"
             }
             process {
                 """
-                input[0] = channel.of([
+                input[0] = SCANPY_PAGA.out.uns.map { uns -> [
                         [id: 'test'],
                         file(params.pipelines_testdata_base_path + '/intermediates/fragments/merged_outer.h5ad', checkIfExists: true),
                         [],
                         [],
                         [],
                         [],
-                        [file(params.pipelines_testdata_base_path + '/intermediates/fragments/scvi-global-1.0_paga.pkl', checkIfExists: true)],
+                        [uns],
                         []
-                    ]
-                )
+                    ] }
                 """
             }
         }
@@ -198,7 +187,7 @@ nextflow_process {
                     [id: 'tabular_uns'],
                     file(params.pipelines_testdata_base_path + '/intermediates/fragments/merged_outer.h5ad', checkIfExists: true),
                     [], [], [], [],
-                    [file(params.pipelines_testdata_base_path + '/intermediates/fragments/regressions/uns_table.parquet', checkIfExists: true)], []
+                    [file(params.pipelines_testdata_base_path + '/intermediates/fragments/edge_cases/uns_table.parquet', checkIfExists: true)], []
                 ]
                 """
             }

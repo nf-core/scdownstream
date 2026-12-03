@@ -20,7 +20,7 @@ nextflow_process {
                     file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true),
                     ['doubletdetection','scdblfinder','scrublet','solo'],
                     ['doubletdetection','scdblfinder','scrublet','solo'].collect { method ->
-                        file(params.pipelines_testdata_base_path + "/intermediates/doublet_detection/regressions/\${method}.parquet", checkIfExists: true)
+                        file(params.pipelines_testdata_base_path + "/intermediates/doublet_detection/edge_cases/\${method}.parquet", checkIfExists: true)
                     }
                 ])
                 input[1] = 2
@@ -51,7 +51,7 @@ nextflow_process {
             params { outdir = "$outputDir" }
             process {
                 """
-                p = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/all_true.parquet', checkIfExists: true))
+                p = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/edge_cases/scrublet.parquet', checkIfExists: true))
                 input[0] = p.map { prediction -> [
                     [id: 'annotate'],
                     file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true),
@@ -83,7 +83,7 @@ nextflow_process {
             params { outdir = "$outputDir" }
             process {
                 """
-                input[0] = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/regressions/solo_single.parquet', checkIfExists: true)).map { p -> [
+                input[0] = channel.of(file(params.pipelines_testdata_base_path + '/intermediates/doublet_detection/edge_cases/solo.parquet', checkIfExists: true)).map { p -> [
                         [id: 'solo'],
                         file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true),
                         ['solo'], [p]
@@ -97,7 +97,7 @@ nextflow_process {
             assert process.success
             def adata = anndata(process.out.h5ad[0][1])
             assert adata.n_obs == 127
-            assert adata.obs.index.values == (0..<128).findAll { it != 1 }.collect { String.format('cell_%03d', it) }
+            assert adata.obs.index.values == (0..<128).findAll { it != 4 }.collect { String.format('cell_%03d', it) }
             assert !('solo_class' in adata.obs.colnames)
             assert path(process.out.obs[0][1]).exists()
             assertAll(

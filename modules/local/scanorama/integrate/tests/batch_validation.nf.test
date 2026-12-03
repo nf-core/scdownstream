@@ -43,7 +43,7 @@ nextflow_process {
                     input[0] = channel.of([
                         [id: 'missing_batch_labels'],
                         file(params.pipelines_testdata_base_path + '/pbmc/combined_filtered_matrix.h5ad', checkIfExists: true),
-                        [file(params.pipelines_testdata_base_path + '/intermediates/fragments/regressions/missing_batch.parquet', checkIfExists: true)],
+                        [file(params.pipelines_testdata_base_path + '/intermediates/fragments/edge_cases/missing_batch.parquet', checkIfExists: true)],
                         [], [], [], [], []
                     ])
                     """

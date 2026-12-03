@@ -74,7 +74,7 @@ nextflow_process {
                 process {
                     """
                     obs = channel.of('interleaved', 'contiguous').map { mode ->
-                        file(params.pipelines_testdata_base_path + '/intermediates/fragments/regressions/' + mode + '.parquet', checkIfExists: true)
+                        file(params.pipelines_testdata_base_path + '/intermediates/fragments/edge_cases/' + mode + '.parquet', checkIfExists: true)
                     }
                     input[0] = ADATA_READCSV.out.h5ad.combine(obs).map { meta, h5ad, fragment ->
                         [[id: fragment.baseName], h5ad, [fragment], [], [], [], [], []]

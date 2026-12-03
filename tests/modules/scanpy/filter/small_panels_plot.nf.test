@@ -34,7 +34,7 @@ nextflow_process {
                 """
                 input[0] = ADATA_READCSV.out.h5ad.map { meta, h5ad -> [
                     [id: 'panels'], h5ad, [],
-                    [file(params.pipelines_testdata_base_path + '/intermediates/fragments/regressions/panels.parquet', checkIfExists: true)],
+                    [file(params.pipelines_testdata_base_path + '/intermediates/fragments/edge_cases/panels.parquet', checkIfExists: true)],
                     [], [], [], []
                 ] }
                 """
