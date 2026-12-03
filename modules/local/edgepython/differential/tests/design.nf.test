@@ -79,7 +79,7 @@ nextflow_process {
                     """
                     input[0] = DECOUPLER_PSEUDOBULK.out.h5ad.map { meta, h5ad -> [
                         meta + [id: 'unpaired'], h5ad,
-                        [file(params.pipelines_testdata_base_path + '/intermediates/fragments/regressions/unpaired_obs.parquet', checkIfExists: true)],
+                        [file(params.pipelines_testdata_base_path + '/intermediates/fragments/edge_cases/unpaired_obs.parquet', checkIfExists: true)],
                         [], [], [], [], []
                     ] }
                     """

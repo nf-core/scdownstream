@@ -129,7 +129,7 @@ nextflow_process {
             }
             process {
                 """
-                def fixture = 'https://raw.githubusercontent.com/nictru/test-datasets/80a11d44b1f0f224e3663a3e5bf3e743643098ab/extension_base_gene_presence/merged.h5ad'
+                def fixture = params.pipelines_testdata_base_path + 'extension_base_gene_presence/merged.h5ad'
                 input[0] = [[id: 'test'], file(fixture, checkIfExists: true)]
                 input[1] = 'raw_counts'
                 input[2] = 'synthetic_donor'

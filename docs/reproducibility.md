@@ -2,9 +2,7 @@
 
 Classification of all local modules and subworkflows by output reproducibility.
 
-**Paired docs:** Strategy labels in the **Test strategy (this branch)** column are the same vocabulary as [`.cursor/rules/nf-test-assertions.mdc`](../.cursor/rules/nf-test-assertions.mdc).
-This file is the **catalog** (every component + the exact snapshot story per row).
-That rule is the **how-to** (assertion order, stubs, `versions` channel, passthrough H5AD, common mistakes).
+The [module test strategies](#module-tests) and [subworkflow test strategies](#subworkflow-tests) describe the snapshot assertions used in this guide.
 
 ## Legend
 
@@ -14,14 +12,14 @@ That rule is the **how-to** (assertion order, stubs, `versions` channel, passthr
 | **Seeded / quasi-deterministic** | A fixed random seed is set, but floating-point results (PCA coordinates, embeddings) can differ slightly across hardware, LAPACK/BLAS backends, or library versions. File hashes may differ between platforms even when logic is correct. |
 | **Non-deterministic**            | Output varies between runs or platforms even with identical inputs, either due to unseeded stochasticity, iterative ML training, or live external API/download calls.                                                                     |
 
-The **Test strategy (this branch)** column describes what the tests on this branch actually assert. Default `snapshot(...)` contents for each strategy label are in [`.cursor/rules/nf-test-assertions.mdc`](../.cursor/rules/nf-test-assertions.mdc) under **Module strategies: default snapshot contents** (and **Subworkflow tests** there for shared patterns).
+The **Test strategy (this branch)** column lists the assertions for each component.
 
 ### Module tests
 
 | Strategy                   | What is checked                                                                                                                                                                                                                                                                                                  |
 | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `hash`                     | Module **emits H5AD**: `process.out`, `path(process.out.versions[0]).yaml`, and `adata.yaml` (AnnData read from the staged output file). Field checks run before the snapshot. Only appropriate when outputs are **deterministic** (or you accept the risk on quasi-deterministic rows such as `scanpy/sample`). |
-| `hash (no H5AD output)`    | Module **does not emit H5AD** (e.g. RDS, PNG, MultiQC JSON, TSV). Tests snapshot **`process.out` + `path(process.out.versions[0]).yaml` only**; no `adata.yaml` (nothing to parse as AnnData). Same row in nf-test-assertions **Module strategies: default snapshot contents**.                                  |
+| `hash (no H5AD output)`    | For modules with outputs such as RDS, PNG, MultiQC JSON, or TSV, tests snapshot `process.out` and `path(process.out.versions[0]).yaml`.                                                                                                                                                                          |
 | `structural`               | `path(process.out.versions[0]).yaml` and `adata.yaml`; **`process.out` file hashes omitted** so matrix floats and unstable binaries do not break CI.                                                                                                                                                             |
 | `hash + structural`        | Same snapshot shape as **`hash`** (outputs + versions YAML + `adata.yaml`); the label is kept for modules that also emphasize schema checks in the test name or have multiple scenarios (e.g. `scanpy/filter`).                                                                                                  |
 | `column names`             | `versions.yml` as YAML plus **obs column names** (or similar); **no** `process.out` file MD5s. Used where cell-level values are intentionally excluded from the snapshot (e.g. annotation scores) or may drift across R/package stacks.                                                                          |
@@ -32,15 +30,15 @@ The **Test strategy (this branch)** column describes what the tests on this bran
 
 ### Subworkflow tests
 
-The matched Scanpy expression-source regressions compare gene-keyed Parquet rows and filtered marker sets across identical `X` inputs with absent or conflicting `.raw`. They use `nft-parquet@0.0.5` from the default nf-test plugin registry. The plugin requires Java 17 or later. The fixture recipe and pinned test-data URLs are documented beside the regression tests.
+The Scanpy expression-source test compares gene-keyed Parquet rows and filtered marker sets across identical `X` inputs with absent or conflicting `.raw`. They use `nft-parquet@0.0.5` from the default nf-test plugin registry. The plugin requires Java 17 or later. The fixture recipe is documented in the test-data README.
 
 Table-fragment assertions use `path(file).parquet` to inspect physical columns and rows. The shared contract stores the index in an ordinary `__index__` column for `obs`, `var`, `obsm`, doublet predictions, and LIANA's tabular `uns` output. CSV and pickle table fragments are rejected. Nested PAGA, rank-genes-groups, and decoupler `uns` objects retain pickle serialisation. CellTypist models, Tensor-cell2cell tensor pickles, `obsp` matrices, layers, and report or manifest CSV/TSV files keep their formats. A format change requires snapshot regeneration with nf-test, never manual snapshot edits.
 
-The split-label, unpaired-design, and small-panel regressions use external indexed tables in `intermediates/fragments/regressions/{labels,unpaired_obs,panels,previous_qc}.parquet` under `params.pipelines_testdata_base_path`. The panel fixture covers 128 genes and also supports the 32-gene positive-count expression CSV generated by `ADATA_READCSV` in the plotting regression.
+The split-label, unpaired-design, and small-panel edge cases use external indexed tables in `intermediates/fragments/edge_cases/{labels,unpaired_obs,panels,previous_qc}.parquet` under `params.pipelines_testdata_base_path`. The panel fixture covers 128 genes and also supports the 32-gene positive-count expression CSV generated by `ADATA_READCSV` in the plotting test.
 
-The pipeline-wide test-data base URL points to `nictru/test-datasets`, branch `scdownstream`. The [fixture documentation](https://github.com/nictru/test-datasets/blob/scdownstream/docs/FRAGMENT_PARQUET_FIXTURES.md) describes the generator, schemas, and validation commands. Legacy fixtures remain available for older pipeline revisions. Synthetic doublet predictions retain deterministic cell-removal assertions.
+The [scdownstream test-data README](https://github.com/nf-core/test-datasets/tree/3fb96a45c77cf70436f84a7cdb6083a9568733f5#readme) lists the files and generation recipes. Extension and finalisation tests generate PAGA fragments in setup.
 
-Doublet call, score and merge regressions use the additive tables in `intermediates/doublet_detection/regressions/`. Their generator retains the original synthetic call values, reordered indices, missing scores and malformed inputs. The installed scDblFinder module emits indexed Parquet predictions and native score/class tables; QC finalisation attaches the selected cells without changing vote semantics.
+Doublet edge-case tests use tables in `intermediates/doublet_detection/edge_cases/`. The tables include reordered indices and missing scores or calls. The installed scDblFinder module emits indexed Parquet predictions and native score/class tables; QC finalisation attaches the selected cells without changing vote semantics.
 
 scVI, scANVI, scAR and SOLO use scvi-tools 1.5.2, Python 3.12 and PyArrow 21. They share CPU images built with CPU-only PyTorch. The scAR and SOLO GPU images use PyTorch 2.14.1 and CUDA 12.9. The tasks report the CUDA version PyTorch was built with through `torch.version.cuda`.
 
@@ -56,12 +54,12 @@ The LIANA aggregate environment includes `pydantic-settings` for MuData imports.
 
 DoubletDetection uses stochastic PhenoGraph clustering. Its tests snapshot the AnnData structure and software versions, then check that Parquet predictions match the H5AD doublet calls. Compressed H5AD byte sizes vary with the scores and are not snapshotted.
 
-| Strategy     | What is checked                                                                                                                                                                                                                                                                                                                                                                                    |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `structural` | Typically `workflow.out.versions.collect { path(it).yaml }` and optionally `adata.yaml`, **`workflow.out` omitted** for unstable integration outputs.                                                                                                                                                                                                                                              |
-| `hash`       | **Deterministic** workflows: often `snapshot(workflow.out)` **or** a deliberate subset (e.g. `workflow.out.h5ad`) **plus** collected versions as YAML and **`adata.yaml`** when the merged H5AD is read from the work directory. **Exact `snapshot(...)` arguments differ per subworkflow**; the **Subworkflows** table below is authoritative; nf-test-assertions links subworkflow authors here. |
+| Strategy     | What is checked                                                                                                                                                                                                                                                          |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `structural` | Typically `workflow.out.versions.collect { path(it).yaml }` and optionally `adata.yaml`, **`workflow.out` omitted** for unstable integration outputs.                                                                                                                    |
+| `hash`       | Tests snapshot `workflow.out` or selected outputs, such as `workflow.out.h5ad`, with versions as YAML. They include `adata.yaml` when they read a merged H5AD from the work directory. The [subworkflow table](#subworkflows) lists the assertions for each subworkflow. |
 
-**Passthrough outputs:** when workflow outputs still point at **unstaged** test-dataset paths, tests use `snapshot(workflow.out)` only and do **not** call `anndata(...).yaml` on those paths (see **Known nft-anndata limitation: passthrough h5ad files** in [`.cursor/rules/nf-test-assertions.mdc`](../.cursor/rules/nf-test-assertions.mdc)).
+For passthrough outputs that point to unstaged test-dataset files, tests snapshot `workflow.out` only. AnnData assertions require a staged H5AD file.
 
 ---
 
