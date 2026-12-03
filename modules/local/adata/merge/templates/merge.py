@@ -2,6 +2,7 @@
 
 import os
 import platform
+import warnings
 from collections import defaultdict
 
 import anndata as ad
@@ -90,6 +91,20 @@ for adata in adatas:
         adata.obs[col] = adata.obs[col].astype(str).astype("category")
 
 adata_outer = ad.concat(adatas, join="outer")
+
+# ad.concat(merge="first") would drop the IDs of genes absent from the first input.
+id_columns = [adata.var["original_index"] for adata in adatas if "original_index" in adata.var]
+if id_columns:
+    original_index = pd.concat(id_columns).dropna()
+    n_ids = original_index.groupby(level=0).nunique()
+    if (n_ids > 1).any():
+        warnings.warn(
+            f"Genes with conflicting original_index values across inputs, keeping the first: {n_ids.index[n_ids > 1].tolist()}"
+        )
+    adata_outer.var["original_index"] = original_index[~original_index.index.duplicated()].reindex(
+        adata_outer.var_names
+    )
+
 genes = adata_outer.var_names
 presence = pd.DataFrame(
     np.column_stack([genes.isin(adata.var_names) for adata in query_adatas]),
