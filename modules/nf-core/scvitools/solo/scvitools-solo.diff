@@ -1,0 +1,519 @@
+Changes in component 'nf-core/scvitools/solo'
+Changes in 'scvitools/solo/meta.yml':
+--- modules/nf-core/scvitools/solo/meta.yml
++++ modules/nf-core/scvitools/solo/meta.yml
+@@ -23,7 +23,7 @@
+     - h5ad:
+         type: file
+         description: H5AD anndata object
+-        pattern: "*.h5ad"
++        pattern: "${prefix}.h5ad"
+         ontologies:
+           - edam: "http://edamontology.org/format_3590" # HDF5 format
+   - batch_key:
+@@ -39,10 +39,10 @@
+           description: |
+             Groovy Map containing sample information
+             e.g. `[ id:'sample1' ]`
+-      - "*.h5ad":
++      - "${prefix}.h5ad":
+           type: file
+           description: H5AD anndata object without doublets
+-          pattern: "*.h5ad"
++          pattern: "${prefix}.h5ad"
+           ontologies:
+             - edam: "http://edamontology.org/format_3590" # HDF5 format
+   predictions:
+@@ -51,10 +51,10 @@
+           description: |
+             Groovy Map containing sample information
+             e.g. `[ id:'sample1' ]`
+-      - "*.pkl":
++      - "${prefix}.parquet":
+           type: file
+-          description: pandas dataframe containing the doublet classification
+-          pattern: "*.pkl"
++          description: Boolean doublet classifications with unique cell IDs in a physical __index__ column
++          pattern: "${prefix}.parquet"
+           ontologies: []
+   versions:
+     - versions.yml:
+@@ -72,3 +72,27 @@
+   - "@LeonHafner"
+ maintainers:
+   - "@LeonHafner"
++containers:
++  docker:
++    linux/arm64:
++      name: community.wave.seqera.io/library/python_scvi-tools_pyarrow_pytorch-cpu:7d9dc066507a13b9
++      build_id: bd-7d9dc066507a13b9_1
++      scan_id: sc-70cd01ed290b3ef6_1
++    linux/amd64:
++      name: community.wave.seqera.io/library/python_scvi-tools_pyarrow_pytorch-cpu:f0c65d8a2e3eacb6
++      build_id: bd-f0c65d8a2e3eacb6_1
++      scan_id: sc-334695d2957138bf_1
++  singularity:
++    linux/arm64:
++      name: oras://community.wave.seqera.io/library/python_scvi-tools_pyarrow_pytorch-cpu:64763eddaba78159
++      build_id: bd-64763eddaba78159_1
++      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a9/a9c3d959a39e8340f3131712a900bc77a78e3a3b777e5887b8fe7f835f19136a/data
++    linux/amd64:
++      name: oras://community.wave.seqera.io/library/python_scvi-tools_pyarrow_pytorch-cpu:970bedcb57d41349
++      build_id: bd-970bedcb57d41349_1
++      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/48/4867a52f4a6f4a5216a3c21e2aead3f7eee65495b517c7b332e3bdf8cea13b30/data
++  conda:
++    linux/amd64:
++      lock_file: modules/nf-core/scvitools/solo/.conda-lock/linux_amd64-bd-f0c65d8a2e3eacb6_1.txt
++    linux/arm64:
++      lock_file: modules/nf-core/scvitools/solo/.conda-lock/linux_arm64-bd-7d9dc066507a13b9_1.txt
+
+Changes in 'scvitools/solo/main.nf':
+--- modules/nf-core/scvitools/solo/main.nf
++++ modules/nf-core/scvitools/solo/main.nf
+@@ -2,44 +2,63 @@
+ // See https://github.com/nf-core/modules for full license, file patching instructions and upstream contributing.
+ 
+ process SCVITOOLS_SOLO {
+-    tag "$meta.id"
++    tag "${meta.id}"
+     label 'process_medium'
+     label 'process_gpu'
+ 
+-    conda "${moduleDir}/environment.yml"
+-    container "${ task.accelerator ? 'ghcr.io/scverse/scvi-tools:py3.13-cu12-1.4.3-' :
+-        workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
+-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/df/dfb4b54fd5cb5c5624d947914f5ab8ac86eeaa5f762ebc52c034fbd36cf30250/data':
+-        'community.wave.seqera.io/library/scvi-tools:1.4.3--cce8c95b58ececa6' }"
++    conda "${moduleDir}/${task.accelerator ? 'environment.gpu.yml' : 'environment.yml'}"
++    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
++        ? (task.accelerator
++            ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/99/99136f70c3058461a5cf9ea2d4563ea5f675c289cb350218d43346177bf3ee70/data'
++            : 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/48/4867a52f4a6f4a5216a3c21e2aead3f7eee65495b517c7b332e3bdf8cea13b30/data')
++        : (task.accelerator
++            ? 'community.wave.seqera.io/library/python_scvi-tools_pyarrow_pytorch-gpu_cuda-version@sha256:3c8294638566e13674f1c34567562d92ef4979f7e2dcc103337a891adeba5437'
++            : 'community.wave.seqera.io/library/python_scvi-tools_pyarrow_pytorch-cpu:f0c65d8a2e3eacb6')}"
+ 
+     input:
+     tuple val(meta), path(h5ad)
+-    val(batch_key)
+-    val(max_epochs)
++    val batch_key
++    val max_epochs
+ 
+     output:
+-    tuple val(meta), path("*.h5ad"), emit: h5ad
+-    tuple val(meta), path("*.pkl") , emit: predictions
+-    path "versions.yml"            , emit: versions, topic: versions
++    tuple val(meta), path("${prefix}.h5ad")   , emit: h5ad
++    tuple val(meta), path("${prefix}.parquet"), emit: predictions
++    path "versions.yml"                       , emit: versions, topic: versions
+ 
+     when:
+     task.ext.when == null || task.ext.when
+ 
+     script:
+     prefix = task.ext.prefix ?: "${meta.id}"
+-    template 'solo.py'
++    if (prefix == '__index__') {
++        error("Output prefix '__index__' is reserved for cell identifiers")
++    }
++    if ("${prefix}.h5ad" == h5ad.name) {
++        error("Output name matches an input file. Set task.ext.prefix to a different name.")
++    }
++    template('solo.py')
+ 
+     stub:
+     prefix = task.ext.prefix ?: "${meta.id}"
++    if (prefix == '__index__') {
++        error("Output prefix '__index__' is reserved for cell identifiers")
++    }
++    if ("${prefix}.h5ad" == h5ad.name) {
++        error("Output name matches an input file. Set task.ext.prefix to a different name.")
++    }
+     """
+     export MPLCONFIGDIR=./tmp
+ 
+-    touch ${prefix}.h5ad
+-    touch ${prefix}.pkl
++    touch "${prefix}.h5ad"
++    touch "${prefix}.parquet"
+ 
+     cat <<-END_VERSIONS > versions.yml
+     "${task.process}":
+-        scvi: \$(python3 -c 'import scvi; print(scvi.__version__)')
++        python: \$(python3 -c 'import platform; print(platform.python_version())')
++        scvi: \$(python3 -c 'from importlib.metadata import version; print(version("scvi-tools"))')
++        pyarrow: \$(python3 -c 'from importlib.metadata import version; print(version("pyarrow"))')
++        torch: \$(python3 -c 'import torch; print(torch.__version__)')
++        cuda: \$(python3 -c 'import torch; print(torch.version.cuda or "no CUDA available")')
+     END_VERSIONS
+     """
+ }
+
+'modules/nf-core/scvitools/solo/environment.gpu.yml' was created
+Changes in 'scvitools/solo/environment.yml':
+--- modules/nf-core/scvitools/solo/environment.yml
++++ modules/nf-core/scvitools/solo/environment.yml
+@@ -4,4 +4,7 @@
+   - conda-forge
+   - bioconda
+ dependencies:
+-  - conda-forge::scvi-tools=1.4.3
++  - conda-forge::pyarrow=21.0.0
++  - conda-forge::python=3.12.16
++  - conda-forge::pytorch-cpu=2.14.1
++  - conda-forge::scvi-tools=1.5.2
+
+Changes in 'scvitools/solo/templates/solo.py':
+--- modules/nf-core/scvitools/solo/templates/solo.py
++++ modules/nf-core/scvitools/solo/templates/solo.py
+@@ -1,11 +1,15 @@
+ #!/usr/bin/env python3
+ 
+ import os
++import platform
++from pathlib import Path
+ 
+-os.environ["MPLCONFIGDIR"] = "./tmp"
+ os.environ.setdefault("TORCHINDUCTOR_CACHE_DIR", os.path.join(os.getcwd(), "torch_cache"))
++os.environ.setdefault("NUMBA_CACHE_DIR", os.path.abspath("numba_cache"))
++os.environ.setdefault("MPLCONFIGDIR", os.path.abspath("mpl_cache"))
+ 
+ import anndata as ad
++import pyarrow
+ import scvi
+ import torch
+ import yaml
+@@ -37,26 +41,29 @@
+ else:
+     SCVI.setup_anndata(adata)
+ 
+-model = SCVI(adata)
++scvi_model = SCVI(adata)
+ 
+-train_model(model)
++train_model(scvi_model)
+ 
+ adata.obs["doublet"] = False
+ 
+ batches = adata.obs[batch_key].unique() if batch_key else [0]
+ for batch in batches:
+-    model = SOLO.from_scvi_model(model, restrict_to_batch=batch if len(batches) > 1 else None)
++    solo_model = SOLO.from_scvi_model(scvi_model, restrict_to_batch=batch if len(batches) > 1 else None)
+ 
+-    train_model(model)
+-    result = model.predict(False)
++    train_model(solo_model)
++    result = solo_model.predict(False)
+ 
+     doublets = result[result == "doublet"].index.tolist()
+     adata.obs.loc[doublets, "doublet"] = True
+ 
+ 
+-df = adata.obs[["doublet"]]
++df = adata.obs[["doublet"]].copy()
+ df.columns = ["${prefix}"]
+-df.to_pickle("${prefix}.pkl")
++if df.index.hasnans or not df.index.is_unique or not all(isinstance(cell, str) for cell in df.index):
++    raise ValueError("Doublet predictions require unique, non-null string cell IDs")
++df.insert(0, "__index__", df.index)
++df.to_parquet(Path("${prefix}.parquet").resolve(), index=False, engine="pyarrow", compression="snappy")
+ 
+ adata = adata[~adata.obs["doublet"]].copy()
+ adata.obs.drop("doublet", axis=1, inplace=True)
+@@ -64,13 +71,17 @@
+ del adata.uns["_scvi_manager_uuid"]
+ del adata.uns["_scvi_uuid"]
+ 
+-adata.write_h5ad("${prefix}.h5ad")
++adata.write_h5ad("${prefix}.h5ad", compression="gzip")
+ 
+ # Versions
+ 
+ versions = {
+     "${task.process}": {
++        "python": platform.python_version(),
+         "scvi": scvi.__version__,
++        "pyarrow": pyarrow.__version__,
++        "torch": str(torch.__version__),
++        "cuda": torch.version.cuda or "no CUDA available",
+     }
+ }
+ 
+
+Changes in 'scvitools/solo/tests/main.nf.test':
+--- modules/nf-core/scvitools/solo/tests/main.nf.test
++++ modules/nf-core/scvitools/solo/tests/main.nf.test
+@@ -9,7 +9,7 @@
+     tag "scvitools"
+     tag "scvitools/solo"
+ 
+-    test("Should run without batch column") {
++    test("homo sapiens - h5ad - unbatched") {
+         when {
+             process {
+                 """
+@@ -24,46 +24,63 @@
+         }
+ 
+         then {
++            assert process.success
++            def predictions = path(process.out.predictions[0][1]).parquet
++            def calls = predictions.rowCount
++            def predictionRows = predictions.rows
++            def adata = anndata(process.out.h5ad[0][1])
+             assertAll(
+-                { assert process.success },
+-                { assert snapshot(
+-                    process.out.versions,
+-                    file(process.out.h5ad[0][1]).name,
+-                    file(process.out.predictions[0][1]).name
+-                ).match() }
++                { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
++                { assert predictionRows.findAll { row -> !row[1] }.collect { row -> row[0] } == adata.obs.index.values },
++                { assert adata.n_obs > 0 && adata.n_obs <= calls },
++                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions']), predictions.schema.collectEntries { field, type -> [(field): type.simpleName] }, calls).match() }
+             )
+         }
+-
+     }
+ 
+-    test("Should run with batch column") {
++    test("homo sapiens - h5ad - three batches") {
+         when {
+             process {
+                 """
+                 input[0] = [
+                     [id: 'test'],
+-                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)
++                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/pbmc1k.h5ad', checkIfExists: true)
+                 ]
+-                input[1] = 'sample'
++                input[1] = 'batch'
+                 input[2] = 1
+                 """
+             }
+         }
+ 
+         then {
++            assert process.success
++            def predictions = path(process.out.predictions[0][1]).parquet
++            def calls = predictions.rowCount
++            def predictionRows = predictions.rows
++            def output = new File(process.out.h5ad[0][1].toString())
++            def fixture = anndata(new File(output.parentFile, 'pbmc1k.h5ad').toString())
++            def inputIds = fixture.obs.index.values.toList()
++            def inputBatches = fixture.obs.get('batch').data.toList()
++            def doubletIds = predictionRows.findAll { row -> row[1] }.collect { row -> row[0] }.toSet()
++            def classifiedBatches = inputIds.indices
++                .findAll { index -> inputIds[index] in doubletIds }
++                .collect { index -> inputBatches[index] }.toSet()
++            def obsIds = new io.jhdf.HdfFile(output).withCloseable { h5ad ->
++                def obs = h5ad.getByPath('/obs')
++                def index = obs.getChild(obs.getAttribute('_index').data.toString())
++                def values = index instanceof io.jhdf.api.Group ? index.getChild('values') : index
++                values.empty ? [] : values.data.toList()
++            }
+             assertAll(
+-                { assert process.success },
+-                { assert snapshot(
+-                    process.out.versions,
+-                    file(process.out.h5ad[0][1]).name,
+-                    file(process.out.predictions[0][1]).name
+-                ).match() }
++                { assert predictionRows.collect { row -> row[0] } == inputIds },
++                { assert classifiedBatches == inputBatches.toSet() },
++                { assert predictionRows.findAll { row -> !row[1] }.collect { row -> row[0] } == obsIds },
++                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions']), predictions.schema.collectEntries { field, type -> [(field): type.simpleName] }, calls).match() }
+             )
+         }
+-
+     }
+ 
+-    test("Should fail with invalid batch column") {
++    test("homo sapiens - h5ad - invalid batch column") {
+         when {
+             process {
+                 """
+@@ -85,7 +102,7 @@
+ 
+     }
+ 
+-    test("Should run with batch column - stub") {
++    test("homo sapiens - h5ad - stub") {
+ 
+         options "-stub"
+ 
+@@ -103,9 +120,9 @@
+         }
+ 
+         then {
++            assert process.success
+             assertAll(
+-                { assert process.success },
+-                { assert snapshot(process.out).match() }
++                { assert snapshot(sanitizeOutput(process.out)).match() }
+             )
+         }
+ 
+
+'modules/nf-core/scvitools/solo/tests/nextflow.gpu.config' was created
+'modules/nf-core/scvitools/solo/tests/main.gpu.nf.test' was created
+'modules/nf-core/scvitools/solo/tests/main.gpu.nf.test.snap' was created
+Changes in 'scvitools/solo/tests/main.nf.test.snap':
+--- modules/nf-core/scvitools/solo/tests/main.nf.test.snap
++++ modules/nf-core/scvitools/solo/tests/main.nf.test.snap
+@@ -1,54 +1,7 @@
+ {
+-    "Should run without batch column": {
+-        "content": [
+-            [
+-                "versions.yml:md5,bb88327d1a949a186e1a243a4ff14ce0"
+-            ],
+-            "test.h5ad",
+-            "test.pkl"
+-        ],
+-        "meta": {
+-            "nf-test": "0.9.2",
+-            "nextflow": "25.04.3"
+-        },
+-        "timestamp": "2025-08-03T22:24:09.611388977"
+-    },
+-    "Should run with batch column": {
+-        "content": [
+-            [
+-                "versions.yml:md5,bb88327d1a949a186e1a243a4ff14ce0"
+-            ],
+-            "test.h5ad",
+-            "test.pkl"
+-        ],
+-        "meta": {
+-            "nf-test": "0.9.2",
+-            "nextflow": "25.04.3"
+-        },
+-        "timestamp": "2025-08-03T22:24:40.875872995"
+-    },
+-    "Should run with batch column - stub": {
++    "homo sapiens - h5ad - stub": {
+         "content": [
+             {
+-                "0": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "1": [
+-                    [
+-                        {
+-                            "id": "test"
+-                        },
+-                        "test.pkl:md5,d41d8cd98f00b204e9800998ecf8427e"
+-                    ]
+-                ],
+-                "2": [
+-                    "versions.yml:md5,c51a5910d7d7235de015822b272544b0"
+-                ],
+                 "h5ad": [
+                     [
+                         {
+@@ -62,17 +15,87 @@
+                         {
+                             "id": "test"
+                         },
+-                        "test.pkl:md5,d41d8cd98f00b204e9800998ecf8427e"
++                        "test.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
+                     ]
+                 ],
+                 "versions": [
+-                    "versions.yml:md5,c51a5910d7d7235de015822b272544b0"
++                    "versions.yml:md5,bdb6ad5de1ac46190b9b26b32958cd9a"
+                 ]
+             }
+         ],
++        "timestamp": "2026-11-30T15:25:03.935829299",
+         "meta": {
+-            "nf-test": "0.9.2",
+-            "nextflow": "25.04.3"
+-        },
+-        "timestamp": "2025-08-03T17:44:44.007844551"
++            "nf-test": "0.9.4",
++            "nextflow": "26.04.0"
++        }
++    },
++    "homo sapiens - h5ad - three batches": {
++        "content": [
++            {
++                "h5ad": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test.h5ad"
++                    ]
++                ],
++                "predictions": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test.parquet"
++                    ]
++                ],
++                "versions": [
++                    "versions.yml:md5,619186141d51c79abcf5a44b75bef2ec"
++                ]
++            },
++            {
++                "__index__": "String",
++                "test": "Boolean"
++            },
++            1000
++        ],
++        "timestamp": "2026-11-30T15:24:08.056285062",
++        "meta": {
++            "nf-test": "0.9.4",
++            "nextflow": "26.04.0"
++        }
++    },
++    "homo sapiens - h5ad - unbatched": {
++        "content": [
++            {
++                "h5ad": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test.h5ad"
++                    ]
++                ],
++                "predictions": [
++                    [
++                        {
++                            "id": "test"
++                        },
++                        "test.parquet"
++                    ]
++                ],
++                "versions": [
++                    "versions.yml:md5,619186141d51c79abcf5a44b75bef2ec"
++                ]
++            },
++            {
++                "__index__": "String",
++                "test": "Boolean"
++            },
++            12940
++        ],
++        "timestamp": "2026-11-30T15:17:20.337859016",
++        "meta": {
++            "nf-test": "0.9.4",
++            "nextflow": "26.04.0"
++        }
+     }
+'modules/nf-core/scvitools/solo/.conda-lock/linux_amd64-bd-f0a8da58c996976a_1.txt' was created
+'modules/nf-core/scvitools/solo/.conda-lock/linux_arm64-bd-7d9dc066507a13b9_1.txt' was created
+'modules/nf-core/scvitools/solo/.conda-lock/linux_amd64-bd-f0c65d8a2e3eacb6_1.txt' was created
+************************************************************

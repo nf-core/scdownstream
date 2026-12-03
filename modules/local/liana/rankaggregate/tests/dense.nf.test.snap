@@ -1,0 +1,77 @@
+{
+    "Should aggregate interactions from dense consensus expression": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "dense_consensus",
+                            "obs_key": "group"
+                        },
+                        "dense_consensus_liana.h5ad"
+                    ]
+                ],
+                "multiqc_files": [
+                    [
+                        "dense_consensus_liana_circle_mqc.json",
+                        "dense_consensus_liana_dotplot_mqc.json",
+                        "dense_consensus_liana_tileplot_mqc.json"
+                    ]
+                ],
+                "plots": [
+                    [
+                        "dense_consensus_liana_circle.png",
+                        "dense_consensus_liana_dotplot.png",
+                        "dense_consensus_liana_tileplot.png"
+                    ]
+                ],
+                "uns": [
+                    "dense_consensus_liana.parquet"
+                ],
+                "versions": [
+                    "versions.yml:md5,5d6f06b2c686403e3d6b92ed9c9f10e4"
+                ]
+            },
+            {
+                "n_obs": 40,
+                "n_vars": 1877,
+                "obs": {
+                    "index": "cell_id",
+                    "columns": [
+                        "group"
+                    ]
+                },
+                "var": {
+                    "index": "gene_id",
+                    "columns": [
+                        "symbols"
+                    ]
+                },
+                "layers": [
+                    
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    "liana_res",
+                    "log1p"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:47:10.506454544",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    }
+}

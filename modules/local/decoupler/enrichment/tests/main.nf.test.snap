@@ -1,0 +1,126 @@
+{
+    "Should enrich DE results without stat column": {
+        "content": [
+            {
+                "multiqc_files": [
+                    "test_edgepython_network_enrichment_mqc.json"
+                ],
+                "plots": [
+                    "test_edgepython_network_enrichment.png"
+                ],
+                "results": [
+                    [
+                        {
+                            "de_method": "edgepython",
+                            "id": "test",
+                            "integration": "scvi"
+                        },
+                        "test_edgepython_enrichment.parquet:md5,325cff28127a26dc3f0747ff91d1c3b3"
+                    ]
+                ],
+                "uns": [
+                    "test_edgepython_decoupler_enrichment.pkl"
+                ],
+                "versions": [
+                    "versions.yml:md5,cc5e8466706d7184deebd21508cc8447"
+                ]
+            },
+            [
+                [
+                    {
+                        "id": "test",
+                        "integration": "scvi",
+                        "de_method": "edgepython"
+                    },
+                    "test_edgepython_enrichment.parquet"
+                ]
+            ],
+            [
+                "test_edgepython_decoupler_enrichment.pkl"
+            ],
+            [
+                "test_edgepython_network_enrichment.png"
+            ],
+            [
+                "test_edgepython_network_enrichment_mqc.json"
+            ]
+        ],
+        "timestamp": "2026-11-30T20:42:27.911047352",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should enrich PyDESeq2 results": {
+        "content": [
+            {
+                "multiqc_files": [
+                    "test_pydeseq2_network_enrichment_mqc.json"
+                ],
+                "plots": [
+                    "test_pydeseq2_network_enrichment.png"
+                ],
+                "results": [
+                    [
+                        {
+                            "de_method": "pydeseq2",
+                            "id": "test",
+                            "integration": "scvi"
+                        },
+                        "test_pydeseq2_enrichment.parquet:md5,aab470f2bf3a77fe3ceac74ed3c3620b"
+                    ]
+                ],
+                "uns": [
+                    "test_pydeseq2_decoupler_enrichment.pkl"
+                ],
+                "versions": [
+                    "versions.yml:md5,cc5e8466706d7184deebd21508cc8447"
+                ]
+            },
+            [
+                "test_pydeseq2_enrichment.parquet"
+            ],
+            [
+                "test_pydeseq2_decoupler_enrichment.pkl"
+            ]
+        ],
+        "timestamp": "2026-11-30T20:45:23.514615246",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should run without failures - stub": {
+        "content": [
+            {
+                "multiqc_files": [
+                    "test_edgepython_network_enrichment_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "plots": [
+                    "test_edgepython_network_enrichment.png:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "results": [
+                    [
+                        {
+                            "de_method": "edgepython",
+                            "id": "test",
+                            "integration": "scvi"
+                        },
+                        "test_edgepython_enrichment.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "uns": [
+                    "test_edgepython_decoupler_enrichment.pkl:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "versions": [
+                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:39:46.844158599",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    }
+}

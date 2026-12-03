@@ -1,0 +1,65 @@
+nextflow_pipeline {
+
+    name "Test Workflow main.nf - integrate per label"
+    script "main.nf"
+    tag "pipeline"
+    profile "test_sub"
+
+    test("Should integrate each label in sub mode") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+        }
+
+        then {
+            assert workflow.success
+            def adata = anndata("$outputDir/09_finalized/base.h5ad")
+            assert adata.n_obs > 0
+            assert adata.n_vars > 0
+            assert adata.layers.containsAll(['raw_counts', 'log1p'])
+            assert !adata.layers.any { it.startsWith('ambient_corrected_') }
+            assert adata.obs.get('sample').unique().toSet() == ['SRR28679756', 'SRR28679757', 'SRR28679758'].toSet()
+            assert adata.obs.get('ambient_correction_method').unique().toSet() == ['none'].toSet()
+            assert adata.obs.get('analysis_counts_source').unique().toSet() == ['raw_counts'].toSet()
+            def pcaKeys = adata.obsm.findAll { it.startsWith("X_pca-") && it.endsWith("_pca") }
+            def umapKeys = adata.obsm.findAll { it.startsWith("X_pca-") && it.endsWith("_umap") }
+            assert "sample" in adata.obs.colnames
+            assert pcaKeys.size() > 1
+            assert umapKeys.size() > 1
+            def subsetVarCols = adata.var.colnames.findAll { it.contains(':subset:') }
+            assert subsetVarCols.size() > 0
+            def subsets = ['SRR28679756', 'SRR28679757', 'SRR28679758']
+            subsets.each { subset ->
+                assert "highly_variable:subset:${subset}".toString() in subsetVarCols
+            }
+            def report = file("$outputDir/10_reports/qc-report.html").text
+            def identities = adata.obsm.findAll { it ==~ /X_.+_umap/ }.collect { it.substring(2, it.length() - 5) }.sort()
+            assert 'scvi-global' in identities
+            subsets.each { subset -> assert "pca-${subset}".toString() in identities }
+            def headings = (report =~ /<h2[^>]*>(.*?)<\/h2>/).collect { it[1].replaceAll(/<[^>]+>/, '').trim() }
+            assert headings.findAll { it in identities }.sort() == identities
+            def sections = report.split(/(?=<section[^>]*class="level2">)/)
+            def clusterColumns = identities.collect { "${it}-0.5_leiden".toString() }
+            assert adata.obs.colnames.toList().containsAll(clusterColumns)
+            identities.each { identity ->
+                def section = sections.find { it.contains(">${identity}</h2>") }
+                assert section != null
+                clusterColumns.each { column ->
+                    assert section.contains(column) == (column == "${identity}-0.5_leiden".toString())
+                }
+            }
+            assert report.contains("Each integration method run by the pipeline")
+            // stable_name: All files + folders in ${params.outdir}/ with a stable name
+            def stable_name = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}', '06_per_group/**', '11_multiqc/**'])
+            // stable_path: All files in ${params.outdir}/ with stable content
+            def stable_path = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+            assert snapshot(
+                removeNextflowVersion("$outputDir/pipeline_info/nf_core_scdownstream_software_mqc_versions.yml"),
+                stable_name,
+                stable_path
+            ).match()
+        }
+    }
+}

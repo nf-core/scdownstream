@@ -1,0 +1,123 @@
+nextflow_process {
+
+    name "Test Process ADATA_TORDS"
+    script "../main.nf"
+    process "ADATA_TORDS"
+
+    tag "modules"
+    tag "modules_local"
+    tag "modules_nfcore"
+    tag "adata"
+    tag "adata/tords"
+
+    test("Should export layered input with selected counts in X") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of([
+                    [id: 'layered'],
+                    file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true)
+                ])
+                input[1] = 'X'
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert path(process.out.rds[0][1]).exists()
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["rds"])).match() }
+            )
+        }
+    }
+
+    test("Should reject a missing counts source") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of([
+                    [id: 'missing'],
+                    file(params.pipelines_testdata_base_path + '/anndata-variations/with_layers.h5ad', checkIfExists: true)
+                ])
+                input[1] = 'missing_counts'
+                """
+            }
+        }
+
+        then {
+            assert process.failed
+            assert process.errorReport.contains("Requested counts source 'missing_counts' is missing")
+            assert process.errorReport.contains("Select X or an available layer")
+        }
+    }
+
+    test("Should run without failures") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of([
+                        [id: 'test'],
+                        file(params.pipelines_testdata_base_path + '/pbmc/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)
+                    ]
+                )
+                input[1] = 'X'
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert process.out.rds.size() == 1
+            def (meta, rds) = process.out.rds[0]
+            assert file(rds).length() > 0
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["rds"]), [meta, file(rds).name]).match() }
+            )
+        }
+
+    }
+
+    test("Should run without failures - stub") {
+
+        options '-stub'
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of([
+                        [id: 'test'],
+                        file(params.pipelines_testdata_base_path + '/pbmc/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)
+                    ]
+                )
+                input[1] = 'X'
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+
+    }
+
+}

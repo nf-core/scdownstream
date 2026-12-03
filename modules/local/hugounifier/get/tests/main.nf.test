@@ -1,0 +1,83 @@
+nextflow_process {
+
+    name "Test Process HUGOUNIFIER_GET"
+    script "../main.nf"
+    process "HUGOUNIFIER_GET"
+
+    tag "modules"
+    tag "modules_local"
+    tag "modules_nfcore"
+    tag "hugounifier"
+    tag "hugounifier/get"
+
+    test("Should run without failures") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of([
+                        [ id: 'test' ],
+                        ['sample1', 'sample2'],
+                        [
+                            file(params.pipelines_testdata_base_path + '/pbmc/SRR28679756_filtered_matrix.h5ad', checkIfExists: true),
+                            file(params.pipelines_testdata_base_path + '/pbmc/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)
+                        ]
+                    ]
+                )
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert process.out.changes[0][1].size() == 2
+            with(path(process.out.changes[0][1][0]).csv) {
+                assert columnNames == ["action", "symbol", "new", "reason"]
+            }
+            with(path(process.out.changes[0][1][1]).csv) {
+                assert columnNames == ["action", "symbol", "new", "reason"]
+            }
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+
+    }
+
+    test("Should run without failures - stub") {
+
+        options '-stub'
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of([
+                        [ id: 'test' ],
+                        ['sample1', 'sample2'],
+                        [
+                            file(params.pipelines_testdata_base_path + '/pbmc/SRR28679756_filtered_matrix.h5ad', checkIfExists: true),
+                            file(params.pipelines_testdata_base_path + '/pbmc/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)
+                        ]
+                    ]
+                )
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+
+    }
+
+}

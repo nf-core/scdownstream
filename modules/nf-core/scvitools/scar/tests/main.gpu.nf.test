@@ -1,0 +1,73 @@
+nextflow_process {
+    name 'Test Process SCVITOOLS_SCAR'
+    script '../main.nf'
+    process 'SCVITOOLS_SCAR'
+    config './nextflow.gpu.config'
+    tag 'gpu'
+
+    tag "modules"
+    tag "modules_nfcore"
+    tag "scvitools/scar"
+    tag "scvitools"
+
+    test("homo sapiens - h5ad - default layers") {
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ], // meta map
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_filtered_matrix.h5ad', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_raw_matrix.h5ad', checkIfExists: true)
+                ]
+                input[1] = []
+                input[2] = []
+                input[3] = 1
+                input[4] = 3
+                """
+            }
+        }
+        then {
+            assert process.success
+            def output = new File(process.out.h5ad[0][1].toString())
+            def metadata = new io.jhdf.HdfFile(output).withCloseable { h5ad ->
+                def matrix = h5ad.getChild('X')
+                def shape = matrix instanceof io.jhdf.api.Group ? matrix.getAttribute('shape').data : matrix.dimensions
+                [layers: h5ad.getChild('layers').children.keySet().toList().sort(), shape: shape.toList()]
+            }
+            assertAll(
+                { assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ['h5ad']),
+                    metadata.layers,
+                    metadata.shape[0],
+                    metadata.shape[1]
+                ).match() }
+            )
+        }
+    }
+
+    test("homo sapiens - h5ad - stub") {
+        options '-stub'
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ], // meta map
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_filtered_matrix.h5ad', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_raw_matrix.h5ad', checkIfExists: true)
+                ]
+                input[1] = []
+                input[2] = []
+                input[3] = 1
+                input[4] = 3
+                """
+            }
+        }
+        then {
+            assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+    }
+}

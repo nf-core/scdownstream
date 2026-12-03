@@ -1,0 +1,181 @@
+{
+    "Should decompose by-sample LIANA results": {
+        "content": [
+            {
+                "enrichment": [
+                    "test_cell2cell_pathway_enrichment.csv"
+                ],
+                "loadings": [
+                    [
+                        "test_cell2cell_loadings_contexts.csv",
+                        "test_cell2cell_loadings_ligand_receptor_pairs.csv",
+                        "test_cell2cell_loadings_receiver_cells.csv",
+                        "test_cell2cell_loadings_sender_cells.csv"
+                    ]
+                ],
+                "multiqc_files": [
+                    [
+                        "test_cell2cell_context_boxplots_mqc.json",
+                        "test_cell2cell_factor_1_mqc.json",
+                        "test_cell2cell_factor_2_mqc.json",
+                        "test_cell2cell_loadings_contexts_clustermap_mqc.json",
+                        "test_cell2cell_loadings_lr_clustermap_mqc.json",
+                        "test_cell2cell_pathway_enrichment_dotplot_mqc.json",
+                        "test_cell2cell_tensor_factors_mqc.json"
+                    ]
+                ],
+                "plots": [
+                    [
+                        {
+                            "id": "test",
+                            "obs_key": "leiden"
+                        },
+                        [
+                            "test_cell2cell_context_boxplots.png",
+                            "test_cell2cell_factor_1_loadings_product.png",
+                            "test_cell2cell_factor_2_loadings_product.png",
+                            "test_cell2cell_loadings_contexts_clustermap.png",
+                            "test_cell2cell_loadings_lr_clustermap.png",
+                            "test_cell2cell_pathway_enrichment_dotplot.png",
+                            "test_cell2cell_tensor_factors.png"
+                        ]
+                    ]
+                ],
+                "tensor": [
+                    "test_cell2cell_tensor.pkl"
+                ],
+                "versions": [
+                    "versions.yml:md5,b9400a94ad9b2b72b783135a7588af12"
+                ]
+            },
+            [
+                "test_cell2cell_context_boxplots.png",
+                "test_cell2cell_factor_1_loadings_product.png",
+                "test_cell2cell_factor_2_loadings_product.png",
+                "test_cell2cell_loadings_contexts_clustermap.png",
+                "test_cell2cell_loadings_lr_clustermap.png",
+                "test_cell2cell_pathway_enrichment_dotplot.png",
+                "test_cell2cell_tensor_factors.png"
+            ],
+            [
+                "test_cell2cell_loadings_contexts.csv",
+                "test_cell2cell_loadings_ligand_receptor_pairs.csv",
+                "test_cell2cell_loadings_receiver_cells.csv",
+                "test_cell2cell_loadings_sender_cells.csv"
+            ],
+            [
+                "test_cell2cell_context_boxplots_mqc.json",
+                "test_cell2cell_factor_1_mqc.json",
+                "test_cell2cell_factor_2_mqc.json",
+                "test_cell2cell_loadings_contexts_clustermap_mqc.json",
+                "test_cell2cell_loadings_lr_clustermap_mqc.json",
+                "test_cell2cell_pathway_enrichment_dotplot_mqc.json",
+                "test_cell2cell_tensor_factors_mqc.json"
+            ],
+            [
+                {
+                    "factor": "Factor 1",
+                    "pathway": "MAPK",
+                    "score": -1.103497,
+                    "pval": 0.274218,
+                    "size": 0.561905,
+                    "significant": false
+                },
+                {
+                    "factor": "Factor 1",
+                    "pathway": "NFkB",
+                    "score": 1.567288,
+                    "pval": 0.183460,
+                    "size": 0.736458,
+                    "significant": false
+                },
+                {
+                    "factor": "Factor 1",
+                    "pathway": "TNFa",
+                    "score": -1.667874,
+                    "pval": 0.183460,
+                    "size": 0.736458,
+                    "significant": false
+                },
+                {
+                    "factor": "Factor 2",
+                    "pathway": "MAPK",
+                    "score": -1.491703,
+                    "pval": 0.211525,
+                    "size": 0.674639,
+                    "significant": false
+                },
+                {
+                    "factor": "Factor 2",
+                    "pathway": "NFkB",
+                    "score": -0.061561,
+                    "pval": 0.951117,
+                    "size": 0.021766,
+                    "significant": false
+                },
+                {
+                    "factor": "Factor 2",
+                    "pathway": "TNFa",
+                    "score": -1.842250,
+                    "pval": 0.211144,
+                    "size": 0.675421,
+                    "significant": false
+                }
+            ]
+        ],
+        "timestamp": "2026-11-30T21:03:10.661040132",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.6"
+        }
+    },
+    "Should run without failures - stub": {
+        "content": [
+            {
+                "enrichment": [
+                    
+                ],
+                "loadings": [
+                    [
+                        "test_cell2cell_loadings_contexts.csv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "test_cell2cell_loadings_ligand_receptor_pairs.csv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "test_cell2cell_loadings_receiver_cells.csv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "test_cell2cell_loadings_sender_cells.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "multiqc_files": [
+                    [
+                        "test_cell2cell_factor_1_mqc.json:md5,8a80554c91d9fca8acb82f023de02f11",
+                        "test_cell2cell_loadings_contexts_clustermap_mqc.json:md5,8a80554c91d9fca8acb82f023de02f11",
+                        "test_cell2cell_loadings_lr_clustermap_mqc.json:md5,8a80554c91d9fca8acb82f023de02f11",
+                        "test_cell2cell_tensor_factors_mqc.json:md5,8a80554c91d9fca8acb82f023de02f11"
+                    ]
+                ],
+                "plots": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            "test_cell2cell_factor_1_loadings_product.png:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "test_cell2cell_loadings_contexts_clustermap.png:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "test_cell2cell_loadings_lr_clustermap.png:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "test_cell2cell_tensor_factors.png:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "tensor": [
+                    "test_cell2cell_tensor.pkl:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "versions": [
+                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:55:53.67582358",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.6"
+        }
+    }
+}

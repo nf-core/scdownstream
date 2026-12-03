@@ -1,0 +1,229 @@
+nextflow_process {
+
+    name "Test Process QUARTO_NOTEBOOK"
+    script "../main.nf"
+    process "QUARTO_NOTEBOOK"
+    config "./nextflow.config"
+
+    tag "modules"
+    tag "modules_nfcore"
+    tag "quarto"
+    tag "quarto/notebook"
+
+    test("generic - qmd - r") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'test notebook' ], // meta map
+                    file(params.modules_testdata_base_path + 'generic/notebooks/quarto/quarto_r.qmd', checkIfExists: true) // Notebook
+                ]
+                input[1] = [:] // Parameters
+                input[2] = [] // Input files
+                input[3] = [] // Extensions
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def output = path(process.out.html[0][1])
+            def greeting = output.readLines().find { line -> line.contains('Hello World') }?.trim()
+            assertAll(
+                { assert greeting },
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['html']), greeting).match() }
+            )
+        }
+
+    }
+
+    test("test notebook - [qmd:python]") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ], // meta map
+                    file(params.modules_testdata_base_path + 'generic/notebooks/quarto/quarto_python.qmd', checkIfExists: true) // Notebook
+                ]
+                input[1] = [:] // Parameters
+                input[2] = [] // Input files
+                input[3] = [] // Extensions
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(
+                    process.out.findAll { key, val -> key.startsWith('versions') },
+                    process.out.artifacts,
+                    process.out.params_yaml
+                ).match() },
+                { assert path(process.out.html[0][1]).readLines().any { it.contains('Hello World 1') } },
+            )
+        }
+
+    }
+
+    test("test notebook - parametrized - [qmd:r]") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ], // meta map
+                    file(params.modules_testdata_base_path + 'generic/notebooks/quarto/quarto_r.qmd', checkIfExists: true) // Notebook
+                ]
+                input[1] = [input_filename: "hello.txt", n_iter: 12] // Parameters
+                input[2] = file(params.modules_testdata_base_path + 'generic/txt/hello.txt', checkIfExists: true) // Input files
+                input[3] = [] // Extensions
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(
+                    process.out.findAll { key, val -> key.startsWith('versions') },
+                    process.out.artifacts,
+                    process.out.params_yaml
+                ).match() },
+                { assert path(process.out.html[0][1]).readLines().any { it.contains('Hello World 1') } },
+                { assert path(process.out.params_yaml[0][1]).readLines().any { it.contains('meta:') } },
+            )
+        }
+
+    }
+
+    test("test notebook - parametrized - [qmd:python]") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ], // meta map
+                    file(params.modules_testdata_base_path + 'generic/notebooks/quarto/quarto_python.qmd', checkIfExists: true) // Notebook
+                ]
+                input[1] = [input_filename: "hello.txt", n_iter: 12] // Parameters
+                input[2] = file(params.modules_testdata_base_path + 'generic/txt/hello.txt', checkIfExists: true) // Input files
+                input[3] = [] // Extensions
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(
+                    process.out.findAll { key, val -> key.startsWith('versions') },
+                    process.out.artifacts,
+                    process.out.params_yaml
+                ).match() },
+                { assert path(process.out.html[0][1]).readLines().any { it.contains('Hello World 1') } },
+                { assert path(process.out.params_yaml[0][1]).readLines().any { it.contains('meta:') } },
+            )
+        }
+
+    }
+
+    test("test notebook - parametrized - [rmd]") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ], // meta map
+                    file(params.modules_testdata_base_path + 'generic/notebooks/rmarkdown/rmarkdown_notebook.Rmd', checkIfExists: true) // notebook
+                ]
+                input[1] = [input_filename: "hello.txt", n_iter: 12] // Parameters
+                input[2] = file(params.modules_testdata_base_path + 'generic/txt/hello.txt', checkIfExists: true) // Input files
+                input[3] = [] // Extensions
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(
+                    process.out.findAll { key, val -> key.startsWith('versions') },
+                    process.out.artifacts,
+                    process.out.params_yaml
+                ).match() },
+                { assert path(process.out.html[0][1]).readLines().any { it.contains('Hello World 1') } },
+                { assert path(process.out.params_yaml[0][1]).readLines().any { it.contains('meta:') } },
+            )
+        }
+
+    }
+
+    test("test notebook - parametrized - [ipynb]") {
+
+        when {
+            params {
+                // The Jupyter Notebook test need to explicitly execute the code
+                // in the notebook instead of just rendering the notebook to
+                // HTML (which is the default), in order to correctly output
+                // `versions.csv`.
+                module_args = '--execute'
+            }
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ], // meta map
+                    file(params.modules_testdata_base_path + 'generic/notebooks/jupyter/ipython_notebook.ipynb', checkIfExists: true) // notebook
+                ]
+                input[1] = [input_filename: "hello.txt", n_iter: 12] // Parameters
+                input[2] = file(params.modules_testdata_base_path + 'generic/txt/hello.txt', checkIfExists: true) // Input files
+                input[3] = [] // Extensions
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(
+                    process.out.findAll { key, val -> key.startsWith('versions') },
+                    process.out.artifacts,
+                    process.out.params_yaml
+                ).match() },
+                { assert path(process.out.html[0][1]).readLines().any { it.contains('Hello World') } },
+                { assert path(process.out.params_yaml[0][1]).readLines().any { it.contains('meta:') } },
+            )
+        }
+
+    }
+
+    test("generic - qmd - r - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'test notebook' ], // meta map
+                    file(params.modules_testdata_base_path + 'generic/notebooks/quarto/quarto_r.qmd', checkIfExists: true) // Notebook
+                ]
+                input[1] = [:] // Parameters
+                input[2] = [] // Input files
+                input[3] = [] // Extensions
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+
+    }
+
+}
