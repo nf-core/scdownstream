@@ -133,6 +133,8 @@ The `merge` directory contains the merged H5AD files, which are used as input to
 
 `varm["gene_presence"]` records which genes each sample supplied to the merge after quality control and gene unification. Rows follow `var_names`, and columns use the sample IDs from the samplesheet. A gene can be present with zero counts in every cell. `var["intersection"]` marks the genes shared by all inputs and determines which genes enter integration.
 
+When the samplesheet sets `symbol_col` to a column other than `index`, `var["original_index"]` keeps each gene's row name from the input file, such as an Ensembl ID. The merge takes each gene's value from the first input that contains the gene and warns when inputs disagree.
+
 Atlas extension requires the presence table from the base atlas. scdownstream adds a column for each new sample and recomputes `var["intersection"]` across all samples. New sample IDs must differ from the IDs recorded in the base.
 
 The `integrate` directory contains the results of the integration step.
