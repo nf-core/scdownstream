@@ -39,8 +39,7 @@ input:
       description: uns key for rank_genes_groups results
   - apply_log1p:
       type: boolean
-      description: Apply log1p to X before differential expression; false when the caller supplies log-transformed
-        expression
+      description: Apply log1p to X before differential expression; false when the caller supplies log-transformed expression
 
 output:
   h5ad:
@@ -111,24 +110,24 @@ maintainers:
 containers:
   docker:
     linux/arm64:
-      name: community.wave.seqera.io/library/anndata_pandas_pyarrow_python_pruned:66d7cc0d4db50e0c
-      build_id: bd-66d7cc0d4db50e0c_2
-      scan_id: sc-1f05acfedd750e33_1
+      name: community.wave.seqera.io/library/anndata_pandas_pyarrow_python_pruned:e6acaa0f2a922b8e
+      build_id: bd-e6acaa0f2a922b8e_1
+      scan_id: sc-4569be8a0f8375af_1
     linux/amd64:
-      name: community.wave.seqera.io/library/anndata_pandas_pyarrow_python_pruned:c38efc9f3be39e99
-      build_id: bd-c38efc9f3be39e99_2
-      scan_id: sc-d7d1fbd6738a775a_1
+      name: community.wave.seqera.io/library/anndata_pandas_pyarrow_python_pruned:27f2538eda2243e0
+      build_id: bd-27f2538eda2243e0_1
+      scan_id: sc-82d2f53a40b313d5_1
   singularity:
     linux/arm64:
-      name: oras://community.wave.seqera.io/library/anndata_pandas_pyarrow_python_pruned:060e1bce4a40de68
-      build_id: bd-060e1bce4a40de68_2
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2c/2c9cf8744e8efce7fd9de7a37603e7e5ab0eb4b55f0114ec3482e222f8e438fb/data
+      name: oras://community.wave.seqera.io/library/anndata_pandas_pyarrow_python_pruned:9667a479b0c9ee43
+      build_id: bd-9667a479b0c9ee43_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a2/a2ec58285a02d05d2ff1f82ca6c70637bde7a910f43ab56f8e2150c9764798d4/data
     linux/amd64:
-      name: oras://community.wave.seqera.io/library/anndata_pandas_pyarrow_python_pruned:58a858f6927a21bd
-      build_id: bd-58a858f6927a21bd_2
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/95/95c75e8f622e621c4de571eb70f474eb4ea1e409723e2cc4488e308d2f32fb36/data
+      name: oras://community.wave.seqera.io/library/anndata_pandas_pyarrow_python_pruned:9254834952331a65
+      build_id: bd-9254834952331a65_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/75/755a6111f6add8c6fcd8e7f643fd5ec2d22d53a7fba54a70eead2b49630136f2/data
   conda:
     linux/amd64:
-      lock_file: modules/local/scanpy/rankgenesgroups/.conda-lock/linux_amd64-bd-c38efc9f3be39e99_2.txt
+      lock_file: modules/local/scanpy/rankgenesgroups/.conda-lock/linux_amd64-bd-27f2538eda2243e0_1.txt
     linux/arm64:
-      lock_file: modules/local/scanpy/rankgenesgroups/.conda-lock/linux_arm64-bd-66d7cc0d4db50e0c_2.txt
+      lock_file: modules/local/scanpy/rankgenesgroups/.conda-lock/linux_arm64-bd-e6acaa0f2a922b8e_1.txt

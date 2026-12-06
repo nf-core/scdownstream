@@ -9,6 +9,7 @@ Initial release of nf-core/scdownstream, created with the [nf-core](https://nf-c
 
 ### `Changed`
 
+- Update AnnData, anndata2ri, pandas and symphonypy in local module environments and regenerate the AMD64 and ARM64 containers and Conda lock files, by @nictru and Codex.
 - Set the bundled EXPIMAP pathway file as the `expimap_gmt` config default and document its source, by @nictru and Codex [[#430](https://github.com/nf-core/scdownstream/pull/430)].
 - Use patched upstream Scanpy filter, Scanpy PCA and SoupX modules and align local module metadata, Conda specifications and nf-test assertions with nf-core conventions, by @nictru and Codex.
 - Add compact test profiles for de novo integration, QC only, atlas extension, reference mapping and per-label reintegration, by @nictru and Codex.

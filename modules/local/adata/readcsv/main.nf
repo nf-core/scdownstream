@@ -4,8 +4,8 @@ process ADATA_READCSV {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/37/378d6d9781b5231390b501a6c1c89576dd3ca8c19f6634a0325793c05ded8901/data'
-        : 'community.wave.seqera.io/library/anndata_python_pyyaml:f7811e63d92e9821'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a9/a9c168cc29769ee94fcb175c7f7d97e6a27a4620132c31d8399754dc09659ccf/data'
+        : 'community.wave.seqera.io/library/anndata_pandas_python_pyyaml:69abd62231c9aa87'}"
 
     input:
     tuple val(meta), path(csv)

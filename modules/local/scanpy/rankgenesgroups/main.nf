@@ -4,8 +4,8 @@ process SCANPY_RANKGENESGROUPS {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/95/95c75e8f622e621c4de571eb70f474eb4ea1e409723e2cc4488e308d2f32fb36/data'
-        : 'community.wave.seqera.io/library/anndata_pandas_pyarrow_python_pruned:c38efc9f3be39e99'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/75/755a6111f6add8c6fcd8e7f643fd5ec2d22d53a7fba54a70eead2b49630136f2/data'
+        : 'community.wave.seqera.io/library/anndata_pandas_pyarrow_python_pruned:27f2538eda2243e0'}"
 
     input:
     tuple val(meta), path(h5ad, stageAs: 'input/*')

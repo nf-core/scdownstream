@@ -32,8 +32,7 @@ input:
         ontologies: []
     - methods:
         type: list
-        description: Sorted unique method identifiers aligned with predictions (doubletdetection, scdblfinder,
-          scrublet, solo)
+        description: Sorted unique method identifiers aligned with predictions (doubletdetection, scdblfinder, scrublet, solo)
     - predictions:
         type: file
         description: Parquet doublet prediction tables with cell identifiers in __index__
@@ -101,24 +100,24 @@ maintainers:
 containers:
   docker:
     linux/arm64:
-      name: community.wave.seqera.io/library/doublet_removal:b3d198d646abacdd
-      build_id: bd-b3d198d646abacdd_1
-      scan_id: sc-57baaf978853ae9d_1
+      name: community.wave.seqera.io/library/pyarrow_python_anndata_matplotlib-base_pruned:fa6ec919a872fd59
+      build_id: bd-fa6ec919a872fd59_1
+      scan_id: sc-1f7391f09fd2c48e_1
     linux/amd64:
-      name: community.wave.seqera.io/library/doublet_removal:d3212f3a1d58d039
-      build_id: bd-d3212f3a1d58d039_1
-      scan_id: sc-f99137c5550cd41f_1
+      name: community.wave.seqera.io/library/pyarrow_python_anndata_matplotlib-base_pruned:dba4a0276e6cdad1
+      build_id: bd-dba4a0276e6cdad1_1
+      scan_id: sc-357cb02df753b122_1
   singularity:
     linux/arm64:
-      name: oras://community.wave.seqera.io/library/doublet_removal:0b95860b7f43ff1f
-      build_id: bd-0b95860b7f43ff1f_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/ed/edd59c3b9afafc184dbbcc8c0f1744de096e493c5078c962d502525289bdb244/data
+      name: oras://community.wave.seqera.io/library/pyarrow_python_anndata_matplotlib-base_pruned:0b84064f2a629cb3
+      build_id: bd-0b84064f2a629cb3_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/41/417d81d1750685c9ac0db488bdf5677a7b3ee93a375ecabc0981eee6acbe08e9/data
     linux/amd64:
-      name: oras://community.wave.seqera.io/library/doublet_removal:c6ef3c0aa00441b0
-      build_id: bd-c6ef3c0aa00441b0_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/92/92979dc390984c7c638eadfba310ea85a821e56bb39fffb7833c872688eb1532/data
+      name: oras://community.wave.seqera.io/library/pyarrow_python_anndata_matplotlib-base_pruned:c520f4afaf414b38
+      build_id: bd-c520f4afaf414b38_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/33/337c9ec78c7116e57a778c95438fbc4a1409645b7bb0320ed4004cba6912b611/data
   conda:
     linux/amd64:
-      lock_file: modules/local/custom/doubletremoval/.conda-lock/linux_amd64-bd-d3212f3a1d58d039_1.txt
+      lock_file: modules/local/custom/doubletremoval/.conda-lock/linux_amd64-bd-dba4a0276e6cdad1_1.txt
     linux/arm64:
-      lock_file: modules/local/custom/doubletremoval/.conda-lock/linux_arm64-bd-b3d198d646abacdd_1.txt
+      lock_file: modules/local/custom/doubletremoval/.conda-lock/linux_arm64-bd-fa6ec919a872fd59_1.txt

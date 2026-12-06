@@ -1,6 +1,5 @@
 name: "adata_geneannotation"
-description: Annotate the genes of an AnnData object with biotype, chromosome and a broad biotype group, from a
-  GTF-derived table or from mygene
+description: Annotate the genes of an AnnData object with biotype, chromosome and a broad biotype group, from a GTF-derived table or from mygene
 keywords:
   - gene-annotation
   - biotype
@@ -96,25 +95,25 @@ maintainers:
   - "@kroy3"
 containers:
   docker:
-    linux/arm64:
-      name: community.wave.seqera.io/library/mygene_anndata_python_pyarrow_pyyaml:b6ebd593e7ed275c
-      build_id: bd-b6ebd593e7ed275c_1
-      scan_id: sc-cc667d64d3aaa3e4_1
     linux/amd64:
-      name: community.wave.seqera.io/library/mygene_anndata_python_pyarrow_pyyaml:00f473d9060bc114
-      build_id: bd-00f473d9060bc114_1
-      scan_id: sc-4e369e08d6d834d2_1
+      name: community.wave.seqera.io/library/mygene_anndata_pandas_python_pruned:d0e87fe886b90783
+      build_id: bd-d0e87fe886b90783_1
+      scan_id: sc-8153a857973a3f0f_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/mygene_anndata_pandas_python_pruned:7f97971f5c98fbc4
+      build_id: bd-7f97971f5c98fbc4_1
+      scan_id: sc-98e32e032bddbf07_1
   singularity:
     linux/arm64:
-      name: oras://community.wave.seqera.io/library/mygene_anndata_python_pyarrow_pyyaml:c7c7dd4e40ad2380
-      build_id: ""
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c3/c3e70b22d7099599a89e8ce6f837ebdf985e05844a25914b6e79d8a03fa54b3d/data
+      name: oras://community.wave.seqera.io/library/mygene_anndata_pandas_python_pruned:14b50e5a39f56802
+      build_id: bd-14b50e5a39f56802_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f2/f273b5f4581498870ffb8ef12acb484094f63268bbbb382a3b39cfd91b6dddaa/data
     linux/amd64:
-      name: oras://community.wave.seqera.io/library/mygene_anndata_python_pyarrow_pyyaml:1369aba0341c0bd9
-      build_id: bd-1369aba0341c0bd9_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/da/dadc22a2e2add94e0cbcb29e01199de9f71594c4eaa1f6286e693a64139900d7/data
+      name: oras://community.wave.seqera.io/library/mygene_anndata_pandas_python_pruned:17d745e8f91d3288
+      build_id: bd-17d745e8f91d3288_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/bd/bd368235e871e3dc9734b1966c5cd7a08c8adb888e4251649e61351738b0efd3/data
   conda:
     linux/amd64:
-      lock_file: modules/local/adata/geneannotation/.conda-lock/linux_amd64-bd-00f473d9060bc114_1.txt
+      lock_file: modules/local/adata/geneannotation/.conda-lock/linux_amd64-bd-d0e87fe886b90783_1.txt
     linux/arm64:
-      lock_file: modules/local/adata/geneannotation/.conda-lock/linux_arm64-bd-b6ebd593e7ed275c_1.txt
+      lock_file: modules/local/adata/geneannotation/.conda-lock/linux_arm64-bd-7f97971f5c98fbc4_1.txt

@@ -4,8 +4,8 @@ process ADATA_UPSETGENES {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/92/92979dc390984c7c638eadfba310ea85a821e56bb39fffb7833c872688eb1532/data'
-        : 'community.wave.seqera.io/library/doublet_removal:d3212f3a1d58d039'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/33/337c9ec78c7116e57a778c95438fbc4a1409645b7bb0320ed4004cba6912b611/data'
+        : 'community.wave.seqera.io/library/pyarrow_python_anndata_matplotlib-base_pruned:dba4a0276e6cdad1'}"
 
     input:
     tuple val(meta), val(names), path(h5ads, stageAs: 'datasets/dataset_?.h5ad')

@@ -4,8 +4,8 @@ process ADATA_GENEANNOTATION {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/da/dadc22a2e2add94e0cbcb29e01199de9f71594c4eaa1f6286e693a64139900d7/data'
-        : 'community.wave.seqera.io/library/mygene_anndata_python_pyarrow_pyyaml:00f473d9060bc114'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/bd/bd368235e871e3dc9734b1966c5cd7a08c8adb888e4251649e61351738b0efd3/data'
+        : 'community.wave.seqera.io/library/mygene_anndata_pandas_python_pruned:d0e87fe886b90783'}"
 
     input:
     tuple val(meta), path(h5ad)

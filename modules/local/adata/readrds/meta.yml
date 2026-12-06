@@ -68,25 +68,25 @@ maintainers:
   - "@nictru"
 containers:
   docker:
-    linux/amd64:
-      name: community.wave.seqera.io/library/adata_readrds:8d03080e34555350
-      build_id: bd-8d03080e34555350_1
-      scan_id: sc-5eda3061ef71faf7_1
     linux/arm64:
-      name: community.wave.seqera.io/library/adata_readrds:054725bd8a33176c
-      build_id: bd-054725bd8a33176c_1
-      scan_id: sc-1821def07f8be40e_1
+      name: community.wave.seqera.io/library/anndata2ri_bioconductor-singlecellexperiment_anndata_pandas_pruned:2c50e52d9046288e
+      build_id: bd-2c50e52d9046288e_1
+      scan_id: sc-7ccf980fa4398d3f_1
+    linux/amd64:
+      name: community.wave.seqera.io/library/anndata2ri_bioconductor-singlecellexperiment_anndata_pandas_pruned:90ac2462d5335d38
+      build_id: bd-90ac2462d5335d38_1
+      scan_id: sc-567085f1a36a823c_1
   singularity:
-    linux/arm64:
-      name: oras://community.wave.seqera.io/library/adata_readrds:fbb78dd5e0ea4a12
-      build_id: bd-fbb78dd5e0ea4a12_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2e/2ea4e53b41de0e84513616e1165c53868134c9b5060776a93b588f9e3db6dbe3/data
     linux/amd64:
-      name: oras://community.wave.seqera.io/library/adata_readrds:582aa499f71a6a98
-      build_id: bd-582aa499f71a6a98_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/00/0028dfe76a9d80efa2825f674c2974a41f19cdab7308c6c7660b169646585d55/data
+      name: oras://community.wave.seqera.io/library/anndata2ri_bioconductor-singlecellexperiment_anndata_pandas_pruned:f041b57702ce10dc
+      build_id: bd-f041b57702ce10dc_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/e7/e7815650a60be201ef26390939d8a2228bdb6be01df3483611b07ab8815d0fe0/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/anndata2ri_bioconductor-singlecellexperiment_anndata_pandas_pruned:1e7c646106b9e8cc
+      build_id: bd-1e7c646106b9e8cc_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/97/9708cc3bbf8bddc4aae188ba2951b81f7402a71abd0a1be06ca78a8b46350742/data
   conda:
     linux/amd64:
-      lock_file: modules/local/adata/readrds/.conda-lock/linux_amd64-bd-8d03080e34555350_1.txt
+      lock_file: modules/local/adata/readrds/.conda-lock/linux_amd64-bd-90ac2462d5335d38_1.txt
     linux/arm64:
-      lock_file: modules/local/adata/readrds/.conda-lock/linux_arm64-bd-054725bd8a33176c_1.txt
+      lock_file: modules/local/adata/readrds/.conda-lock/linux_arm64-bd-2c50e52d9046288e_1.txt

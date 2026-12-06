@@ -4,8 +4,8 @@ process ADATA_PREPCELLXGENE {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/8e/8e2e626f2e43e75b0f218a91d16c13ac7efd15c6e0618dbc8ce06cd84218ca99/data'
-        : 'community.wave.seqera.io/library/python-igraph_python_pyyaml_scanpy:1ea7adbfe9ea8cad'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a5/a59d9ef4acde94a0a47bad4d0b4ac20f93bf33286f44bf3fa8d6ae8e77dac5e5/data'
+        : 'community.wave.seqera.io/library/python-igraph_python_pyyaml_scanpy_pruned:84bae2fa778d6e29'}"
 
     input:
     tuple val(meta), path(h5ad)

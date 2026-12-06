@@ -64,24 +64,24 @@ maintainers:
 containers:
   docker:
     linux/amd64:
-      name: community.wave.seqera.io/library/anndata_python_pyyaml:f7811e63d92e9821
-      build_id: bd-f7811e63d92e9821_1
-      scan_id: sc-58c148f5e99983f2_1
+      name: community.wave.seqera.io/library/anndata_python_pyyaml_numpy:35dfef83d7f349fe
+      build_id: bd-35dfef83d7f349fe_1
+      scan_id: sc-5bb5e7c8417fded9_1
     linux/arm64:
-      name: community.wave.seqera.io/library/anndata_python_pyyaml:e99ad8067a9bb519
-      build_id: bd-e99ad8067a9bb519_1
-      scan_id: sc-9e105295f299d6c5_1
+      name: community.wave.seqera.io/library/anndata_python_pyyaml_numpy:c2cea0ed3c89874e
+      build_id: bd-c2cea0ed3c89874e_1
+      scan_id: sc-bf86e079810a6798_1
   singularity:
     linux/arm64:
-      name: oras://community.wave.seqera.io/library/anndata_python_pyyaml:1b3b19f6a2cbeeaf
-      build_id: bd-1b3b19f6a2cbeeaf_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/63/63cf3d298f9a63dc7886b269db6abfbc3745f43eee578a669f0410b1974f5369/data
+      name: oras://community.wave.seqera.io/library/anndata_python_pyyaml_numpy:726f72bb4e8c5b7d
+      build_id: bd-726f72bb4e8c5b7d_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/89/89f5116d5997aae76ea6af5ce2f1e02ea670728cb092e2f1e05363814e7dc145/data
     linux/amd64:
-      name: oras://community.wave.seqera.io/library/anndata_python_pyyaml:a86700fb76469b6e
-      build_id: bd-a86700fb76469b6e_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/37/378d6d9781b5231390b501a6c1c89576dd3ca8c19f6634a0325793c05ded8901/data
+      name: oras://community.wave.seqera.io/library/anndata_python_pyyaml_numpy:e2901dfa9da6aef2
+      build_id: bd-e2901dfa9da6aef2_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/dc/dc412a058b667f98e956eb3e452afe025f4c390ccbe6b47254083011ed7791cd/data
   conda:
     linux/amd64:
-      lock_file: modules/local/adata/subsetvar/.conda-lock/linux_amd64-bd-f7811e63d92e9821_1.txt
+      lock_file: modules/local/adata/subsetvar/.conda-lock/linux_amd64-bd-35dfef83d7f349fe_1.txt
     linux/arm64:
-      lock_file: modules/local/adata/subsetvar/.conda-lock/linux_arm64-bd-e99ad8067a9bb519_1.txt
+      lock_file: modules/local/adata/subsetvar/.conda-lock/linux_arm64-bd-c2cea0ed3c89874e_1.txt

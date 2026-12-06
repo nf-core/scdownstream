@@ -18,8 +18,7 @@ tools:
 input:
   - - meta:
         type: map
-        description: Groovy Map containing sample information, including `obs_key` with the obs column that defines
-          the groups
+        description: Groovy Map containing sample information, including `obs_key` with the obs column that defines the groups
     - h5ad:
         type: file
         description: AnnData object in h5ad format with counts in X
@@ -84,25 +83,25 @@ maintainers:
   - "@kroy3"
 containers:
   docker:
-    linux/arm64:
-      name: community.wave.seqera.io/library/arboreto_anndata_pyarrow_python_pruned:510ee2bdf9050798
-      build_id: bd-510ee2bdf9050798_1
-      scan_id: sc-b85a0638a7abf9db_1
     linux/amd64:
-      name: community.wave.seqera.io/library/arboreto_anndata_pyarrow_python_pruned:b1b1c656e2792807
-      build_id: bd-b1b1c656e2792807_1
-      scan_id: sc-e5e160e560c2931f_1
+      name: community.wave.seqera.io/library/arboreto_anndata_pandas_pyarrow_pruned:207375221cd3ed78
+      build_id: bd-207375221cd3ed78_1
+      scan_id: sc-ae029c34a6e7030e_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/arboreto_anndata_pandas_pyarrow_pruned:269ca3e90805ae9f
+      build_id: bd-269ca3e90805ae9f_1
+      scan_id: sc-5d020db67eb18e0d_1
   singularity:
     linux/arm64:
-      name: oras://community.wave.seqera.io/library/arboreto_anndata_pyarrow_python_pruned:76763490d3e50e3c
-      build_id: bd-76763490d3e50e3c_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/56/564bd4a67dcccbcdfcb0fb332aefc73d8dc27a6bdb62a3ba63274e986628b3ed/data
+      name: oras://community.wave.seqera.io/library/arboreto_anndata_pandas_pyarrow_pruned:a3c50413b2f2f420
+      build_id: bd-a3c50413b2f2f420_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/05/0561533ba8b356dc547e9ed610906a55d5a5e38d9c259c1a5ac74126d82cd5a6/data
     linux/amd64:
-      name: oras://community.wave.seqera.io/library/arboreto_anndata_pyarrow_python_pruned:e2de6f10ad0cecd3
-      build_id: bd-e2de6f10ad0cecd3_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/1e/1e04242b1d2b87f2232fa0e7edd211a2c466fac1f6fc4cdcae47d613e7ea35d4/data
+      name: oras://community.wave.seqera.io/library/arboreto_anndata_pandas_pyarrow_pruned:23e61f3aae69cf92
+      build_id: bd-23e61f3aae69cf92_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/ef/ef4bd02819dd27e0891deeb21d75b9b570897e5bf7670fc9bdc2f7333b50e496/data
   conda:
     linux/amd64:
-      lock_file: modules/local/arboreto/grnboost2/.conda-lock/linux_amd64-bd-b1b1c656e2792807_1.txt
+      lock_file: modules/local/arboreto/grnboost2/.conda-lock/linux_amd64-bd-207375221cd3ed78_1.txt
     linux/arm64:
-      lock_file: modules/local/arboreto/grnboost2/.conda-lock/linux_arm64-bd-510ee2bdf9050798_1.txt
+      lock_file: modules/local/arboreto/grnboost2/.conda-lock/linux_arm64-bd-269ca3e90805ae9f_1.txt

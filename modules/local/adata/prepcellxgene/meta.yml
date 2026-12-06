@@ -65,24 +65,24 @@ maintainers:
 containers:
   docker:
     linux/amd64:
-      name: community.wave.seqera.io/library/python-igraph_python_pyyaml_scanpy:1ea7adbfe9ea8cad
-      build_id: bd-1ea7adbfe9ea8cad_1
-      scan_id: sc-d7bb1446e828dfb6_1
+      name: community.wave.seqera.io/library/python-igraph_python_pyyaml_scanpy_pruned:84bae2fa778d6e29
+      build_id: bd-84bae2fa778d6e29_1
+      scan_id: sc-17805ee2f2668707_1
     linux/arm64:
-      name: community.wave.seqera.io/library/python-igraph_python_pyyaml_scanpy:d617ddd4281a9506
-      build_id: bd-d617ddd4281a9506_1
-      scan_id: sc-4f85a1bc5a91ad19_1
+      name: community.wave.seqera.io/library/python-igraph_python_pyyaml_scanpy_pruned:bad46d9968e37231
+      build_id: bd-bad46d9968e37231_1
+      scan_id: sc-45fb891451b5d140_1
   singularity:
-    linux/amd64:
-      name: oras://community.wave.seqera.io/library/python-igraph_python_pyyaml_scanpy:3ba90f90ba814125
-      build_id: bd-3ba90f90ba814125_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/8e/8e2e626f2e43e75b0f218a91d16c13ac7efd15c6e0618dbc8ce06cd84218ca99/data
     linux/arm64:
-      name: oras://community.wave.seqera.io/library/python-igraph_python_pyyaml_scanpy:4f27eb642f71a1e0
-      build_id: bd-4f27eb642f71a1e0_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/5a/5a01d847cbde9acc7fac037c87664ef9b17e3d78323ffc75d1ccf8b0ab71f4c4/data
+      name: oras://community.wave.seqera.io/library/python-igraph_python_pyyaml_scanpy_pruned:bfc1141d1d9d00b8
+      build_id: bd-bfc1141d1d9d00b8_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f5/f52d2690a342ed294c29320809e457ceafb9340bf05baaf11830a11c5614765b/data
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/python-igraph_python_pyyaml_scanpy_pruned:1dbfde08fcf8b1a8
+      build_id: bd-1dbfde08fcf8b1a8_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a5/a59d9ef4acde94a0a47bad4d0b4ac20f93bf33286f44bf3fa8d6ae8e77dac5e5/data
   conda:
     linux/amd64:
-      lock_file: modules/local/adata/prepcellxgene/.conda-lock/linux_amd64-bd-1ea7adbfe9ea8cad_1.txt
+      lock_file: modules/local/adata/prepcellxgene/.conda-lock/linux_amd64-bd-84bae2fa778d6e29_1.txt
     linux/arm64:
-      lock_file: modules/local/adata/prepcellxgene/.conda-lock/linux_arm64-bd-d617ddd4281a9506_1.txt
+      lock_file: modules/local/adata/prepcellxgene/.conda-lock/linux_arm64-bd-bad46d9968e37231_1.txt

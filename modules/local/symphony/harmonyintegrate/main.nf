@@ -4,8 +4,8 @@ process SYMPHONY_HARMONYINTEGRATE {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/25/255c9f7d816a54dbcb34dfa7cb2b3c16d7dcb391cb1d62a11557314f809f6f53/data'
-        : 'community.wave.seqera.io/library/pyarrow_python_pyyaml_scanpy_pruned:72d2e71f5f34cb15'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/45/4514285db6a5f54d3349c911955d3bae95c740331095e19897292fd4bf1fc597/data'
+        : 'community.wave.seqera.io/library/pandas_pyarrow_python_pyyaml_pruned:91a1cb9074a58f2b'}"
 
     input:
     tuple val(meta), path(h5ad, stageAs: 'input/query.h5ad')

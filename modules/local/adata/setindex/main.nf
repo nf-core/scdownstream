@@ -4,8 +4,8 @@ process ADATA_SETINDEX {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/37/378d6d9781b5231390b501a6c1c89576dd3ca8c19f6634a0325793c05ded8901/data'
-        : 'community.wave.seqera.io/library/anndata_python_pyyaml:f7811e63d92e9821'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/17/17bc9b050393480f62c77a637d1358402474547f2af05879f3849ef7afb52d22/data'
+        : 'community.wave.seqera.io/library/anndata_python_pyyaml:e42f27ae8d9e5a1a'}"
 
     input:
     tuple val(meta), path(h5ad, stageAs: 'input/*')

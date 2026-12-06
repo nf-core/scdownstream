@@ -84,25 +84,25 @@ maintainers:
   - "@nictru"
 containers:
   docker:
-    linux/arm64:
-      name: community.wave.seqera.io/library/pyarrow_python_pyyaml_scanpy_pruned:111c676f536c5274
-      build_id: bd-111c676f536c5274_1
-      scan_id: sc-80c5264d91c257ba_1
     linux/amd64:
-      name: community.wave.seqera.io/library/pyarrow_python_pyyaml_scanpy_pruned:72d2e71f5f34cb15
-      build_id: bd-72d2e71f5f34cb15_1
-      scan_id: sc-788abd99c425dc5e_1
+      name: community.wave.seqera.io/library/pandas_pyarrow_python_pyyaml_pruned:91a1cb9074a58f2b
+      build_id: bd-91a1cb9074a58f2b_1
+      scan_id: sc-6b7065a333f1d1c4_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/pandas_pyarrow_python_pyyaml_pruned:d3c10f6dedb35f92
+      build_id: bd-d3c10f6dedb35f92_1
+      scan_id: sc-77844e7f978a4839_1
   singularity:
-    linux/arm64:
-      name: oras://community.wave.seqera.io/library/pyarrow_python_pyyaml_scanpy_pruned:d94c3a3da0c3a702
-      build_id: bd-d94c3a3da0c3a702_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/0f/0fb7c3dc807b8e55674a2fb5eadb1a18333cd0479715b9f328a3b7c73f80ad7d/data
     linux/amd64:
-      name: oras://community.wave.seqera.io/library/pyarrow_python_pyyaml_scanpy_pruned:b37d2dfbc528f486
-      build_id: bd-b37d2dfbc528f486_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/25/255c9f7d816a54dbcb34dfa7cb2b3c16d7dcb391cb1d62a11557314f809f6f53/data
+      name: oras://community.wave.seqera.io/library/pandas_pyarrow_python_pyyaml_pruned:4b602c090a29ff52
+      build_id: bd-4b602c090a29ff52_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/45/4514285db6a5f54d3349c911955d3bae95c740331095e19897292fd4bf1fc597/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/pandas_pyarrow_python_pyyaml_pruned:f42e7bf8b30c5b68
+      build_id: bd-f42e7bf8b30c5b68_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/65/658321c1e982932aca8d4eac1822efd9177c7d086b8f5a849bf12dbe89f8f9d2/data
   conda:
     linux/amd64:
-      lock_file: modules/local/symphony/mapembedding/.conda-lock/linux_amd64-bd-72d2e71f5f34cb15_1.txt
+      lock_file: modules/local/symphony/mapembedding/.conda-lock/linux_amd64-bd-91a1cb9074a58f2b_1.txt
     linux/arm64:
-      lock_file: modules/local/symphony/mapembedding/.conda-lock/linux_arm64-bd-111c676f536c5274_1.txt
+      lock_file: modules/local/symphony/mapembedding/.conda-lock/linux_arm64-bd-d3c10f6dedb35f92_1.txt

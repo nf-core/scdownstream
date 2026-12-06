@@ -4,8 +4,8 @@ process ARBORETO_GRNBOOST2 {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/1e/1e04242b1d2b87f2232fa0e7edd211a2c466fac1f6fc4cdcae47d613e7ea35d4/data'
-        : 'community.wave.seqera.io/library/arboreto_anndata_pyarrow_python_pruned:b1b1c656e2792807'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/ef/ef4bd02819dd27e0891deeb21d75b9b570897e5bf7670fc9bdc2f7333b50e496/data'
+        : 'community.wave.seqera.io/library/arboreto_anndata_pandas_pyarrow_pruned:207375221cd3ed78'}"
 
     input:
     tuple val(meta), path(h5ad)
