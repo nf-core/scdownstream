@@ -7,8 +7,8 @@ process SCDBLFINDER {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/70/709d3cc1733b4f3ddb44a51d7e52dafba6837b495886864bebc53690d95b5f6e/data'
-        : 'community.wave.seqera.io/library/scdblfinder:03c14e340018af5c'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/6f/6ff7fb97afe4c472d2c06453662fa48c8581c4322486a0f7acc5344772a4db76/data'
+        : 'community.wave.seqera.io/library/bioconductor-anndatar_bioconductor-biocparallel_bioconductor-rhdf5_bioconductor-scdblfinder_pruned:4b99fdb5128561ef'}"
 
     input:
     tuple val(meta), path(h5ad)
