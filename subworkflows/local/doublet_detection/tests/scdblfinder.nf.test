@@ -56,7 +56,7 @@ nextflow_process {
             }
             process.out.versions_scdblfinder.each { report ->
                 def versions = path(report).yaml.values().first()
-                assert versions.scdblfinder.toString() == '1.24.10'
+                assert versions.scdblfinder.toString() == '1.26.9'
                 assert versions.anndatar.toString() == '1.2.3'
             }
             assert snapshot(
@@ -68,6 +68,7 @@ nextflow_process {
     }
 
     test("Should pass dbr.sd of one with doublet_rate and batch_col") {
+        tag "scdblfinder_parquet"
 
         when {
             params {
@@ -90,6 +91,12 @@ nextflow_process {
             assert adata.n_obs == 384
             assert 'scDblFinder.score' in adata.obs.colnames
             assert 'scDblFinder.class' in adata.obs.colnames
+            def scores = path(process.out.scores[0][1]).parquet.rowMaps
+            def predictions = path(process.out.predictions[0][1]).parquet.rowMaps
+            assert scores.collect { it.__index__ } == adata.obs.index.values
+            assert predictions.collect { it.__index__ } == adata.obs.index.values
+            assert scores.collect { it['scDblFinder.score'] } == adata.obs.get('scDblFinder.score').data.toList()
+            assert predictions.collect { it.test_scdblfinder } == adata.obs.get('scDblFinder.class').data.collect { it == 'doublet' }
             def command = path(process.out.h5ad[0][1]).parent.resolve('.command.sh').text
             assert command.contains('dbr.sd = 1)')
             assert command.contains('dbr = 0.08')

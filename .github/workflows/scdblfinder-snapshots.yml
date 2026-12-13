@@ -1,0 +1,99 @@
+name: Refresh scDblFinder snapshots
+
+on:
+  pull_request:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scdblfinder-snapshots-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  arm64:
+    if: github.event.pull_request.head.repo.full_name == 'nf-core/scdownstream' && github.head_ref == 'fix/scdblfinder-1.26-arm64'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: nf-core/setup-nextflow@v3
+        with:
+          version: "26.04.6"
+      - uses: nf-core/setup-nf-test@v2
+        with:
+          version: "0.9.5"
+      - name: Check doublet rates and Parquet output on arm64
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd subworkflows/local/doublet_detection/tests
+          grep "withName: 'SCDBLFINDER'" "$GITHUB_WORKSPACE/conf/containers_docker_arm64.config" >> scdblfinder.config
+          echo 'process.resourceLimits = [cpus: 2, memory: "8.GB"]' >> scdblfinder.config
+          cd "$GITHUB_WORKSPACE"
+          nf-test test subworkflows/local/doublet_detection/tests/scdblfinder.nf.test --tag scdblfinder_parquet --profile +docker --ci --verbose
+
+  snapshots:
+    if: github.event.pull_request.head.repo.full_name == 'nf-core/scdownstream' && github.head_ref == 'fix/scdblfinder-1.26-arm64'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: module
+            tests: modules/nf-core/scdblfinder/tests/main.nf.test
+            runner: 4cpu-linux-x64
+          - suite: doublet-detection
+            tests: subworkflows/local/doublet_detection/tests/main.nf.test
+            runner: 4cpu-linux-x64
+          - suite: configuration
+            tests: subworkflows/local/doublet_detection/tests/scdblfinder.nf.test
+            runner: 4cpu-linux-x64
+          - suite: default
+            tests: tests/default.nf.test
+            runner: 16cpu-linux-x64
+          - suite: qc
+            tests: tests/main_pipeline_qc.nf.test
+            runner: 16cpu-linux-x64
+          - suite: extend
+            tests: tests/main_pipeline_extend.nf.test
+            runner: 16cpu-linux-x64
+          - suite: mapping
+            tests: tests/main_pipeline_reference_mapping.nf.test
+            runner: 16cpu-linux-x64
+    runs-on:
+      - runs-on=${{ github.run_id }}-scdblfinder-${{ matrix.suite }}
+      - runner=${{ matrix.runner }}
+      - volume=100gb
+    timeout-minutes: 90
+    env:
+      NXF_ANSI_LOG: false
+      NFT_WORKDIR: "~"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: nf-core/setup-nextflow@v3
+        with:
+          version: "26.04.6"
+      - uses: nf-core/setup-nf-test@v2
+        with:
+          version: "0.9.5"
+      - name: Regenerate snapshots
+        env:
+          TEST_PATH: ${{ matrix.tests }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sed '/modules\/nf-core\/\*\*\/tests/d' nf-test.config > snapshot.config
+          nf-test test -c snapshot.config "$TEST_PATH" --profile +docker --update-snapshot --verbose
+      - name: Collect snapshot changes
+        if: always()
+        run: git diff --binary -- '*.nf.test.snap' > "${{ matrix.suite }}.patch"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: scdblfinder-${{ matrix.suite }}
+          path: ${{ matrix.suite }}.patch
+          retention-days: 7
