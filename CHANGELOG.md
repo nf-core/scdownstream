@@ -96,6 +96,7 @@ Initial release of nf-core/scdownstream, created with the [nf-core](https://nf-c
 
 ### `Fixed`
 
+- Pin pandas, AnnData and scikit-learn in the affected Scanpy Conda environments to match the tested containers, by @nictru and Codex [[#450](https://github.com/nf-core/scdownstream/pull/450)].
 - Pin dependencies that affect Conda version reports and Parquet snapshots, and align ARM64 builds for LIANA RankAggregate and scConcept, by @nictru and Codex [[#430](https://github.com/nf-core/scdownstream/pull/430)].
 - Upgrade `nf-anndata` to 0.5.5 to fix AnnData property access on Nextflow edge, by @nictru and Codex [[#440](https://github.com/nf-core/scdownstream/pull/440)].
 - Prevent module output paths from overwriting staged inputs, align stub outputs with real runs, and stage PROGENy for Cell2Cell tensor enrichment, by @nictru and Codex.
