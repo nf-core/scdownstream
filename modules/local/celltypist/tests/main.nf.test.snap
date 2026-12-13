@@ -1,0 +1,196 @@
+{
+    "Should run with a custom model file": {
+        "content": [
+            {
+                "annotation_columns": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist_annotation_columns.csv:md5,7fd93cbab6c1114c772577af60ac3489"
+                    ]
+                ],
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist.h5ad"
+                    ]
+                ],
+                "obs": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist.parquet"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,3e3d2f6a737d5004f7a55169e74a7903"
+                ]
+            },
+            [
+                "sample",
+                "source_sample",
+                "source_barcode",
+                "is_selected_filtered_cell",
+                "source_role",
+                "synthetic_donor",
+                "synthetic_condition",
+                "synthetic_label",
+                "original_total_counts",
+                "original_n_genes_by_counts",
+                "annotation:celltypist:Immune_All_Low:per_cell",
+                "annotation:celltypist:Immune_All_Low:per_cell:confidence"
+            ]
+        ],
+        "timestamp": "2026-11-30T20:42:24.466106107",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should run with a symbol column other than index": {
+        "content": [
+            {
+                "annotation_columns": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist_annotation_columns.csv:md5,a1b205901822b3df97b6aad8a640dfda"
+                    ]
+                ],
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist.h5ad"
+                    ]
+                ],
+                "obs": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist.parquet"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,3e3d2f6a737d5004f7a55169e74a7903"
+                ]
+            },
+            [
+                "sample",
+                "source_sample",
+                "source_barcode",
+                "is_selected_filtered_cell",
+                "source_role",
+                "synthetic_donor",
+                "synthetic_condition",
+                "synthetic_label",
+                "original_total_counts",
+                "original_n_genes_by_counts",
+                "annotation:celltypist:Adult_COVID19_PBMC:per_cell",
+                "annotation:celltypist:Adult_COVID19_PBMC:per_cell:confidence"
+            ]
+        ],
+        "timestamp": "2026-11-30T20:40:31.849275496",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should run without failures - stub": {
+        "content": [
+            {
+                "annotation_columns": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist_annotation_columns.csv:md5,844397d2b335534df33b2700210dd8d3"
+                    ]
+                ],
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "obs": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist.parquet:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:44:09.850855104",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should run without failures": {
+        "content": [
+            {
+                "annotation_columns": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist_annotation_columns.csv:md5,a1b205901822b3df97b6aad8a640dfda"
+                    ]
+                ],
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist.h5ad"
+                    ]
+                ],
+                "obs": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_celltypist.parquet"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,3e3d2f6a737d5004f7a55169e74a7903"
+                ]
+            },
+            [
+                "sample",
+                "source_sample",
+                "source_barcode",
+                "is_selected_filtered_cell",
+                "source_role",
+                "synthetic_donor",
+                "synthetic_condition",
+                "synthetic_label",
+                "original_total_counts",
+                "original_n_genes_by_counts",
+                "annotation:celltypist:Adult_COVID19_PBMC:per_cell",
+                "annotation:celltypist:Adult_COVID19_PBMC:per_cell:confidence"
+            ]
+        ],
+        "timestamp": "2026-11-30T20:39:28.696939414",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    }
+}

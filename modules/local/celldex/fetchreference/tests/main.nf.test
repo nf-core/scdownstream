@@ -1,0 +1,71 @@
+nextflow_process {
+
+    name "Test Process CELLDEX_FETCHREFERENCE"
+    script "../main.nf"
+    process "CELLDEX_FETCHREFERENCE"
+
+    tag "modules"
+    tag "modules_local"
+    tag "modules_nfcore"
+    tag "celldex"
+    tag "celldex/fetchreference"
+
+    test("Should run without failures") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = [
+                    [id: "test"],
+                    "hpca",
+                    "2024-02-26"
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def archive = file(process.out.tar[0][1])
+            def listing = ['tar', '-tf', archive.toString()].execute()
+            def members = listing.text.readLines().findAll { name -> !name.endsWith('/') }.sort()
+            assert listing.waitFor() == 0
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['tar']), members).match() }
+            )
+        }
+
+    }
+
+    test("Should run without failures - stub") {
+
+        options '-stub'
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = [
+                    [id: "test"],
+                    "hpca",
+                    "2024-02-26"
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+
+    }
+
+}

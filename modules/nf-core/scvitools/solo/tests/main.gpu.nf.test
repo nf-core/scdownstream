@@ -1,0 +1,73 @@
+nextflow_process {
+
+    name "Test Process SCVITOOLS_SOLO"
+    script "../main.nf"
+    process "SCVITOOLS_SOLO"
+    config './nextflow.gpu.config'
+    tag 'gpu'
+
+    tag "modules"
+    tag "modules_nfcore"
+    tag "scvitools"
+    tag "scvitools/solo"
+
+    test("homo sapiens - h5ad - unbatched") {
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'test'],
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)
+                ]
+                input[1] = []
+                input[2] = 1
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def predictions = path(process.out.predictions[0][1]).parquet
+            def calls = predictions.rowCount
+            def predictionRows = predictions.rows
+            def adata = anndata(process.out.h5ad[0][1])
+            assertAll(
+                { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
+                { assert predictionRows.findAll { row -> !row[1] }.collect { row -> row[0] } == adata.obs.index.values },
+                { assert adata.n_obs > 0 && adata.n_obs <= calls },
+                { assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions']),
+                    predictions.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    calls
+                ).match() }
+            )
+        }
+    }
+
+    test("homo sapiens - h5ad - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'test'],
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)
+                ]
+                input[1] = []
+                input[2] = 1
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+
+    }
+
+}

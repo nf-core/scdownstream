@@ -1,0 +1,212 @@
+nextflow_process {
+
+    name "Test Process CELDA_DECONTX"
+    script "../main.nf"
+    process "CELDA_DECONTX"
+
+    tag "modules"
+    tag "modules_local"
+    tag "modules_nfcore"
+    tag "celda"
+    tag "celda/decontx"
+
+    test("Should run without failures without batch column") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of([
+                        [ id: 'test' ],
+                        file(params.pipelines_testdata_base_path + '/pbmc/SRR28679756_filtered_matrix.h5ad', checkIfExists: true),
+                        []
+                    ]
+                )
+                input[1] = []
+                input[2] = "X"
+                input[3] = "X"
+                """
+            }
+        }
+
+        then {
+            def adata = anndata(process.out.h5ad[0][1])
+            assert process.success
+            // output written to X, so no named decontx layer
+            assert !("ambient_corrected_decontx" in adata.layers)
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"]), adata.yaml).match() }
+            )
+        }
+
+    }
+
+    test("Should run without failures without raw - single batch") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of([
+                        [ id: 'test' ],
+                        file(params.pipelines_testdata_base_path + '/pbmc/SRR28679756_filtered_matrix.h5ad', checkIfExists: true),
+                        []
+                    ]
+                )
+                input[1] = "sample"
+                input[2] = "X"
+                input[3] = "X"
+                """
+            }
+        }
+
+        then {
+            def adata = anndata(process.out.h5ad[0][1])
+            assert process.success
+            // output written to X, so no named decontx layer
+            assert !("ambient_corrected_decontx" in adata.layers)
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"]), adata.yaml).match() }
+            )
+        }
+
+    }
+
+    test("Should run without failures without raw - multi-batch") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of([
+                        [ id: 'test' ],
+                        file(params.pipelines_testdata_base_path + '/pbmc/combined_filtered_matrix.h5ad', checkIfExists: true),
+                        []
+                    ]
+                )
+                input[1] = "sample"
+                input[2] = "X"
+                input[3] = "X"
+                """
+            }
+        }
+
+        then {
+            def adata = anndata(process.out.h5ad[0][1])
+            assert process.success
+            // output written to X, so no named decontx layer
+            assert !("ambient_corrected_decontx" in adata.layers)
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"]), adata.yaml).match() }
+            )
+        }
+
+    }
+
+    test("Should run without failures with raw") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of([
+                        [ id: 'test' ],
+                        file(params.pipelines_testdata_base_path + '/pbmc/SRR28679756_filtered_matrix.h5ad', checkIfExists: true),
+                        file(params.pipelines_testdata_base_path + '/pbmc/SRR28679756_raw_matrix.h5ad', checkIfExists: true)
+                    ]
+                )
+                input[1] = "sample"
+                input[2] = "X"
+                input[3] = "X"
+                """
+            }
+        }
+
+        then {
+            def adata = anndata(process.out.h5ad[0][1])
+            assert process.success
+            // output written to X, so no named decontx layer
+            assert !("ambient_corrected_decontx" in adata.layers)
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"]), adata.yaml).match() }
+            )
+        }
+
+    }
+
+    test("Should write to a custom output layer") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of([
+                        [ id: 'test' ],
+                        file(params.pipelines_testdata_base_path + '/pbmc/SRR28679756_filtered_matrix.h5ad', checkIfExists: true),
+                        []
+                    ]
+                )
+                input[1] = []
+                input[2] = "X"
+                input[3] = "ambient_corrected_decontx"
+                """
+            }
+        }
+
+        then {
+            def adata = anndata(process.out.h5ad[0][1])
+            assert process.success
+
+            assert "ambient_corrected_decontx" in adata.layers
+
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"]), adata.yaml).match() }
+            )
+        }
+
+    }
+
+    test("Should run without failures with raw - stub") {
+
+        options '-stub'
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of([
+                        [ id: 'test' ],
+                        file(params.pipelines_testdata_base_path + '/pbmc/SRR28679756_filtered_matrix.h5ad', checkIfExists: true),
+                        file(params.pipelines_testdata_base_path + '/pbmc/SRR28679756_raw_matrix.h5ad', checkIfExists: true)
+                    ]
+                )
+                input[1] = "sample"
+                input[2] = "X"
+                input[3] = "X"
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+
+    }
+
+}

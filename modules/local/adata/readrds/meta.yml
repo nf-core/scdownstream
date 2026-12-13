@@ -1,0 +1,92 @@
+name: "adata_readrds"
+description: Convert a Seurat or SingleCellExperiment RDS object to AnnData h5ad
+keywords:
+  - anndata
+  - seurat
+  - single-cell
+  - rds
+tools:
+  - "anndata2ri":
+      description: "Interop between AnnData and SingleCellExperiment"
+      homepage: "https://github.com/theislab/anndata2ri"
+      documentation: "https://github.com/theislab/anndata2ri"
+      tool_dev_url: "https://github.com/theislab/anndata2ri"
+      licence: ["GPL-3.0-or-later"]
+      identifier: ""
+  - "seurat":
+      description: "R toolkit for single-cell genomics"
+      homepage: "https://satijalab.org/seurat/"
+      documentation: "https://satijalab.org/seurat/"
+      tool_dev_url: "https://github.com/satijalab/seurat"
+      licence: ["MIT"]
+      identifier: ""
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'sample1' ]`
+    - rds:
+        type: file
+        description: Seurat or SingleCellExperiment object in RDS format
+        pattern: "*.{rds,RDS}"
+        ontologies:
+          - edam: "http://edamontology.org/format_8910"
+
+output:
+  h5ad:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1' ]`
+      - "*.h5ad":
+          type: file
+          description: AnnData object converted from the RDS input
+          pattern: "*.h5ad"
+          ontologies:
+            - edam: "http://edamontology.org/format_3590"
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+authors:
+  - "@nictru"
+maintainers:
+  - "@nictru"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/adata_readrds:8d03080e34555350
+      build_id: bd-8d03080e34555350_1
+      scan_id: sc-5eda3061ef71faf7_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/adata_readrds:054725bd8a33176c
+      build_id: bd-054725bd8a33176c_1
+      scan_id: sc-1821def07f8be40e_1
+  singularity:
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/adata_readrds:fbb78dd5e0ea4a12
+      build_id: bd-fbb78dd5e0ea4a12_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2e/2ea4e53b41de0e84513616e1165c53868134c9b5060776a93b588f9e3db6dbe3/data
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/adata_readrds:582aa499f71a6a98
+      build_id: bd-582aa499f71a6a98_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/00/0028dfe76a9d80efa2825f674c2974a41f19cdab7308c6c7660b169646585d55/data
+  conda:
+    linux/amd64:
+      lock_file: modules/local/adata/readrds/.conda-lock/linux_amd64-bd-8d03080e34555350_1.txt
+    linux/arm64:
+      lock_file: modules/local/adata/readrds/.conda-lock/linux_arm64-bd-054725bd8a33176c_1.txt

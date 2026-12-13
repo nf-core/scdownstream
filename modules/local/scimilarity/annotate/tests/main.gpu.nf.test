@@ -1,0 +1,72 @@
+nextflow_process {
+
+    name "Test Process SCIMILARITY_ANNOTATE on GPU"
+    script "../main.nf"
+    process "SCIMILARITY_ANNOTATE"
+    config "./nextflow.gpu.config"
+
+    tag "gpu"
+    tag "modules"
+    tag "modules_nfcore"
+    tag "scimilarity"
+    tag "scimilarity/annotate"
+
+    test("Synthetic cells - H5AD - obs on GPU") {
+        setup {
+            run("SCIMILARITY_TEST_FIXTURE") {
+                script "../../embed/tests/model_fixture.nf"
+            }
+        }
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = SCIMILARITY_TEST_FIXTURE.out.embedded.map { h5ad -> [[id: 'embedded'], h5ad] }
+                input[1] = SCIMILARITY_TEST_FIXTURE.out.model.map { model -> [[id: 'model'], model] }
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def output = path(process.out.obs[0]).parquet
+            def adata = anndata(process.out.h5ad[0][1])
+            def values = output.rowMaps.collect { row -> [row.__index__, row['annotation:scimilarity']] }
+            assert values.collect { row -> row[0] } == adata.obs.index.values
+            assert output.columnNames == ['__index__', 'annotation:scimilarity']
+            assert values == [['cell_a', 'type_a'], ['cell_b', 'type_b']]
+            assert values.collect { row -> row[1] } == adata.obs.get('annotation:scimilarity').data
+            assert path(process.out.versions[0]).yaml.SCIMILARITY_ANNOTATE.cuda.toString() == '12.9'
+
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['h5ad', 'obs']), values).match() }
+            )
+        }
+    }
+
+    test("Synthetic cells - H5AD - obs on GPU - stub") {
+        options '-stub'
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of('stub').collectFile(name: 'embedded.h5ad').map { h5ad -> [[id: 'embedded'], h5ad] }
+                input[1] = [[id: 'model'], []]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+    }
+}

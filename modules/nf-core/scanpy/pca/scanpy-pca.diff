@@ -1,0 +1,366 @@
+Changes in component 'nf-core/scanpy/pca'
+Changes in 'scanpy/pca/meta.yml':
+--- modules/nf-core/scanpy/pca/meta.yml
++++ modules/nf-core/scanpy/pca/meta.yml
+@@ -1,107 +1,98 @@
+ ---
+ # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+-name: scanpy_pca
+-description: Perform principal component analysis (PCA) on single-cell RNA-seq data using Scanpy
++name: "scanpy_pca"
++description: Run principal component analysis with Scanpy and export embeddings
+ keywords:
+   - pca
+-  - principal-component-analysis
++  - dimensionality-reduction
+   - scanpy
+   - single-cell
+-  - dimensionality-reduction
+ tools:
+-  - scanpy:
+-      description: Single-Cell Analysis in Python
+-      homepage: https://scanpy.readthedocs.io
+-      documentation: https://scanpy.readthedocs.io/en/stable/api/preprocessing.html
+-      tool_dev_url: https://github.com/scverse/scanpy
+-      doi: 10.1186/s13059-017-1382-0
++  - "scanpy":
++      description: "Single-cell analysis in Python"
++      homepage: "https://scanpy.readthedocs.io"
++      documentation: "https://scanpy.readthedocs.io"
++      tool_dev_url: "https://github.com/scverse/scanpy"
+       licence: ["BSD-3-Clause"]
+ 
+ input:
+   - - meta:
+         type: map
+-        description: |
+-          Groovy Map containing sample information
+-          e.g. [ id:'test' ]
+-    - anndata:
++        description: Groovy Map containing sample information
++    - h5ad:
+         type: file
+-        description: AnnData object in h5ad or zarr format
+-        pattern: "*.{h5ad,zarr}"
++        description: AnnData object in h5ad format
++        pattern: "*.h5ad"
+         ontologies:
+-          - edam: "http://edamontology.org/format_3590" # HDF5 format
+-          - edam: "http://edamontology.org/format_3915" # Zarr format
++          - edam: http://edamontology.org/format_3590
+   - key_added:
+       type: string
+-      description: |
+-        Key to add to obsm with PCA coordinates, usually 'X_pca'
++      description: obsm key used to store the PCA embedding
++  - input_layer:
++      type: string
++      description: AnnData layer to use as input expression
++  - log_normalize:
++      type: boolean
++      description: Whether to log-normalise the input layer before PCA
+ 
+ output:
+-  anndata:
++  h5ad:
+     - - meta:
+           type: map
+-          description: |
+-            Groovy Map containing sample information
+-            e.g. [ id:'test' ]
+-      - "*.{h5ad,zarr}":
++          description: Groovy Map containing sample information
++      - ${prefix}.h5ad:
+           type: file
+-          description: AnnData object with PCA coordinates added in h5ad or zarr format
+-          pattern: "*.{h5ad,zarr}"
++          description: AnnData with PCA results
++          pattern: "*.h5ad"
+           ontologies:
+-            - edam: "http://edamontology.org/format_3590" # HDF5 format
+-            - edam: "http://edamontology.org/format_3915" # Zarr format
++            - edam: http://edamontology.org/format_3590
+   obsm:
+-    - - meta:
+-          type: map
+-          description: |
+-            Groovy Map containing sample information
+-            e.g. [ id:'test' ]
+-      - "X_*.pkl":
+-          type: file
+-          description: Pickle file containing PCA coordinates matrix
+-          pattern: "X_*.pkl"
+-          ontologies:
+-            - edam: "http://edamontology.org/format_3553" # Pickle format
++    - X_${prefix}.parquet:
++        type: file
++        description: Parquet PCA embedding matrix with explicit __index__ cell
++          identifiers
++        pattern: "X_*.parquet"
++        ontologies: []
+   versions:
+     - versions.yml:
+         type: file
+         description: File containing software versions
+-        pattern: "versions.yml"
++        pattern: versions.yml
+         ontologies:
+-          - edam: http://edamontology.org/format_3750 # YAML
++          - edam: http://edamontology.org/format_3750
+ topics:
+   versions:
+     - versions.yml:
+         type: file
+         description: File containing software versions
+-        pattern: "versions.yml"
++        pattern: versions.yml
+         ontologies:
+-          - edam: http://edamontology.org/format_3750 # YAML
+-
++          - edam: http://edamontology.org/format_3750
+ authors:
+   - "@nictru"
+ maintainers:
+   - "@nictru"
+ containers:
+   docker:
++    linux/arm64:
++      name: community.wave.seqera.io/library/leidenalg_pyarrow_python-igraph_python_pruned:cb1e83352ea4f54d
++      build_id: bd-cb1e83352ea4f54d_1
++      scan_id: sc-285088e7ce92a519_1
+     linux/amd64:
+-      name: community.wave.seqera.io/library/anndata_python_pyyaml_scanpy:6894405af4484f98
+-      build_id: bd-6894405af4484f98_1
+-      scan_id: sc-d953aec22afb1f26_1
+-    linux/arm64:
+-      name: community.wave.seqera.io/library/anndata_python_pyyaml_scanpy:a826b0d0b41ee9f6
+-      build_id: bd-a826b0d0b41ee9f6_1
+-      scan_id: sc-3fc6f190722d5b39_1
++      name: community.wave.seqera.io/library/leidenalg_pyarrow_python-igraph_python_pruned:8631c4d5e6493952
++      build_id: bd-8631c4d5e6493952_1
++      scan_id: sc-beb736d6d7bf19bc_1
+   singularity:
+     linux/arm64:
+-      name: oras://community.wave.seqera.io/library/anndata_python_pyyaml_scanpy:736038d358ad41d1
+-      build_id: bd-736038d358ad41d1_1
+-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/e9/e9b488aec8cb1ba3340ca4019424321fee2d843f2c4e6ff2523da4ad6357bddc/data
++      name: oras://community.wave.seqera.io/library/leidenalg_pyarrow_python-igraph_python_pruned:8c31549912a97f29
++      build_id: bd-8c31549912a97f29_1
++      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/27/27ae12964eb6a32fa4d6d740b571834c665bc71114977c1bfb019da3bf15e83e/data
+     linux/amd64:
+-      name: oras://community.wave.seqera.io/library/anndata_python_pyyaml_scanpy:24c1ddc8f2b1b372
+-      build_id: bd-24c1ddc8f2b1b372_1
+-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/0f/0fc88ced94e06da5e391a736335395c1a89dfbc1e572d8f7de81287dd1670cff/data
++      name: oras://community.wave.seqera.io/library/leidenalg_pyarrow_python-igraph_python_pruned:88268f259d494ca3
++      build_id: bd-88268f259d494ca3_1
++      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/8f/8f8e43bfea40f384db72a635038d6dfa776155850b820ae063a3ab458957b561/data
+   conda:
+     linux/amd64:
+-      lock_file: modules/nf-core/scanpy/pca/.conda-lock/linux_amd64-bd-6894405af4484f98_1.txt
++      lock_file: modules/nf-core/scanpy/pca/.conda-lock/linux_amd64-bd-8631c4d5e6493952_1.txt
+     linux/arm64:
+-      lock_file: modules/nf-core/scanpy/pca/.conda-lock/linux_arm64-bd-a826b0d0b41ee9f6_1.txt
++      lock_file: modules/nf-core/scanpy/pca/.conda-lock/linux_arm64-bd-cb1e83352ea4f54d_1.txt
+
+Changes in 'scanpy/pca/main.nf':
+--- modules/nf-core/scanpy/pca/main.nf
++++ modules/nf-core/scanpy/pca/main.nf
+@@ -1,58 +1,35 @@
+-// Copyright (c) the nf-core community under an open-source MIT license.
+-// See https://github.com/nf-core/modules for full license, file patching instructions and upstream contributing.
+-
+ process SCANPY_PCA {
+     tag "${meta.id}"
+     label 'process_medium'
+ 
+     conda "${moduleDir}/environment.yml"
+     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/0f/0fc88ced94e06da5e391a736335395c1a89dfbc1e572d8f7de81287dd1670cff/data'
+-        : 'community.wave.seqera.io/library/anndata_python_pyyaml_scanpy:6894405af4484f98'}"
++        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/8f/8f8e43bfea40f384db72a635038d6dfa776155850b820ae063a3ab458957b561/data'
++        : 'community.wave.seqera.io/library/leidenalg_pyarrow_python-igraph_python_pruned:8631c4d5e6493952'}"
+ 
+     input:
+-    tuple val(meta), path(anndata)
++    tuple val(meta), path(h5ad, stageAs: 'inputs/*')
+     val key_added
++    val input_layer
++    val log_normalize
+ 
+     output:
+-    tuple val(meta), path("*.{h5ad,zarr}"), emit: anndata
+-    tuple val(meta), path("X_*.pkl")      , emit: obsm
+-    path "versions.yml"                   , emit: versions, topic: versions
++    tuple val(meta), path("${prefix}.h5ad"), emit: h5ad
++    path "X_${prefix}.parquet", emit: obsm
++    path "versions.yml", emit: versions, topic: versions
+ 
+     when:
+     task.ext.when == null || task.ext.when
+ 
+     script:
+     prefix = task.ext.prefix ?: "${meta.id}_pca"
+-    output_file = anndata.name.endsWith(".zarr") ? "${prefix}.zarr" : "${prefix}.h5ad"
+-    if (output_file == anndata.name) {
+-        error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
+-    }
+     template('pca.py')
+ 
+     stub:
+     prefix = task.ext.prefix ?: "${meta.id}_pca"
+-    output_file = anndata.name.endsWith(".zarr") ? "${prefix}.zarr" : "${prefix}.h5ad"
+-    if (output_file == anndata.name) {
+-        error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
+-    }
+     """
+-    # These are needed to prevent errors during import of scanpy
+-    # when using singularity/apptainer
+-    export MPLCONFIGDIR=./tmp/mpl
+-    export NUMBA_CACHE_DIR=./tmp/numba
+-
+-    if [[ "${output_file}" == *.zarr ]]; then
+-        mkdir -p "${output_file}"
+-    else
+-        touch "${output_file}"
+-    fi
+-    touch X_${prefix}.pkl
+-
+-    cat <<-END_VERSIONS > versions.yml
+-    "${task.process}":
+-        python: \$(python3 -c 'import platform; print(platform.python_version())')
+-        scanpy: \$(python3 -c 'import importlib.metadata; print(importlib.metadata.version("scanpy"))')
+-    END_VERSIONS
++    touch "${prefix}.h5ad"
++    touch "X_${prefix}.parquet"
++    touch versions.yml
+     """
+ }
+
+Changes in 'scanpy/pca/environment.yml':
+--- modules/nf-core/scanpy/pca/environment.yml
++++ modules/nf-core/scanpy/pca/environment.yml
+@@ -4,7 +4,10 @@
+   - conda-forge
+   - bioconda
+ dependencies:
+-  - conda-forge::anndata=0.12.16
+-  - conda-forge::python=3.14.5
+-  - conda-forge::pyyaml=6.0.2
+-  - conda-forge::scanpy=1.11.4
++  - conda-forge::leidenalg=0.12.0
++  - conda-forge::pandas=3.1.1
++  - conda-forge::pyarrow=21.0.0
++  - conda-forge::python-igraph=1.0.0
++  - conda-forge::python=3.13.12
++  - conda-forge::pyyaml=6.0.3
++  - conda-forge::scanpy=1.13.0
+
+Changes in 'scanpy/pca/templates/pca.py':
+--- modules/nf-core/scanpy/pca/templates/pca.py
++++ modules/nf-core/scanpy/pca/templates/pca.py
+@@ -1,18 +1,10 @@
+ #!/usr/bin/env python3
+-
+-import os
+-
+-# These are needed to prevent errors during import of scanpy
+-# when using singularity/apptainer
+-os.environ["MPLCONFIGDIR"] = "./tmp/mpl"
+-os.environ["NUMBA_CACHE_DIR"] = "./tmp/numba"
+ 
+ import platform
+ from pathlib import Path
+ 
+-import anndata as ad
+-import numpy as np
+ import pandas as pd
++import pyarrow as pa
+ import scanpy as sc
+ import yaml
+ from threadpoolctl import threadpool_limits
+@@ -20,41 +12,51 @@
+ threadpool_limits(int("${task.cpus}"))
+ sc.settings.n_jobs = int("${task.cpus}")
+ 
+-input_file = "${anndata}"
+-output_file = "${output_file}"
+-
+-input_suffix = Path(input_file).suffix
+-if input_suffix == ".h5ad":
+-    adata = ad.read_h5ad(input_file)
+-elif input_suffix == ".zarr":
+-    adata = ad.read_zarr(input_file)
+-else:
+-    raise ValueError(f"Unsupported AnnData input format: {input_suffix}")
+-
++adata = sc.read_h5ad("${h5ad}")
+ prefix = "${prefix}"
+ key_added = "${key_added}"
++input_layer = "${input_layer}"
++log_normalize = "${log_normalize}" == "true"
+ 
+-# Run PCA
+-sc.pp.pca(adata, random_state=0, key_added=key_added)
++if input_layer != "X" and input_layer not in adata.layers:
++    raise ValueError(
++        f"input_layer {input_layer!r} is not present in adata.layers (available: {list(adata.layers.keys())})"
++    )
+ 
+-# Round to 8 decimal places
+-# This ensures hashes are stable
+-adata.obsm[key_added] = np.round(adata.obsm[key_added], 8)
++analysis_layer = None if input_layer == "X" else input_layer
++if log_normalize:
++    output_layer = "pca_log1p"
++    if output_layer in adata.layers:
++        raise ValueError(f"Normalisation output layer {output_layer!r} already exists")
++    source = adata.X if analysis_layer is None else adata.layers[analysis_layer]
++    adata.layers[output_layer] = source.copy()
++    sc.pp.normalize_total(adata, layer=output_layer)
++    sc.pp.log1p(adata, layer=output_layer)
++    analysis_layer = output_layer
+ 
+-output_suffix = Path(output_file).suffix
+-if output_suffix == ".h5ad":
+-    adata.write_h5ad(output_file)
+-elif output_suffix == ".zarr":
+-    adata.write_zarr(output_file)
+-else:
+-    raise ValueError(f"Unsupported AnnData output format: {output_suffix}")
++sc.pp.pca(
++    adata,
++    layer=analysis_layer,
++    random_state=0,
++    key_added=key_added,
++)
+ 
++adata.write_h5ad(f"{prefix}.h5ad", compression="gzip")
+ df = pd.DataFrame(adata.obsm[key_added], index=adata.obs_names)
+-df.to_pickle(f"X_{prefix}.pkl")
++df.columns = df.columns.astype(str)
++df.reset_index(names="__index__").to_parquet(
++    Path(f"X_{prefix}.parquet").resolve(), engine="pyarrow", index=False, compression="snappy"
++)
+ 
+ # Versions
+-
+-versions = {"${task.process}": {"python": platform.python_version(), "scanpy": sc.__version__}}
++versions = {
++    "${task.process}": {
++        "python": platform.python_version(),
++        "scanpy": sc.__version__,
++        "pandas": pd.__version__,
++        "pyarrow": pa.__version__,
++    }
++}
+ 
+ with open("versions.yml", "w") as f:
+     yaml.dump(versions, f)
+
+'modules/nf-core/scanpy/pca/tests/main.nf.test' is unchanged
+'modules/nf-core/scanpy/pca/tests/main.nf.test.snap' is unchanged
+'modules/nf-core/scanpy/pca/.conda-lock/linux_amd64-bd-8631c4d5e6493952_1.txt' was created
+'modules/nf-core/scanpy/pca/.conda-lock/linux_arm64-bd-cb1e83352ea4f54d_1.txt' was created
+'modules/nf-core/scanpy/pca/.conda-lock/linux_amd64-bd-6894405af4484f98_1.txt' was removed
+'modules/nf-core/scanpy/pca/.conda-lock/linux_arm64-bd-a826b0d0b41ee9f6_1.txt' was removed
+************************************************************

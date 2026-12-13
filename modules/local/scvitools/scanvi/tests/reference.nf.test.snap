@@ -1,0 +1,38 @@
+{
+    "Map an unlabeled query to a reference with custom labels and a counts layer": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "query_counts"
+                        },
+                        "query_counts_scanvi.h5ad"
+                    ]
+                ],
+                "model": [
+                    [
+                        {
+                            "id": "query_counts"
+                        },
+                        "model.pt"
+                    ]
+                ],
+                "obs": [
+                    "query_counts_scanvi.parquet"
+                ],
+                "obsm": [
+                    "X_query_counts_scanvi.parquet"
+                ],
+                "versions": [
+                    "versions.yml:md5,cb5cb4c06ef29dee0295d02c71ec33cf"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:56:56.291753734",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    }
+}

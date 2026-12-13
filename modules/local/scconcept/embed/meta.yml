@@ -1,0 +1,103 @@
+name: scconcept_embed
+description: Embed human single cells using a pretrained scConcept checkpoint.
+keywords:
+  - single-cell
+  - embeddings
+  - transcriptomics
+tools:
+  - scconcept:
+      description: Contrastive pretraining for single-cell transcriptomic representations.
+      homepage: https://github.com/theislab/scConcept
+      documentation: https://scconcept.readthedocs.io/
+      tool_dev_url: https://github.com/theislab/scConcept
+      doi: "10.1101/2025.10.14.682419"
+      licence: ["MIT"]
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: Metadata containing the input identifier.
+    - h5ad:
+        type: file
+        description: AnnData with human gene symbols or Ensembl IDs and counts in X.
+        pattern: "*.h5ad"
+        ontologies: []
+  - - model_meta:
+        type: map
+        description: Metadata containing the model identifier.
+    - config:
+        type: file
+        description: Pinned scConcept model configuration.
+        pattern: "config.yaml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+    - checkpoint:
+        type: file
+        description: Pinned scConcept model checkpoint.
+        pattern: "model.ckpt"
+        ontologies: []
+    - vocabulary:
+        type: file
+        description: Pinned human gene vocabulary.
+        pattern: "hsapiens.csv"
+        ontologies:
+          - edam: http://edamontology.org/format_3752 # CSV
+output:
+  h5ad:
+    - - meta:
+          type: map
+          description: Metadata containing the input identifier.
+      - ${prefix}.h5ad:
+          type: file
+          description: AnnData with cell embeddings in obsm["X_emb"].
+          pattern: "*.h5ad"
+          ontologies: []
+  obsm:
+    - X_${prefix}.parquet:
+        type: file
+        description: Cell embeddings indexed by cell barcode.
+        pattern: "X_*.parquet"
+        ontologies: []
+  versions:
+    - versions.yml:
+        type: file
+        description: Software versions for scConcept and PyTorch.
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: Software versions for scConcept and PyTorch.
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+authors:
+  - "@nictru"
+maintainers:
+  - "@nictru"
+containers:
+  docker:
+    linux/arm64:
+      name: community.wave.seqera.io/library/python_pip_sc-concept_lamin-dataloader_pruned:09a08dd23914783f
+      build_id: bd-09a08dd23914783f_1
+      scan_id: sc-229da0eb2de74614_1
+    linux/amd64:
+      name: community.wave.seqera.io/library/build:b36ca665b4da8d71
+      build_id: bd-b36ca665b4da8d71_1
+      scan_id: sc-a93ec5536f59e76e_1
+  singularity:
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/python_pip_sc-concept_lamin-dataloader_pruned:009b683716d9a3a9
+      build_id: bd-009b683716d9a3a9_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a6/a6b4d38f2dc91f10c3c9854c4ea2b0a49e7119871356df0a6d5230fe067dd7b8/data
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/build:7840f55c29b5b0bc
+      build_id: bd-7840f55c29b5b0bc_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a4/a4f94db23f6a201f102b984db66975479051c43f493086cb2ad29bc487a335eb/data
+  conda:
+    linux/amd64:
+      lock_file: modules/local/scconcept/embed/.conda-lock/linux_amd64-bd-b36ca665b4da8d71_1.txt
+    linux/arm64:
+      lock_file: modules/local/scconcept/embed/.conda-lock/linux_arm64-bd-09a08dd23914783f_1.txt

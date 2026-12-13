@@ -1,0 +1,146 @@
+name: "cell2cell_tensor"
+description: Decompose LIANA by-sample scores with Tensor-cell2cell and plot loadings-product heatmaps
+keywords:
+  - single-cell
+  - cell-cell-communication
+  - tensor
+  - cell2cell
+tools:
+  - "cell2cell":
+      description: "Inferring cell-cell interactions from transcriptomes with cell2cell."
+      homepage: "https://github.com/earmingol/cell2cell"
+      documentation: "https://earmingol.github.io/cell2cell"
+      tool_dev_url: "https://github.com/earmingol/cell2cell"
+      doi: "10.1038/s41467-022-31369-2"
+      licence: ["BSD-3-Clause"]
+      identifier: ""
+  - "liana":
+      description: "LIANA+: a one-stop-shop framework for cell-cell communication."
+      homepage: "https://liana-py.readthedocs.io"
+      documentation: "https://liana-py.readthedocs.io"
+      tool_dev_url: "https://github.com/saezlab/liana-py"
+      doi: "10.1038/s41556-024-01469-w"
+      licence: ["GPL-3.0-or-later"]
+      identifier: biotools:liana
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'sample1' ]`
+    - liana_bysample:
+        type: file
+        description: Compressed LIANA by-sample results table
+        pattern: "*.csv.gz"
+        ontologies:
+          - edam: "http://edamontology.org/format_3752" # CSV
+    - contexts:
+        type: file
+        description: Context metadata table
+        pattern: "*_contexts.tsv"
+        ontologies:
+          - edam: "http://edamontology.org/format_3475" # TSV
+  - context_key:
+      type: string
+      description: Context column name shared by the by-sample table and contexts metadata
+  - rank:
+      type: integer
+      description: Tensor rank; null/empty triggers Cell2cell elbow rank estimation
+  - seed:
+      type: integer
+      description: Random seed for tensor factorisation
+  - - meta2:
+        type: map
+        description: Groovy Map identifying the PROGENy pathway network
+    - progeny_network:
+        type: file
+        description: Optional PROGENy network with source, target and weight columns
+        pattern: "*.tsv"
+        ontologies:
+          - edam: "http://edamontology.org/format_3475" # TSV
+
+output:
+  plots:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1' ]`
+      - ${prefix}_*.png:
+          type: file
+          description: Optional tensor-cell2cell plots (factor overview, LR/context loadings, sender-receiver
+            loadings-product)
+          pattern: "${prefix}_*.png"
+          ontologies:
+            - edam: "http://edamontology.org/format_3603"
+  loadings:
+    - ${prefix}_loadings_*.csv:
+        type: file
+        description: Optional factor loading tables for each tensor dimension
+        pattern: "${prefix}_loadings_*.csv"
+        ontologies:
+          - edam: "http://edamontology.org/format_3752" # CSV
+  enrichment:
+    - ${prefix}_pathway_enrichment.csv:
+        type: file
+        description: Optional PROGENy pathway enrichment scores and p-values across factors
+        pattern: "${prefix}_pathway_enrichment.csv"
+        ontologies:
+          - edam: "http://edamontology.org/format_3752" # CSV
+  tensor:
+    - ${prefix}_tensor.pkl:
+        type: file
+        description: Optional serialised Tensor-cell2cell interaction tensor
+        pattern: "${prefix}_tensor.pkl"
+        ontologies: []
+  multiqc_files:
+    - ${prefix}_*_mqc.json:
+        type: file
+        description: Optional multiQC custom content JSON embedding Cell2cell plots
+        pattern: "${prefix}_*_mqc.json"
+        ontologies:
+          - edam: "http://edamontology.org/format_3464" # JSON
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: "http://edamontology.org/format_3750" # YAML
+topics:
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: "http://edamontology.org/format_3750" # YAML
+authors:
+  - "@nictru"
+maintainers:
+  - "@nictru"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/liana_cell2cell_pyyaml:edfc41e1f1e5dc9d
+      build_id: bd-edfc41e1f1e5dc9d_1
+      scan_id: sc-beb39964a3de6402_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/liana_cell2cell_pyyaml:263856a6bfe358e1
+      build_id: bd-263856a6bfe358e1_1
+      scan_id: sc-a90793851937eabe_1
+  singularity:
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/liana_cell2cell_pyyaml:5099a8b80cf46e2c
+      build_id: bd-5099a8b80cf46e2c_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/97/97d26adede442b1c9f4e62b7965ecfc349dcec59184b5f21336f96b142cb820e/data
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/liana_cell2cell_pyyaml:ca85b42d5a19a91c
+      build_id: bd-ca85b42d5a19a91c_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/56/564c4e12a0ec27403320106b70d8a448a69df69c82a937afa67cac094aba5362/data
+  conda:
+    linux/amd64:
+      lock_file: modules/local/cell2cell/tensor/.conda-lock/linux_amd64-bd-edfc41e1f1e5dc9d_1.txt
+    linux/arm64:
+      lock_file: modules/local/cell2cell/tensor/.conda-lock/linux_arm64-bd-263856a6bfe358e1_1.txt

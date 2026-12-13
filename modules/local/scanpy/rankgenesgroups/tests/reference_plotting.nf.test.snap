@@ -1,0 +1,52 @@
+{
+    "Should plot reference markers with a partially defined HVG mask": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "reference",
+                            "integration": "merged"
+                        },
+                        "reference_characteristic_genes.h5ad"
+                    ]
+                ],
+                "markers": [
+                    "reference_characteristic_genes_markers.csv:md5,9cb7a9c35680b0c53007f299352d8608"
+                ],
+                "multiqc_files": [
+                    [
+                        "reference_characteristic_genes_dotplot_mqc.json",
+                        "reference_characteristic_genes_mqc.json"
+                    ]
+                ],
+                "plots": [
+                    [
+                        "reference_characteristic_genes.png",
+                        "reference_characteristic_genes_dotplot.png"
+                    ]
+                ],
+                "results": [
+                    [
+                        {
+                            "id": "reference",
+                            "integration": "merged"
+                        },
+                        "reference_characteristic_genes_results.parquet:md5,e9b73ab10c4b54348b6b1da9ceefeab9"
+                    ]
+                ],
+                "uns": [
+                    "reference_characteristic_genes.pkl"
+                ],
+                "versions": [
+                    "versions.yml:md5,daf89864f05bbc64253027c062fa01f7"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:53:29.321571834",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    }
+}

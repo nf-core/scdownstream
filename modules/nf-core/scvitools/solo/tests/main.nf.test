@@ -1,0 +1,131 @@
+nextflow_process {
+
+    name "Test Process SCVITOOLS_SOLO"
+    script "../main.nf"
+    process "SCVITOOLS_SOLO"
+
+    tag "modules"
+    tag "modules_nfcore"
+    tag "scvitools"
+    tag "scvitools/solo"
+
+    test("homo sapiens - h5ad - unbatched") {
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'test'],
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)
+                ]
+                input[1] = []
+                input[2] = 1
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def predictions = path(process.out.predictions[0][1]).parquet
+            def calls = predictions.rowCount
+            def predictionRows = predictions.rows
+            def adata = anndata(process.out.h5ad[0][1])
+            assertAll(
+                { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
+                { assert predictionRows.findAll { row -> !row[1] }.collect { row -> row[0] } == adata.obs.index.values },
+                { assert adata.n_obs > 0 && adata.n_obs <= calls },
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions']), predictions.schema.collectEntries { field, type -> [(field): type.simpleName] }, calls).match() }
+            )
+        }
+    }
+
+    test("homo sapiens - h5ad - three batches") {
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'test'],
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/pbmc1k.h5ad', checkIfExists: true)
+                ]
+                input[1] = 'batch'
+                input[2] = 1
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def predictions = path(process.out.predictions[0][1]).parquet
+            def calls = predictions.rowCount
+            def predictionRows = predictions.rows
+            def output = new File(process.out.h5ad[0][1].toString())
+            def fixture = anndata(new File(output.parentFile, 'pbmc1k.h5ad').toString())
+            def inputIds = fixture.obs.index.values.toList()
+            def inputBatches = fixture.obs.get('batch').data.toList()
+            def doubletIds = predictionRows.findAll { row -> row[1] }.collect { row -> row[0] }.toSet()
+            def classifiedBatches = inputIds.indices
+                .findAll { index -> inputIds[index] in doubletIds }
+                .collect { index -> inputBatches[index] }.toSet()
+            def obsIds = new io.jhdf.HdfFile(output).withCloseable { h5ad ->
+                def obs = h5ad.getByPath('/obs')
+                def index = obs.getChild(obs.getAttribute('_index').data.toString())
+                def values = index instanceof io.jhdf.api.Group ? index.getChild('values') : index
+                values.empty ? [] : values.data.toList()
+            }
+            assertAll(
+                { assert predictionRows.collect { row -> row[0] } == inputIds },
+                { assert classifiedBatches == inputBatches.toSet() },
+                { assert predictionRows.findAll { row -> !row[1] }.collect { row -> row[0] } == obsIds },
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions']), predictions.schema.collectEntries { field, type -> [(field): type.simpleName] }, calls).match() }
+            )
+        }
+    }
+
+    test("homo sapiens - h5ad - invalid batch column") {
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'test'],
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)
+                ]
+                input[1] = 'invalid'
+                input[2] = 1
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed }
+            )
+        }
+
+    }
+
+    test("homo sapiens - h5ad - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'test'],
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)
+                ]
+                input[1] = []
+                input[2] = 1
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+
+    }
+
+}

@@ -1,0 +1,66 @@
+nextflow_process {
+
+    name "Test LIANA dense expression"
+    script "../main.nf"
+    process "LIANA_RANKAGGREGATE"
+
+    tag "modules"
+    tag "modules_local"
+    tag "modules_nfcore"
+    tag "liana"
+    tag "liana/rankaggregate"
+
+    test("Should aggregate interactions from dense consensus expression") {
+
+        when {
+            params { outdir = "$outputDir" }
+            process {
+                """
+                input[0] = channel.of([
+                    [id: 'dense_consensus', obs_key: 'group'],
+                    file(params.pipelines_testdata_base_path + 'anndata-variations/liana_dense_consensus.h5ad', checkIfExists: true)
+                ])
+                input[1] = 5
+                input[2] = 0
+                input[3] = 'stratified_obs'
+                input[4] = 20261025
+                input[5] = true
+                input[6] = 'human'
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert process.out.h5ad.size() == 1
+            assert process.out.uns.size() == 1
+            assert file(process.out.uns[0]).length() > 0
+            assert file(process.out.uns[0]).name == 'dense_consensus_liana.parquet'
+            def result = path(process.out.uns[0]).parquet
+            assert result.columnNames[0] == '__index__'
+            assert result.columnNames.toList().containsAll([
+                'source', 'target', 'magnitude_rank', 'specificity_rank', 'cellphone_pvals',
+                'ligand', 'receptor', 'ligand_means', 'receptor_means', 'ligand_props', 'receptor_props'
+            ])
+            assert result.schemaDetails.fields.find { it.name == '__index__' }.physicalType in ['INT32', 'INT64']
+            assert result.compressionCodecs == ['SNAPPY']
+            assert result.rowCount > 0
+            assert result.rowMaps.every { it.__index__ instanceof Number }
+            def adata = anndata(process.out.h5ad[0][1])
+            assert adata.n_obs == 40
+            assert adata.n_vars == 1877
+            assert adata.obs.index.values == (0..<40).collect { String.format('cell_%03d', it) }
+            assert adata.obs.get('group').data.count('sender') == 20
+            assert adata.obs.get('group').data.count('receiver') == 20
+            assert 'liana_res' in adata.uns
+            assert process.out.plots.flatten().collect { file(it).name }.sort() == [
+                'dense_consensus_liana_circle.png', 'dense_consensus_liana_dotplot.png', 'dense_consensus_liana_tileplot.png'
+            ]
+            assert process.out.multiqc_files.flatten().size() == 3
+            process.out.plots.flatten().each { plot -> assert file(plot).length() > 0 }
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad", "uns", "plots", "multiqc_files"]), adata.yaml).match() }
+            )
+        }
+    }
+}

@@ -1,0 +1,95 @@
+{
+    "Should run with interesting genes": {
+        "content": [
+            {
+                "multiqc_files": [
+                    "test_characteristic_genes_volcano_mqc.json"
+                ],
+                "plots": [
+                    "test_characteristic_genes_volcano.png"
+                ],
+                "versions": [
+                    "versions.yml:md5,07ed9fbe19851713af9177532f994bd0"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:46:09.104776131",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should preserve comparison identities and skip missing statistics": {
+        "content": [
+            {
+                "multiqc_files": [
+                    "condition:leiden:11:wilcoxon_volcano_mqc.json",
+                    "raw_pvalues_volcano_mqc.json",
+                    "sparse_groups_volcano_mqc.json",
+                    "three_groups_volcano_mqc.json",
+                    "two_groups_one_panel_volcano_mqc.json"
+                ],
+                "plots": [
+                    "condition:leiden:11:wilcoxon_volcano.png",
+                    "raw_pvalues_volcano.png",
+                    "sparse_groups_volcano.png",
+                    "three_groups_volcano.png",
+                    "two_groups_one_panel_volcano.png"
+                ],
+                "versions": [
+                    "versions.yml:md5,07ed9fbe19851713af9177532f994bd0",
+                    "versions.yml:md5,07ed9fbe19851713af9177532f994bd0",
+                    "versions.yml:md5,07ed9fbe19851713af9177532f994bd0",
+                    "versions.yml:md5,07ed9fbe19851713af9177532f994bd0",
+                    "versions.yml:md5,07ed9fbe19851713af9177532f994bd0",
+                    "versions.yml:md5,07ed9fbe19851713af9177532f994bd0"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-02T10:16:36.641512346",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.6"
+        }
+    },
+    "Should run without failures - stub": {
+        "content": [
+            {
+                "multiqc_files": [
+                    "test_characteristic_genes_volcano_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "plots": [
+                    "test_characteristic_genes_volcano.png:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "versions": [
+                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:46:44.426888716",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should run without failures": {
+        "content": [
+            {
+                "multiqc_files": [
+                    "test_characteristic_genes_volcano_mqc.json"
+                ],
+                "plots": [
+                    "test_characteristic_genes_volcano.png"
+                ],
+                "versions": [
+                    "versions.yml:md5,07ed9fbe19851713af9177532f994bd0"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:44:52.638752938",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    }
+}

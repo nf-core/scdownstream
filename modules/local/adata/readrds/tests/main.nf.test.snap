@@ -1,0 +1,371 @@
+{
+    "Should read SCE file": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad:md5,d054d9561fc3863a17616bc87b846d05"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,703ab3a8f328c625d6cd4a35820de1d7"
+                ]
+            },
+            {
+                "n_obs": 384,
+                "n_vars": 3000,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample",
+                        "source_sample",
+                        "source_barcode",
+                        "is_selected_filtered_cell",
+                        "source_role",
+                        "synthetic_donor",
+                        "synthetic_condition",
+                        "synthetic_label",
+                        "original_total_counts",
+                        "original_n_genes_by_counts"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "gene_ids",
+                        "feature_types",
+                        "gene_symbol",
+                        "gene_versions",
+                        "symbols"
+                    ]
+                },
+                "layers": [
+                    
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:38:47.93264646",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should round trip layered export with the counts alias selected": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "layered"
+                        },
+                        "layered.h5ad"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,703ab3a8f328c625d6cd4a35820de1d7"
+                ]
+            },
+            {
+                "n_obs": 128,
+                "n_vars": 128,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "gene_id"
+                    ]
+                },
+                "layers": [
+                    "X",
+                    "counts.1",
+                    "spliced",
+                    "unspliced"
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            },
+            [
+                "cell_000",
+                "cell_001",
+                "cell_002"
+            ],
+            [
+                "GENE000",
+                "GENE001",
+                "GENE002"
+            ]
+        ],
+        "timestamp": "2026-11-30T20:36:22.543097781",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should read seurat file": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad:md5,1e787b799830d0341b8ef052f66d7691"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,703ab3a8f328c625d6cd4a35820de1d7"
+                ]
+            },
+            {
+                "n_obs": 384,
+                "n_vars": 3000,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "orig.ident",
+                        "nCount_RNA",
+                        "nFeature_RNA",
+                        "sample",
+                        "source_sample",
+                        "source_barcode",
+                        "is_selected_filtered_cell",
+                        "source_role",
+                        "synthetic_donor",
+                        "synthetic_condition",
+                        "synthetic_label",
+                        "original_total_counts",
+                        "original_n_genes_by_counts",
+                        "ident"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        
+                    ]
+                },
+                "layers": [
+                    
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:37:26.488254931",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should read seurat file - stub": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:37:53.766647939",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should round trip layered export with a named counts source": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "layered"
+                        },
+                        "layered.h5ad"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,703ab3a8f328c625d6cd4a35820de1d7"
+                ]
+            },
+            {
+                "n_obs": 128,
+                "n_vars": 128,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "gene_id"
+                    ]
+                },
+                "layers": [
+                    "X",
+                    "counts.1",
+                    "spliced",
+                    "unspliced"
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            },
+            [
+                "cell_000",
+                "cell_001",
+                "cell_002"
+            ],
+            [
+                "GENE000",
+                "GENE001",
+                "GENE002"
+            ]
+        ],
+        "timestamp": "2026-11-30T20:35:07.689675284",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should round trip layered export with counts from X": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "layered"
+                        },
+                        "layered.h5ad"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,703ab3a8f328c625d6cd4a35820de1d7"
+                ]
+            },
+            {
+                "n_obs": 128,
+                "n_vars": 128,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "gene_id"
+                    ]
+                },
+                "layers": [
+                    "counts.1",
+                    "spliced",
+                    "unspliced"
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            },
+            [
+                "cell_000",
+                "cell_001",
+                "cell_002"
+            ],
+            [
+                "GENE000",
+                "GENE001",
+                "GENE002"
+            ]
+        ],
+        "timestamp": "2026-11-30T20:33:29.361757412",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    }
+}

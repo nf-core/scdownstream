@@ -1,0 +1,87 @@
+nextflow_process {
+    name 'Test Process CELLBENDER_MERGE'
+    script '../main.nf'
+    process 'CELLBENDER_MERGE'
+    config "./nextflow.config"
+
+    tag "modules"
+    tag "modules_nfcore"
+    tag "cellbender/merge"
+    tag "cellbender"
+    tag "cellbender/removebackground"
+
+    test("homo sapiens - [ h5ad, h5 ] - corrected layer") {
+        setup {
+            run("CELLBENDER_REMOVEBACKGROUND") {
+                script "../../removebackground/main.nf"
+                process {
+                    """
+                    input[0] = [
+                        [ id: 'reference' ],
+                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679759_raw_matrix.h5ad', checkIfExists: true)
+                    ]
+                    """
+                }
+            }
+        }
+
+        when {
+            params {
+                module_args = '--epochs 5'
+            }
+            process {
+                """
+                input[0] = CELLBENDER_REMOVEBACKGROUND.out.h5.map { _meta, corrected ->
+                    [
+                        [ id: 'test' ],
+                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679759_filtered_matrix.h5ad', checkIfExists: true),
+                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679759_raw_matrix.h5ad', checkIfExists: true),
+                        corrected
+                    ]
+                }
+                input[1] = ''
+                """
+            }
+        }
+        then {
+            assert process.success
+            def output = new File(process.out.h5ad[0][1].toString())
+            def metadata = new io.jhdf.HdfFile(output).withCloseable { h5ad ->
+                def matrix = h5ad.getChild('X')
+                def shape = matrix instanceof io.jhdf.api.Group ? matrix.getAttribute('shape').data : matrix.dimensions
+                [layers: h5ad.getChild('layers').children.keySet().toList().sort(), shape: shape.toList()]
+            }
+            assertAll(
+                { assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ['h5ad']),
+                    metadata.layers,
+                    metadata.shape[0],
+                    metadata.shape[1]
+                ).match() }
+            )
+        }
+    }
+
+    test("homo sapiens - h5ad - stub") {
+        options '-stub'
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ], // meta map
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679759_filtered_matrix.h5ad', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679759_raw_matrix.h5ad', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679756_filtered_matrix.h5ad', checkIfExists: true)
+                ]
+                input[1] = ''
+                """
+            }
+        }
+        then {
+            assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+    }
+}

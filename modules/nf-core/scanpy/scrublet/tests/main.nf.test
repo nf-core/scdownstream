@@ -1,0 +1,148 @@
+nextflow_process {
+
+    name "Test Process SCANPY_SCRUBLET"
+    script "../main.nf"
+    process "SCANPY_SCRUBLET"
+
+    tag "modules"
+    tag "modules_nfcore"
+    tag "scanpy"
+    tag "scanpy/scrublet"
+
+    test("homo sapiens - h5ad - three batches") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                        [ id: 'test' ],
+                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/pbmc1k.h5ad', checkIfExists: true)
+                    ]
+                )
+                input[1] = 'batch'
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def predictions = path(process.out.predictions[0][1]).parquet
+            def calls = predictions.rowCount
+            def predictionRows = predictions.rows
+            def scoreTable = path(process.out.scores[0][1]).parquet
+            def scoreRows = scoreTable.rows
+            def adata = anndata(process.out.h5ad[0][1])
+            def singletIds = adata.obs.index.values.toList().toSet()
+            def batchKeys = new io.jhdf.HdfFile(new File(process.out.h5ad[0][1].toString())).withCloseable { h5ad ->
+                h5ad.getByPath('/uns/scrublet/batches').children.keySet().toList().sort()
+            }
+            assertAll(
+                { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
+                { assert scoreRows.collect { row -> row[0] } == predictionRows.collect { row -> row[0] } },
+                { assert predictionRows.findAll { row -> !row[1] }.collect { row -> row[0] } == adata.obs.index.values },
+                { assert scoreRows.findAll { row -> row[0] in singletIds }.collect { row -> row[1] } == adata.obs.get('doublet_score').data.toList() },
+                { assert 'predicted_doublet' in adata.obs.colnames && adata.n_obs > 0 && adata.n_obs <= calls },
+                { assert adata.obs.get('predicted_doublet').data.every { call -> call == false || call.toString().equalsIgnoreCase('false') } },
+                { assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions', 'scores']),
+                    predictions.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    scoreTable.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    calls,
+                    batchKeys
+                ).match() }
+            )
+        }
+    }
+
+    test("homo sapiens - h5ad - unbatched") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                        [ id: 'test' ],
+                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679759_filtered_matrix.h5ad', checkIfExists: true)
+                    ]
+                )
+                input[1] = []
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def predictions = path(process.out.predictions[0][1]).parquet
+            def calls = predictions.rowCount
+            def predictionRows = predictions.rows
+            def scoreTable = path(process.out.scores[0][1]).parquet
+            def scoreRows = scoreTable.rows
+            def adata = anndata(process.out.h5ad[0][1])
+            def singletIds = adata.obs.index.values.toList().toSet()
+            assertAll(
+                { assert predictionRows.collect { row -> row[0] }.toSet().size() == calls },
+                { assert scoreRows.collect { row -> row[0] } == predictionRows.collect { row -> row[0] } },
+                { assert predictionRows.findAll { row -> !row[1] }.collect { row -> row[0] } == adata.obs.index.values },
+                { assert scoreRows.findAll { row -> row[0] in singletIds }.collect { row -> row[1] } == adata.obs.get('doublet_score').data.toList() },
+                { assert 'predicted_doublet' in adata.obs.colnames && adata.n_obs > 0 && adata.n_obs <= calls },
+                { assert adata.obs.get('predicted_doublet').data.every { call -> call == false || call.toString().equalsIgnoreCase('false') } },
+                { assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ['h5ad', 'predictions', 'scores']),
+                    predictions.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    scoreTable.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    calls
+                ).match() }
+            )
+        }
+    }
+
+
+    test("homo sapiens - h5ad - invalid batch column") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                        [ id: 'test' ],
+                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679759_filtered_matrix.h5ad', checkIfExists: true)
+                    ]
+                )
+                input[1] = 'non_existing_col'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+            { assert process.failed }
+            )
+        }
+
+    }
+
+    test("homo sapiens - h5ad - stub") {
+
+        options '-stub'
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                        [ id: 'test' ],
+                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/SRR28679759_filtered_matrix.h5ad', checkIfExists: true)
+                    ]
+                )
+                input[1] = 'sample'
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+            { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+
+    }
+
+}

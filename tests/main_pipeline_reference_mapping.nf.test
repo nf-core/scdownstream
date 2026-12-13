@@ -1,0 +1,38 @@
+nextflow_pipeline {
+
+    name "Test Workflow main.nf"
+    script "main.nf"
+    tag "pipeline"
+    profile "test_mapping"
+
+    test("Should perform scvi and symphony reference mapping") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+        }
+
+        then {
+            assert workflow.success
+            def adata = anndata("$outputDir/09_finalized/merged.h5ad")
+            assert adata.n_obs > 0
+            assert adata.n_vars > 0
+            assert adata.layers.containsAll(['raw_counts', 'ambient_corrected_decontx'])
+            assert !('counts' in adata.layers)
+            assert adata.obs.get('sample').unique().toSet() == ['SRR28679759'].toSet()
+            assert adata.obs.get('ambient_correction_method').unique().toSet() == ['decontx'].toSet()
+            assert adata.obs.get('analysis_counts_source').unique().toSet() == ['raw_counts'].toSet()
+            assert file("$outputDir/10_reports/qc-report.html").text.contains("Each integration method run by the pipeline")
+            // stable_name: All files + folders in ${params.outdir}/ with a stable name
+            def stable_name = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}', '06_per_group/**', '11_multiqc/**'])
+            // stable_path: All files in ${params.outdir}/ with stable content
+            def stable_path = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+            assert snapshot(
+                removeNextflowVersion("$outputDir/pipeline_info/nf_core_scdownstream_software_mqc_versions.yml"),
+                stable_name,
+                stable_path
+            ).match()
+        }
+    }
+}
