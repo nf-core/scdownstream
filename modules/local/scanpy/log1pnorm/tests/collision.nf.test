@@ -1,0 +1,58 @@
+nextflow_process {
+    name "Test filename collisions in SCANPY_LOG1PNORM"
+    script "../main.nf"
+    process "SCANPY_LOG1PNORM"
+
+    tag "modules"
+    tag "modules_local"
+    tag "modules_nfcore"
+    tag "scanpy"
+    tag "scanpy/log1pnorm"
+
+    def stageInput = '''
+        input[0] = channel
+            .fromPath(params.pipelines_testdata_base_path + '/pbmc/combined_filtered_matrix.h5ad', checkIfExists: true)
+            .map { fixture ->
+                def source = file(params.outdir + '/same_log1pnorm.h5ad')
+                fixture.copyTo(source)
+                [[id: 'same'], source]
+            }
+    '''
+
+    test("pbmc - h5ad - normalised h5ad with the input basename") {
+        when {
+            params { outdir = "$outputDir" }
+            process { stageInput }
+        }
+
+        then {
+            assert process.success
+            def output = process.out.h5ad[0][1]
+            assert file(output).name == 'same_log1pnorm.h5ad'
+            assert 'log1p' in anndata(output).layers
+            assert !('log1p' in anndata("${outputDir}/same_log1pnorm.h5ad").layers)
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out, unstableKeys: ["h5ad"])).match() }
+            )
+        }
+    }
+
+    test("pbmc - h5ad - normalised h5ad with the input basename - stub") {
+        options "-stub"
+        when {
+            params { outdir = "$outputDir" }
+            process { stageInput }
+        }
+
+        then {
+            assert process.success
+            def output = file(process.out.h5ad[0][1])
+            assert output.name == 'same_log1pnorm.h5ad'
+            assert output.length() == 0
+            assert !('log1p' in anndata("${outputDir}/same_log1pnorm.h5ad").layers)
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+    }
+}

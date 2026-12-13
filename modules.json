@@ -5,18 +5,104 @@
         "https://github.com/nf-core/modules.git": {
             "modules": {
                 "nf-core": {
+                    "anndata/barcodes": {
+                        "branch": "master",
+                        "git_sha": "e2d81ea3db0f9e82449f84f80f04d07bc30bf694",
+                        "installed_by": ["h5ad_removebackground_barcodes_cellbender_anndata"]
+                    },
+                    "atlasgeneannotationmanipulation/gtf2featureannotation": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"]
+                    },
+                    "cellbender/merge": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/cellbender/merge/cellbender-merge.diff"
+                    },
+                    "cellbender/removebackground": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["h5ad_removebackground_barcodes_cellbender_anndata"],
+                        "patch": "modules/nf-core/cellbender/removebackground/cellbender-removebackground.diff"
+                    },
+                    "doubletdetection": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/doubletdetection/doubletdetection.diff"
+                    },
                     "multiqc": {
                         "branch": "master",
-                        "git_sha": "98403d15b0e50edae1f3fec5eae5e24982f1fade",
+                        "git_sha": "868791e991feaaeff234b79f7910b6b442627529",
+                        "installed_by": ["modules"]
+                    },
+                    "quarto/notebook": {
+                        "branch": "master",
+                        "git_sha": "3689538423807d90a454c87b24a55f6df17f1f9b",
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/quarto/notebook/quarto-notebook.diff"
+                    },
+                    "scanpy/filter": {
+                        "branch": "master",
+                        "git_sha": "744c277ef53d87ee8b45e15aae483205a5af010d",
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/scanpy/filter/scanpy-filter.diff"
+                    },
+                    "scanpy/pca": {
+                        "branch": "master",
+                        "git_sha": "744c277ef53d87ee8b45e15aae483205a5af010d",
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/scanpy/pca/scanpy-pca.diff"
+                    },
+                    "scanpy/scrublet": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/scanpy/scrublet/scanpy-scrublet.diff"
+                    },
+                    "scdblfinder": {
+                        "branch": "master",
+                        "git_sha": "df69bf63a03a506f513f76b18d04ad4985f002eb",
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/scdblfinder/scdblfinder.diff"
+                    },
+                    "scvitools/scar": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/scvitools/scar/scvitools-scar.diff"
+                    },
+                    "scvitools/solo": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/scvitools/solo/scvitools-solo.diff"
+                    },
+                    "soupx": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/soupx/soupx.diff"
+                    },
+                    "untar": {
+                        "branch": "master",
+                        "git_sha": "44cf6baa3e6e0bf21b0d947642eb90df9e90c40a",
                         "installed_by": ["modules"]
                     }
                 }
             },
             "subworkflows": {
                 "nf-core": {
+                    "h5ad_removebackground_barcodes_cellbender_anndata": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["subworkflows"]
+                    },
                     "utils_nextflow_pipeline": {
                         "branch": "master",
-                        "git_sha": "c2b22d85f30a706a3073387f30380704fcae013b",
+                        "git_sha": "6ef220fd9252b42fb3c50348bbdbcb6246730686",
                         "installed_by": ["subworkflows"]
                     },
                     "utils_nfcore_pipeline": {

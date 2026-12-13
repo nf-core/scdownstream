@@ -1,0 +1,383 @@
+{
+    "Should extend with a tabular uns fragment": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "tabular_uns"
+                        },
+                        "tabular_uns.h5ad"
+                    ]
+                ],
+                "metadata": [
+                    [
+                        {
+                            "id": "tabular_uns"
+                        },
+                        "tabular_uns_metadata.csv:md5,272a4e74f311c0bbcce0f14fc1d307f1"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,0aa6ecf90d3424fe98cc860f937f5cea"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:40:00.57414579",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should extend with multiple obs and obsm data": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad:md5,a1bae1c27dfa8f4441ac459a0e32ddb5"
+                    ]
+                ],
+                "metadata": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_metadata.csv:md5,1b37fbeab2c797c96317a075c56fa5a7"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,0aa6ecf90d3424fe98cc860f937f5cea"
+                ]
+            },
+            {
+                "n_obs": 16,
+                "n_vars": 32,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample",
+                        "source_sample",
+                        "source_barcode",
+                        "is_selected_filtered_cell",
+                        "source_role",
+                        "synthetic_donor",
+                        "synthetic_condition",
+                        "synthetic_label",
+                        "original_total_counts",
+                        "original_n_genes_by_counts",
+                        "batch",
+                        "donor",
+                        "condition",
+                        "label",
+                        "scvi-global-1.0:entropy",
+                        "scvi-global-1.0_leiden"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "highly_variable"
+                    ]
+                },
+                "layers": [
+                    
+                ],
+                "obsm": [
+                    "X_scvi",
+                    "X_scvi-global_umap"
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:38:27.009905841",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should merge compatible obs and var updates without losing base rows": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "compatible"
+                        },
+                        "compatible.h5ad"
+                    ]
+                ],
+                "metadata": [
+                    [
+                        {
+                            "id": "compatible"
+                        },
+                        "compatible_metadata.csv:md5,96c026cae76edf659bc420e27a7b791a"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,0aa6ecf90d3424fe98cc860f937f5cea"
+                ]
+            },
+            {
+                "n_obs": 16,
+                "n_vars": 32,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample",
+                        "source_sample",
+                        "source_barcode",
+                        "is_selected_filtered_cell",
+                        "source_role",
+                        "synthetic_donor",
+                        "synthetic_condition",
+                        "synthetic_label",
+                        "original_total_counts",
+                        "original_n_genes_by_counts",
+                        "batch",
+                        "donor",
+                        "condition",
+                        "label",
+                        "n_counts",
+                        "score",
+                        "flag",
+                        "version.1"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "highly_variable",
+                        "selected",
+                        "score"
+                    ]
+                },
+                "layers": [
+                    
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:35:20.364896472",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should extend with uns data": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad:md5,40e0695d0664c49b7d1f66f9b372670c"
+                    ]
+                ],
+                "metadata": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_metadata.csv:md5,272a4e74f311c0bbcce0f14fc1d307f1"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,0aa6ecf90d3424fe98cc860f937f5cea"
+                ]
+            },
+            {
+                "n_obs": 16,
+                "n_vars": 32,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample",
+                        "source_sample",
+                        "source_barcode",
+                        "is_selected_filtered_cell",
+                        "source_role",
+                        "synthetic_donor",
+                        "synthetic_condition",
+                        "synthetic_label",
+                        "original_total_counts",
+                        "original_n_genes_by_counts",
+                        "batch",
+                        "donor",
+                        "condition",
+                        "label"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "highly_variable"
+                    ]
+                },
+                "layers": [
+                    
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    "scvi-global-1.0_paga"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-02T08:27:27.629004194",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.6"
+        }
+    },
+    "Should run without failures - stub": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "metadata": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_metadata.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:41:05.056635568",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    },
+    "Should run with no extensions": {
+        "content": [
+            {
+                "h5ad": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.h5ad:md5,0773bf3f6749d548e3cc867d540ff03a"
+                    ]
+                ],
+                "metadata": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_metadata.csv:md5,272a4e74f311c0bbcce0f14fc1d307f1"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,0aa6ecf90d3424fe98cc860f937f5cea"
+                ]
+            },
+            {
+                "n_obs": 16,
+                "n_vars": 32,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample",
+                        "source_sample",
+                        "source_barcode",
+                        "is_selected_filtered_cell",
+                        "source_role",
+                        "synthetic_donor",
+                        "synthetic_condition",
+                        "synthetic_label",
+                        "original_total_counts",
+                        "original_n_genes_by_counts",
+                        "batch",
+                        "donor",
+                        "condition",
+                        "label"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "highly_variable"
+                    ]
+                },
+                "layers": [
+                    
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-11-30T20:40:34.620489066",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.7"
+        }
+    }
+}

@@ -1,0 +1,111 @@
+nextflow_process {
+
+    name "Test Process SCDBLFINDER"
+    script "../main.nf"
+    config "./nextflow.config"
+    process "SCDBLFINDER"
+
+    tag "modules"
+    tag "modules_nfcore"
+    tag "scdblfinder"
+
+    test("homo sapiens - pbmc1k - h5ad") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ],
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/pbmc1k.h5ad', checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def predictions = path(process.out.predictions[0][1]).parquet
+            def predictionRows = predictions.rows
+            def scoreTable = path(process.out.scores[0][1]).parquet
+            def scoreRows = scoreTable.rows
+            def scoreColumn = scoreTable.columnNames.toList().indexOf('scDblFinder.score')
+            def adata = anndata(process.out.h5ad[0][1])
+            assertAll(
+                { assert predictionRows.collect { row -> row[0] }.toSet().size() == predictionRows.size() },
+                { assert scoreRows.collect { row -> row[0] } == adata.obs.index.values },
+                { assert predictionRows.collect { row -> row[0] } == adata.obs.index.values },
+                { assert predictionRows.collect { row -> row[1] } == adata.obs.get('scDblFinder.class').data.collect { label -> label == 'doublet' } },
+                { assert scoreRows.collect { row -> row[scoreColumn] } == adata.obs.get('scDblFinder.score').data.toList() },
+                { assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ['h5ad', 'scores']),
+                    predictions.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    scoreTable.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    adata.n_obs
+                ).match() }
+            )
+        }
+    }
+
+    test("homo sapiens - pbmc1k - h5ad - doublet rate and batch column") {
+
+        when {
+            params {
+                module_args = 'dbr = 0.08, samples = "batch"'
+            }
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ],
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/pbmc1k.h5ad', checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def predictions = path(process.out.predictions[0][1]).parquet
+            def predictionRows = predictions.rows
+            def scoreTable = path(process.out.scores[0][1]).parquet
+            def scoreRows = scoreTable.rows
+            def scoreColumn = scoreTable.columnNames.toList().indexOf('scDblFinder.score')
+            def adata = anndata(process.out.h5ad[0][1])
+            assertAll(
+                { assert predictionRows.collect { row -> row[0] }.toSet().size() == predictionRows.size() },
+                { assert scoreRows.collect { row -> row[0] } == adata.obs.index.values },
+                { assert predictionRows.collect { row -> row[0] } == adata.obs.index.values },
+                { assert predictionRows.collect { row -> row[1] } == adata.obs.get('scDblFinder.class').data.collect { label -> label == 'doublet' } },
+                { assert scoreRows.collect { row -> row[scoreColumn] } == adata.obs.get('scDblFinder.score').data.toList() },
+                { assert snapshot(
+                    sanitizeOutput(process.out, unstableKeys: ['h5ad', 'scores']),
+                    predictions.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    scoreTable.schema.collectEntries { field, type -> [(field): type.simpleName] },
+                    adata.n_obs
+                ).match() }
+            )
+        }
+    }
+
+    test("homo sapiens - pbmc1k - h5ad - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ],
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/scrnaseq/h5ad/pbmc1k.h5ad', checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+
+    }
+
+}

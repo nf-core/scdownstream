@@ -1,0 +1,42 @@
+nextflow_process {
+
+    name "Test Process EDGEPYTHON_DIFFERENTIAL"
+    script "../main.nf"
+    process "EDGEPYTHON_DIFFERENTIAL"
+
+    tag "modules"
+    tag "modules_local"
+    tag "modules_nfcore"
+    tag "edgepython"
+    tag "edgepython/differential"
+
+    test("Should run without failures - stub") {
+
+        options '-stub'
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            process {
+                """
+                input[0] = channel.of([
+                        [id: 'test'],
+                        file(params.pipelines_testdata_base_path + '/pbmc/combined_filtered_matrix.h5ad', checkIfExists: true)
+                    ]
+                )
+                input[1] = ''
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+
+    }
+
+}
