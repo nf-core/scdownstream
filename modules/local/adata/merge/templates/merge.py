@@ -43,6 +43,11 @@ for source, adata in zip(input_paths, adatas, strict=True):
         if column not in adata.obs:
             adata.obs[column] = "unknown"
 
+    if "original_index" in adata.var:
+        adata.var = adata.var[["original_index"]]
+    else:
+        adata.var = adata.var.iloc[:, 0:0]
+
 gene_presence_key = "gene_presence"
 sample_ids = []
 for adata in query_adatas:
@@ -89,7 +94,7 @@ for adata in adatas:
             continue
         adata.obs[col] = adata.obs[col].astype(str).astype("category")
 
-adata_outer = ad.concat(adatas, join="outer")
+adata_outer = ad.concat(adatas, join="outer", merge="first")
 genes = adata_outer.var_names
 presence = pd.DataFrame(
     np.column_stack([genes.isin(adata.var_names) for adata in query_adatas]),
